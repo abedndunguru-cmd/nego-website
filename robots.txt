@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://negotechnologies.co.tz/sitemap.xml

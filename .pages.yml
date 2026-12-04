@@ -1,0 +1,167 @@
+# Pages CMS admin for negotechnologies.co.tz
+# Log in at https://app.pagescms.org with GitHub, open this repository, and edit "Website content".
+
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: site
+    label: Website content
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: contact
+        label: Contact details
+        type: object
+        fields:
+          - name: whatsapp
+            label: WhatsApp number
+            description: Include the country code, e.g. +255 717 460 096
+            type: string
+            required: true
+          - name: email
+            label: Email
+            description: Leave empty to hide
+            type: string
+          - name: location
+            label: Location
+            description: e.g. Dar es Salaam, Tanzania. Leave empty to hide
+            type: string
+          - name: hours
+            label: Working hours
+            description: e.g. Mon–Sat, 8:00–18:00. Leave empty to hide
+            type: string
+          - name: instagram
+            label: Instagram username
+            description: Without the @
+            type: string
+
+      - name: about
+        label: About section
+        type: object
+        fields:
+          - name: title
+            label: Heading
+            type: string
+          - name: text
+            label: Paragraph
+            type: text
+          - name: facts
+            label: Highlight boxes
+            type: object
+            list: true
+            fields:
+              - name: big
+                label: Big text (short, e.g. 4 or 3rd)
+                type: string
+              - name: text
+                label: Description
+                type: string
+
+      - name: services
+        label: Services
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Service name
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+          - name: button
+            label: Button text
+            description: e.g. Book photography
+            type: string
+          - name: icon
+            label: Icon
+            type: select
+            options:
+              values:
+                - value: camera
+                  label: Camera
+                - value: code
+                  label: Website / code
+                - value: marketing
+                  label: Megaphone
+                - value: training
+                  label: Graduation cap
+                - value: studio
+                  label: Briefcase
+
+      - name: books
+        label: Training books
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Book title
+            type: string
+            required: true
+          - name: price
+            label: Price in TSh
+            description: Put 0 for a free download
+            type: number
+          - name: file
+            label: PDF for free download
+            description: Only used when the price is 0
+            type: file
+
+      - name: projects
+        label: Portfolio projects
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Project name
+            type: string
+            required: true
+          - name: category
+            label: Category
+            description: e.g. Wedding photography
+            type: string
+          - name: kind
+            label: Project type
+            type: select
+            options:
+              values: [Client project, Studio concept]
+          - name: style
+            label: Picture style
+            description: Choose Photo and upload an image for normal projects
+            type: select
+            options:
+              values:
+                - value: photo
+                  label: Photo
+                - value: wedding-title
+                  label: Drawn — wedding title card
+                - value: web-mock
+                  label: Drawn — website mock-up
+          - name: image
+            label: Photo
+            type: image
+          - name: alt
+            label: Photo description (for Google and blind visitors)
+            description: Describe what is in the photo in one sentence
+            type: string
+          - name: description
+            label: Project description
+            type: text
+          - name: link
+            label: Project website (optional)
+            type: string
+          - name: linkLabel
+            label: Link button text
+            description: e.g. Visit school website
+            type: string
+          - name: service
+            label: Related service (for the booking button)
+            description: Must match a service name exactly
+            type: string
+          - name: featured
+            label: Show in the big slideshow at the top
+            type: boolean
+            default: true
