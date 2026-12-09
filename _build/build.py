@@ -61,7 +61,7 @@ def head(title, desc, path):
 def schema():
     return """<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"NEGO Technologies",
- "description":"Creative and IT studio offering photography, videography, websites, digital marketing and computer training.",
+ "description":"IT and digital studio offering websites and IT services, AI content and training, social media management, computer training, digital marketing, photography and graphic design.",
  "url":"https://negotechnologies.co.tz/","image":"https://negotechnologies.co.tz/og-image.jpg",
  "telephone":"+255717460096","email":"info@negotechnologies.co.tz","areaServed":"Tanzania",
  "address":{"@type":"PostalAddress","addressLocality":"Dar es Salaam","addressCountry":"TZ"},"sameAs":["https://www.instagram.com/negixdesign/"]}
@@ -70,17 +70,17 @@ def schema():
 
 
 SERVICE_MENU = [
+    ("Websites & IT Services", "/websites/", "code", []),
+    ("AI Content & Training", "/ai/", "ai", []),
+    ("Social Media Management", "/social-media/", "social", []),
+    ("Computer Training", "/training/", "training", []),
+    ("Digital Marketing", "/digital-marketing/", "marketing", []),
     ("Photography & Videography", "/photography/", "camera", [
         ("Corporate events", "/photography/corporate/"),
         ("Weddings", "/photography/weddings/"),
         ("Send-off", "/photography/send-off/"),
         ("Portraits & family", "/photography/portraits/")]),
-    ("Websites & IT Services", "/websites/", "code", []),
     ("Graphic Design", "/graphic-design/", "palette", []),
-    ("Social Media Management", "/social-media/", "social", []),
-    ("Digital Marketing", "/digital-marketing/", "marketing", []),
-    ("AI Content & Training", "/ai/", "ai", []),
-    ("Computer Training", "/training/", "training", []),
 ]
 
 MENU_ICONS = {
@@ -155,7 +155,7 @@ FOOTER = f"""<div class="site-end">
   <footer class="wrap foot">
     <div class="foot-brand">
       <a class="brand" href="/">NEGO <span>Technologies</span></a>
-      <p data-text="footer.text">Creative and IT studio in Tanzania: photography, video, websites, digital marketing and computer training.</p>
+      <p data-text="footer.text">IT and digital studio in Tanzania: websites, AI content, social media, computer training, digital marketing, photography and graphic design.</p>
       <a class="instagram" data-ig href="https://www.instagram.com/negixdesign/" target="_blank" rel="noopener">{IG_ICON}<span>@negixdesign</span></a>
     </div>
     <div>
@@ -163,13 +163,13 @@ FOOTER = f"""<div class="site-end">
       <ul class="foot-links">
         <li><a href="/services/">Services</a></li>
         <li><a href="/work/">Work</a></li>
-        <li><a href="/photography/">Photo and video packages</a></li>
         <li><a href="/websites/">Website packages</a></li>
-        <li><a href="/graphic-design/">Graphic design prices</a></li>
-        <li><a href="/social-media/">Social media packages</a></li>
-        <li><a href="/digital-marketing/">Digital marketing course</a></li>
         <li><a href="/ai/">AI content and training</a></li>
-        <li><a href="/training/">Training</a></li>
+        <li><a href="/social-media/">Social media packages</a></li>
+        <li><a href="/training/">Computer training</a></li>
+        <li><a href="/digital-marketing/">Digital marketing course</a></li>
+        <li><a href="/photography/">Photo and video packages</a></li>
+        <li><a href="/graphic-design/">Graphic design prices</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
@@ -211,9 +211,9 @@ HOME = """<div class="mast" id="home">
         <source src="/hero-earth.mp4" type="video/mp4">
       </video>
       <div class="hero-copy">
-        <p class="hero-line" data-text="hero.line">Creative &amp; IT studio · Tanzania</p>
-        <h1 data-rich="hero.title">We capture your <em>moments</em> and build your brand online.</h1>
-        <p class="hero-text" data-text="hero.text">Photography, video, websites and digital marketing for businesses, schools and families across Tanzania.</p>
+        <p class="hero-line" data-text="hero.line">IT &amp; digital studio · Tanzania</p>
+        <h1 data-rich="hero.title">We build your <em>website</em>, create your content and grow your business online.</h1>
+        <p class="hero-text" data-text="hero.text">Websites and IT services, AI content and training, social media management, computer training and digital marketing for businesses, schools and individuals across Tanzania.</p>
         <div class="hero-actions">
           <a class="pill" data-text="hero.primary" data-wa="Hi NEGO Technologies, I'd like to book a service." href="https://wa.me/255717460096" target="_blank" rel="noopener">Book on WhatsApp</a>
           <a class="ghost" data-text="hero.secondary" href="/work/">See our work</a>
@@ -240,7 +240,7 @@ HOME = """<div class="mast" id="home">
 
 <section class="wrap block intro" id="intro">
   <figure class="intro-photo reveal">
-    <img id="intro-img" src="/uploads/wedding-photography.webp" alt="" loading="lazy">
+    <img id="intro-img" src="/uploads/nego-ceo.webp" alt="" loading="lazy">
     <figcaption class="intro-badge" id="intro-badge" hidden></figcaption>
   </figure>
   <div class="intro-copy reveal">
@@ -389,7 +389,7 @@ ABOUT = """{PAGEHERO}
 <main id="main">
 <section class="wrap block intro" id="intro">
   <figure class="intro-photo reveal">
-    <img id="intro-img" src="/uploads/wedding-photography.webp" alt="" loading="lazy">
+    <img id="intro-img" src="/uploads/nego-ceo.webp" alt="" loading="lazy">
     <figcaption class="intro-badge" id="intro-badge" hidden></figcaption>
   </figure>
   <div class="intro-copy reveal">
@@ -1093,12 +1093,12 @@ def event_page(key, label, other_key, other_label, other_path):
 
 PAGES = [
     # path, file, title, description, body, (page-hero defaults)
-    ("/", "index.html", "NEGO Technologies | Photography, Video & Websites in Tanzania",
-     "NEGO Technologies is a creative and IT studio in Tanzania: photography, videography, websites, digital marketing and computer training. Book on WhatsApp.",
+    ("/", "index.html", "NEGO Technologies | Websites, IT, AI & Digital Services in Tanzania",
+     "NEGO Technologies is an IT and digital studio in Tanzania: websites and IT services, AI content and training, social media management, computer training, digital marketing, photography and graphic design.",
      HOME, None),
     ("/services/", "services/index.html", "Services | NEGO Technologies",
-     "Photography, videography, websites, IT services, digital marketing, AI content and training in Tanzania, with packages and prices.",
-     SERVICES, ("services", "Our <em>services</em>", "Photography, video, websites, digital marketing and training. Everything your brand needs, from one team.")),
+     "Websites and IT services, AI content and training, social media management, computer training, digital marketing, photography and graphic design in Tanzania, with packages and prices.",
+     SERVICES, ("services", "Our <em>services</em>", "Websites and IT, AI content, social media, computer training, digital marketing, photography and graphic design. Everything your business needs, from one team.")),
     ("/work/", "work/index.html", "Work and portfolio | NEGO Technologies",
      "Selected projects by NEGO Technologies: school and business websites, wedding photography, video and design.",
      WORK, ("work", "Our <em>work</em>", "Real projects for real clients across Tanzania.")),

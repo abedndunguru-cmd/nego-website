@@ -74,9 +74,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(fa
 const dropBtn = $('.menu-toggle'), drop = $('.has-menu');
 function setDrop(open){ if (!dropBtn) return; dropBtn.setAttribute('aria-expanded', open); drop.classList.toggle('open', open); }
 if (dropBtn) {
-  dropBtn.onclick = e => { e.stopPropagation(); setDrop(dropBtn.getAttribute('aria-expanded') !== 'true'); };
+  const hoverMode = matchMedia('(hover: hover) and (min-width: 761px)').matches;
+  // With a mouse the menu is already open from hovering, so a click keeps it open; keyboard and touch toggle it.
+  dropBtn.onclick = e => { e.stopPropagation(); if (hoverMode && e.detail > 0) setDrop(true); else setDrop(dropBtn.getAttribute('aria-expanded') !== 'true'); };
   document.addEventListener('click', e => { if (!drop.contains(e.target)) setDrop(false); });
-  if (matchMedia('(hover: hover) and (min-width: 761px)').matches) {
+  if (hoverMode) {
     let t; drop.addEventListener('mouseenter', () => { clearTimeout(t); setDrop(true); });
     drop.addEventListener('mouseleave', () => { t = setTimeout(() => setDrop(false), 180); });
   }

@@ -1,16 +1,16 @@
 {
   "hero": {
-    "line": "Creative & IT studio · Tanzania",
-    "title": "We capture your *moments* and build your brand online.",
-    "text": "Photography, video, websites, digital marketing and AI for businesses, schools and families across Tanzania.",
+    "line": "IT & digital studio · Tanzania",
+    "title": "We build your *website*, create your content and grow your business online.",
+    "text": "Websites and IT services, AI content and training, social media management, computer training and digital marketing for businesses, schools and individuals across Tanzania.",
     "primary": "Book on WhatsApp",
     "secondary": "See our work"
   },
   "stats": [],
   "intro": {
     "kicker": "About us",
-    "title": "One studio for your *camera*, your code and your campaign.",
-    "text": "NEGO Technologies is an independent creative and IT studio in Tanzania. We photograph and film your important moments, build websites that work well on every phone, and run the digital marketing that brings clients to you.",
+    "title": "One team for your *website*, your content and your skills.",
+    "text": "NEGO Technologies is an independent IT and digital studio in Tanzania. We build websites that work well on every phone, create AI content, manage your social media and teach computer and digital skills in simple language. When you need it, we also photograph your events and design your brand.",
     "image": "/uploads/nego-ceo.webp",
     "alt": "The founder and CEO of NEGO Technologies at his desk",
     "badge": "Founder & CEO",
@@ -20,12 +20,12 @@
     {
       "icon": "team",
       "title": "One team, every skill",
-      "text": "Photos, video, websites and marketing from the same team, so your brand looks the same everywhere."
+      "text": "Websites, AI content, social media, training and design from the same team, so your brand looks the same everywhere."
     },
     {
       "icon": "star",
       "title": "Real client work",
-      "text": "From Ahava Secondary School’s website to wedding photography, our portfolio is real projects for real clients."
+      "text": "From Ahava Secondary School’s website to a fully branded delivery truck, our portfolio is real projects for real clients."
     },
     {
       "icon": "chat",
@@ -45,7 +45,7 @@
   "pages": {
     "services": {
       "title": "Our *services*",
-      "text": "Photography, video, websites, digital marketing, AI and training. Everything your brand needs, from one team."
+      "text": "Websites and IT, AI content, social media, computer training, digital marketing, photography and graphic design. Everything your business needs, from one team."
     },
     "work": {
       "title": "Our *work*",
@@ -74,20 +74,6 @@
   },
   "services": [
     {
-      "name": "Photography & Videography",
-      "description": "Photography, filming and video editing for corporate events, weddings, family sessions and training programmes.",
-      "button": "See packages and prices",
-      "icon": "camera",
-      "details": "",
-      "image": "/uploads/wedding-photography.webp",
-      "points": [
-        "Corporate events, conferences and launches",
-        "Weddings, send-offs and family celebrations",
-        "Portraits, graduation and family sessions"
-      ],
-      "link": "/photography/"
-    },
-    {
       "name": "Websites & IT Services",
       "description": "Portfolio sites, school and business websites, and practical IT consultations.",
       "button": "See packages and prices",
@@ -102,32 +88,18 @@
       "link": "/websites/"
     },
     {
-      "name": "Graphic Design",
-      "description": "Logos, posters, flyers, brochures and vehicle branding that make your business look professional and easy to recognise.",
-      "button": "See design prices",
-      "icon": "palette",
+      "name": "AI Content & Training",
+      "description": "We create AI-powered videos, images, websites, apps and other digital content, and teach people how to use AI tools in simple, everyday language.",
+      "button": "Discuss an AI project",
+      "icon": "ai",
       "details": "",
-      "image": "/uploads/banyenzako-truck-branding.webp",
+      "image": "",
       "points": [
-        "Logos and brand kits",
-        "Posters, flyers and brochures",
-        "Car, van and truck branding"
+        "AI videos and images for your brand",
+        "Websites, apps and digital content made with AI tools",
+        "Simple AI lessons for individuals, teams and businesses"
       ],
-      "link": "/graphic-design/"
-    },
-    {
-      "name": "Digital Marketing",
-      "description": "A practical 7-day course that teaches business owners to reach the right customers on Instagram, Facebook and WhatsApp Business, and turn inquiries into paid orders.",
-      "button": "See the course",
-      "icon": "marketing",
-      "details": "",
-      "image": "/uploads/noma-sana-sana.webp",
-      "points": [
-        "Instagram, Facebook and WhatsApp Business",
-        "Meta Ads and tracking what each order costs",
-        "7 days, TSh 350,000 for the whole course"
-      ],
-      "link": "/digital-marketing/"
+      "link": "/ai/"
     },
     {
       "name": "Social Media Management",
@@ -145,7 +117,7 @@
     },
     {
       "name": "Computer Training",
-      "description": "Learn Word, Excel and PowerPoint through personal lessons and downloadable books.",
+      "description": "Private lessons with your own trainer: Word, Excel, PowerPoint, computer basics, installing software and fixing common problems.",
       "button": "Book a lesson",
       "icon": "training",
       "details": "",
@@ -154,18 +126,46 @@
       "link": "/training/"
     },
     {
-      "name": "AI Content & Training",
-      "description": "We create AI-powered videos, images, websites, apps and other digital content, and teach people how to use AI tools in simple, everyday language.",
-      "button": "Discuss an AI project",
-      "icon": "ai",
+      "name": "Digital Marketing",
+      "description": "A practical 7-day course that teaches business owners to reach the right customers on Instagram, Facebook and WhatsApp Business, and turn inquiries into paid orders.",
+      "button": "See the course",
+      "icon": "marketing",
       "details": "",
-      "image": "",
+      "image": "/uploads/noma-sana-sana.webp",
       "points": [
-        "AI videos and images for your brand",
-        "Websites, apps and digital content made with AI tools",
-        "Simple AI lessons for individuals, teams and businesses"
+        "Instagram, Facebook and WhatsApp Business",
+        "Meta Ads and tracking what each order costs",
+        "7 days, TSh 350,000 for the whole course"
       ],
-      "link": "/ai/"
+      "link": "/digital-marketing/"
+    },
+    {
+      "name": "Photography & Videography",
+      "description": "Photography, filming and video editing for corporate events, weddings, family sessions and training programmes.",
+      "button": "See packages and prices",
+      "icon": "camera",
+      "details": "",
+      "image": "/uploads/wedding-photography.webp",
+      "points": [
+        "Corporate events, conferences and launches",
+        "Weddings, send-offs and family celebrations",
+        "Portraits, graduation and family sessions"
+      ],
+      "link": "/photography/"
+    },
+    {
+      "name": "Graphic Design",
+      "description": "Logos, posters, flyers, brochures and vehicle branding that make your business look professional and easy to recognise.",
+      "button": "See design prices",
+      "icon": "palette",
+      "details": "",
+      "image": "/uploads/banyenzako-truck-branding.webp",
+      "points": [
+        "Logos and brand kits",
+        "Posters, flyers and brochures",
+        "Car, van and truck branding"
+      ],
+      "link": "/graphic-design/"
     }
   ],
   "photo": {
@@ -1530,18 +1530,18 @@
       },
       {
         "title": "You receive",
-        "text": "Your photos, video, website or campaign, ready to use and share."
+        "text": "Your website, content, campaign or new skill, ready to use and share."
       }
     ]
   },
   "testimonials": [],
   "about": {
     "title": "About NEGO Technologies",
-    "text": "We are an independent creative and IT studio in Tanzania. One team handles the camera, the code and the campaign, so your photos, video, website and social media all tell the same story.",
+    "text": "We are an independent IT and digital studio in Tanzania. One team builds your website, creates your content and teaches the skills to use it, so your website, social media and marketing all tell the same story.",
     "facts": [
       {
-        "big": "5",
-        "text": "services under one roof: media, web, marketing, training and AI"
+        "big": "7",
+        "text": "services under one roof: web and IT, AI, social media, training, marketing, photography and design"
       },
       {
         "big": "3rd",
@@ -1573,7 +1573,7 @@
     "text": "Tell us what you need. We reply on WhatsApp."
   },
   "footer": {
-    "text": "Creative and IT studio in Tanzania: photography, video, websites, digital marketing and computer training."
+    "text": "IT and digital studio in Tanzania: websites, AI content, social media, computer training, digital marketing, photography and graphic design."
   },
   "ai": {
     "title": "AI content and *training*",
