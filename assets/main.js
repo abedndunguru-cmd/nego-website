@@ -1,35 +1,66 @@
-/* NEGO Technologies — site script (v2).
-   Every section reads content/site.json, which is edited in the Pages CMS admin (.pages.yml).
-   Sections with no content stay hidden until something is added in the admin. */
+/* NEGO Technologies — site script (v3, multi-page).
+   Every page reads /content/site.json (edited in the Pages CMS admin, see .pages.yml)
+   and fills only the parts that exist on that page. Empty sections stay hidden. */
 {
 const SLIDE_SECONDS = 6;
 const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rel = p => String(p || '').replace(/^\//, '');            // works on the live site and in previews
-const slug = t => String(t).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
+const rich = v => esc(v).replace(/\*([^*]+)\*/g, '<em>$1</em>');      // *word* → gold italic
+const src = p => { p = String(p || ''); return /^(https?:)?\//.test(p) ? p : '/' + p; };
+const slug = t => String(t).toLowerCase().normalize('NFKD').replace(/&/g,'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
 const list = v => Array.isArray(v) ? v.filter(Boolean) : [];
+const get = (o, path) => path.split('.').reduce((a, k) => a == null ? a : a[k], o);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let WA = '255717460096';
 const wa = text => 'https://wa.me/' + WA + (text ? '?text=' + encodeURIComponent(text) : '');
 const tsh = n => 'TSh ' + Number(n).toLocaleString('en');
-const setText = (sel, v) => { const el = $(sel); if (el && v) el.textContent = v; };
+const html = (sel, markup) => { const el = $(sel); if (el) el.innerHTML = markup; return el; };
+const hide = (sel, h) => { const el = $(sel); if (el) el.hidden = h; };
 
 const ICONS = {
   camera: '<path d="M4 7h4l2-3h4l2 3h4a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/>',
   code: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20m-13 3-3 3 3 3m6-6 3 3-3 3"/>',
   marketing: '<path d="m3 10 5-1 12-5v15L8 14l-5-1Zm5 4 2 6H7l-2-6M17 6v11"/>',
   training: '<path d="m2 9 10-5 10 5-10 5Zm4 3v4c3 4 9 4 12 0v-4m4-3v7"/>',
-  studio: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12c6 3 12 3 18 0m-9 0v3"/>'
+  studio: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12c6 3 12 3 18 0m-9 0v3"/>',
+  team: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/>',
+  star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4Z"/><path d="M8 10h8M8 13h5"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  insta: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>',
+  ai: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/>',
+  social: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
+  post: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+  slides: '<rect x="6" y="5" width="12" height="14" rx="2"/><path d="M3 7v10M21 7v10"/>',
+  reel: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l2 5M14 3l2 5M10.5 12.5v5l4-2.5Z"/>',
+  story: '<circle cx="12" cy="12" r="8.5" stroke-dasharray="3 2.2"/><circle cx="12" cy="12" r="4.5"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+  chart: '<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+  meet: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',
+  refresh: '<path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.6 0-1.3-1-1.6-1-2.6 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>',
+  wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2Z"/>'
 };
+const icon = n => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || ICONS.studio) + '</svg>';
 
 function artHTML(p, eager, extra){
   const x = extra ? ' ' + extra : '';
   if (p.style === 'wedding-title') return '<span class="art wedding'+x+'" role="img" aria-label="Wedding film title design reading Our day"><span class="framing"></span><span><small>WEDDING TITLE STUDY</small><strong>Our <em>day.</em></strong></span><span class="play">▷</span></span>';
   if (p.style === 'web-mock') return '<span class="art web'+x+'" role="img" aria-label="'+esc(p.title)+' website concept"><span class="mock"><small>'+esc(String(p.title).toUpperCase())+'</small><strong>New<br><em>Form.</em></strong><i></i></span></span>';
-  return '<span class="art photo'+x+'"><img src="'+esc(rel(p.image))+'" alt="'+esc(p.alt || p.title)+'" loading="'+(eager?'eager':'lazy')+'" decoding="async"></span>';
+  return '<span class="art photo'+x+'"><img src="'+esc(src(p.image))+'" alt="'+esc(p.alt || p.title)+'" loading="'+(eager?'eager':'lazy')+'" decoding="async"></span>';
 }
 
-/* ---------- Mobile menu ---------- */
+/* ---------- Menu ---------- */
 const menuBtn = $('.menu-btn'), nav = $('#site-nav');
 function setMenu(open){ menuBtn.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); }
 menuBtn.onclick = () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
@@ -38,157 +69,311 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(fals
 
 /* ---------- Modal ---------- */
 const modal = $('#modal'), box = $('#body');
-function show(html, cls){ modal.className = cls || ''; box.innerHTML = html; if (!modal.open) modal.showModal(); }
+function show(markup, cls){ modal.className = cls || ''; box.onclick = null; box.innerHTML = markup; if (!modal.open) modal.showModal(); }
 $('.close').onclick = () => modal.close();
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
 
 /* ---------- Booking → WhatsApp ---------- */
+function bookingMessage(service, d){
+  const lines = ['Hi NEGO Technologies, I would like to book: ' + service, '', 'Name: ' + d.name.trim()];
+  if (d.day) lines.push('Preferred date: ' + d.day);
+  if (d.location && d.location.trim()) lines.push('Location: ' + d.location.trim());
+  lines.push('', d.brief.trim());
+  return wa(lines.join('\n'));
+}
+function sent(url){
+  show('<h2 id="dialog-title">Almost done</h2><p>WhatsApp has opened with your request. Press <strong>Send</strong> there and we will reply to confirm the details.</p><a class="pill" href="'+esc(url)+'" target="_blank" rel="noopener">Open WhatsApp again ↗</a>');
+}
+const today = () => { const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); return t.toISOString().slice(0,10); };
 function openBooking(service){
-  const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
   show('<h2 id="dialog-title">'+esc(service)+'</h2>'+
     '<p class="note">Fill this in and WhatsApp will open with your request ready to send.</p>'+
     '<form><label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>'+
-    '<label>Preferred date<input name="day" type="date" min="'+t.toISOString().slice(0,10)+'"></label>'+
-    '<label>Location or online<input name="location" maxlength="180" placeholder="Town, venue or Online"></label>'+
+    '<label>Preferred date<input name="day" type="date" min="'+today()+'"></label>'+
+    '<label>Location or online<input name="location" maxlength="180" placeholder="Town, venue or online"></label>'+
     '<label>Tell us about your project<textarea name="brief" maxlength="1500" required></textarea></label>'+
     '<button class="pill" type="submit">Send on WhatsApp ↗</button></form>');
   const form = box.querySelector('form');
-  form.onsubmit = e => {
-    e.preventDefault();
-    const d = Object.fromEntries(new FormData(form));
-    const lines = ['Hi NEGO Technologies, I would like to book: ' + service, '', 'Name: ' + d.name.trim()];
-    if (d.day) lines.push('Preferred date: ' + d.day);
-    if (d.location.trim()) lines.push('Location: ' + d.location.trim());
-    lines.push('', d.brief.trim());
-    const url = wa(lines.join('\n'));
-    window.open(url, '_blank', 'noopener');
-    show('<h2 id="dialog-title">Almost done</h2><p>WhatsApp has opened with your request. Press <strong>Send</strong> there and we will reply to confirm the details.</p><a class="pill" href="'+esc(url)+'" target="_blank" rel="noopener">Open WhatsApp again ↗</a>');
-  };
+  form.onsubmit = e => { e.preventDefault(); const url = bookingMessage(service, Object.fromEntries(new FormData(form))); window.open(url, '_blank', 'noopener'); sent(url); };
   box.querySelector('input').focus();
 }
 
-/* ---------- Render everything ---------- */
+/* ---------- Render ---------- */
 function render(data){
   const c = data.contact || {};
   WA = String(c.whatsapp || WA).replace(/\D/g, '');
   const ig = String(c.instagram || '').replace(/^@/, '');
   const services = list(data.services);
+  const projects = list(data.projects);
+  projects.forEach((p, i, all) => { let id = slug(p.title); if (all.slice(0, i).some(q => q.id === id)) id += '-' + i; p.id = id; });
 
-  // Hero
-  const h = data.hero || {};
-  setText('#hero-line', h.line); setText('#hero-title', h.title); setText('#hero-text', h.text);
-  setText('#hero-primary', h.primary); setText('#hero-secondary', h.secondary);
-  $('#hero-primary').href = wa("Hi NEGO Technologies, I'd like to book a service.");
+  // Simple bindings
+  $$('[data-text]').forEach(el => { const v = get(data, el.dataset.text); if (v) el.textContent = v; });
+  $$('[data-rich]').forEach(el => { const v = get(data, el.dataset.rich); if (v) el.innerHTML = rich(v); });
+  $$('[data-wa]').forEach(el => el.href = wa(el.dataset.wa));
+  $$('[data-ig]').forEach(el => { if (!ig) { el.hidden = true; return; } el.href = 'https://www.instagram.com/'+ig+'/'; el.querySelector('span').textContent = '@'+ig; });
 
   // Stats
   const stats = list(data.stats).filter(s => s.number);
-  $('#stats').hidden = !stats.length;
-  $('#stats-list').innerHTML = stats.map(s => '<li><strong>'+esc(s.number)+'</strong><span>'+esc(s.label)+'</span></li>').join('');
+  hide('#stats', !stats.length);
+  html('#stats-list', stats.map(s => '<li><strong>'+esc(s.number)+'</strong><span>'+esc(s.label)+'</span></li>').join(''));
 
-  // Services
-  $('#list').innerHTML = services.map((s,i) =>
-    '<article class="reveal"><div class="service-symbol" aria-hidden="true"><svg viewBox="0 0 24 24">'+(ICONS[s.icon] || ICONS.studio)+'</svg></div>'+
-    '<h3>'+esc(s.name)+'</h3><p>'+esc(s.description)+'</p>'+
-    '<button class="link request" data-i="'+i+'">'+esc(s.button || 'Request service')+' →</button></article>').join('');
-  $('#list').querySelectorAll('.request').forEach(b => b.onclick = () => openBooking(services[b.dataset.i].name));
+  // Intro (home + about)
+  const intro = data.intro || {};
+  const img = $('#intro-img');
+  if (img && intro.image) { img.src = src(intro.image); img.alt = intro.alt || ''; }
+  const badge = $('#intro-badge');
+  if (badge) { badge.hidden = !intro.badge; badge.textContent = intro.badge || ''; }
+  html('#why', list(data.why).filter(w => w.title).map(w => '<li class="reveal"><span class="why-ico">'+icon(w.icon)+'</span><span><strong>'+esc(w.title)+'</strong><span>'+esc(w.text)+'</span></span></li>').join(''));
+
+  // Services: home cards
+  const svcHref = s => s.link || (s.icon === 'training' ? '/training/' : '/services/#'+slug(s.name));
+  html('#svc-grid', services.map(s => '<a class="svc-card reveal" href="'+esc(svcHref(s))+'">'+
+    '<span class="service-symbol">'+icon(s.icon)+'</span><h3>'+esc(s.name)+'</h3><p>'+esc(s.description)+'</p><span class="text-link">Learn more →</span></a>').join(''));
+
+  // Services: detail blocks (services page, training page)
+  const detail = $('#svc-detail');
+  if (detail) {
+    const only = detail.dataset.only;
+    const shown = services.filter(s => only ? only.split(',').includes(s.icon) : true);
+    detail.innerHTML = shown.map((s, i) => {
+      const pts = list(s.points).map(p => typeof p === 'string' ? p : p.text).filter(Boolean);
+      const pic = s.image ? '<figure class="svc-pic"><img src="'+esc(src(s.image))+'" alt="'+esc(s.name)+'" loading="lazy"></figure>'
+                          : '<figure class="svc-pic plain"><span class="service-symbol big">'+icon(s.icon)+'</span></figure>';
+      return '<article class="svc-row reveal'+(i % 2 ? ' flip' : '')+'" id="'+slug(s.name)+'">'+pic+
+        '<div><h2>'+esc(s.name)+'</h2><p class="lead">'+esc(s.description)+'</p>'+(s.details ? '<p>'+esc(s.details)+'</p>' : '')+
+        (pts.length ? '<ul class="ticks">'+pts.map(p => '<li>'+esc(p)+'</li>').join('')+'</ul>' : '')+
+        (s.link ? '<a class="pill" href="'+esc(s.link)+'">'+esc(s.button || 'Learn more')+' →</a>' : '<button class="pill request" data-service="'+esc(s.name)+'">'+esc(s.button || 'Book this service')+' →</button>')+'</div></article>';
+    }).join('');
+    detail.querySelectorAll('.request').forEach(b => b.onclick = () => openBooking(b.dataset.service));
+    if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 60); }
+  }
 
   // Books
-  const books = list(data.books);
-  $('#books').hidden = !books.length;
-  $('.catalogue-grid').innerHTML = books.map(b => {
-    const free = !Number(b.price);
-    const action = free
-      ? (b.file ? '<a class="pill small" href="'+esc(rel(b.file))+'" download>Download (PDF) ↓</a>' : '')
-      : '<a class="pill small" target="_blank" rel="noopener" href="'+esc(wa('Hi, I\'d like to order "'+b.title+'" for '+tsh(b.price)+'. Please send me the payment details.'))+'">Order on WhatsApp</a>';
-    const cover = b.cover ? '<img src="'+esc(rel(b.cover))+'" alt="" loading="lazy">' : esc(b.title);
-    return '<article class="entry reveal"><span class="book-cover" aria-hidden="true">'+cover+'</span><h4>'+esc(b.title)+'</h4>'+
-      (b.description ? '<p class="desc">'+esc(b.description)+'</p>' : '')+
-      '<p class="price">'+(free ? 'Free PDF' : esc(tsh(b.price)))+'</p>'+action+'</article>';
-  }).join('');
+  const shelf = $('.catalogue-grid');
+  if (shelf) {
+    shelf.innerHTML = list(data.books).map(b => {
+      const free = !Number(b.price);
+      const action = free
+        ? (b.file ? '<a class="pill small" href="'+esc(src(b.file))+'" download>Download (PDF) ↓</a>' : '')
+        : '<a class="pill small" target="_blank" rel="noopener" href="'+esc(wa('Hi, I\'d like to order "'+b.title+'" for '+tsh(b.price)+'. Please send me the payment details.'))+'">Order on WhatsApp</a>';
+      const cover = b.cover ? '<img src="'+esc(src(b.cover))+'" alt="" loading="lazy">' : esc(b.title);
+      return '<article class="entry reveal"><span class="book-cover" aria-hidden="true">'+cover+'</span><h3>'+esc(b.title)+'</h3>'+
+        (b.description ? '<p class="desc">'+esc(b.description)+'</p>' : '')+'<p class="price">'+(free ? 'Free PDF' : esc(tsh(b.price)))+'</p>'+action+'</article>';
+    }).join('');
+  }
 
-  // Showreel (uploaded video or YouTube link)
+  // Showreel
   const r = data.showreel || {};
   const yt = String(r.youtube || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
-  $('#showreel').hidden = !(r.video || yt);
-  setText('#reel-title', r.title); setText('#reel-text', r.text);
-  if (r.video) $('#reel-frame').innerHTML = '<video controls playsinline preload="metadata"'+(r.poster ? ' poster="'+esc(rel(r.poster))+'"' : '')+'><source src="'+esc(rel(r.video))+'" type="video/mp4"></video>';
-  else if (yt) $('#reel-frame').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+yt[1]+'?rel=0" title="'+esc(r.title || 'Showreel')+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+  hide('#showreel', !(r.video || yt));
+  if (r.video) html('#reel-frame', '<video controls playsinline preload="metadata"'+(r.poster ? ' poster="'+esc(src(r.poster))+'"' : '')+'><source src="'+esc(src(r.video))+'" type="video/mp4"></video>');
+  else if (yt) html('#reel-frame', '<iframe src="https://www.youtube-nocookie.com/embed/'+yt[1]+'?rel=0" title="'+esc(r.title || 'Showreel')+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>');
 
-  // Gallery
+  // Work grid (home: limit, work page: all)
+  const grid = $('#work-grid');
+  if (grid) {
+    const limit = +grid.dataset.limit || 0;
+    const items = limit ? projects.filter(p => p.style === 'photo' && p.image).slice(0, limit) : projects;
+    grid.innerHTML = items.map(p => '<button type="button" class="project reveal" data-id="'+p.id+'">'+artHTML(p)+
+      '<span class="caption"><span><strong>'+esc(p.title)+'</strong><small>'+esc([p.category, p.kind].filter(Boolean).join(' · '))+'</small>'+
+      (p.result ? '<span class="result">'+esc(p.result)+'</span>' : '')+'</span><b aria-hidden="true">↗</b></span></button>').join('');
+    grid.querySelectorAll('.project').forEach(b => b.onclick = () => openProject(projects.find(p => p.id === b.dataset.id), services));
+  }
+
   renderGallery(data.gallery || {});
 
   // Packages
-  const pk = data.packages || {}, items = list(pk.items).filter(p => p.name);
-  $('#packages').hidden = !items.length;
-  setText('#packages-title', pk.title); setText('#packages-text', pk.text);
-  $('#package-grid').innerHTML = items.map((p,i) =>
+  const pk = data.packages || {}, pkItems = list(pk.items).filter(p => p.name);
+  hide('#packages', !pkItems.length);
+  html('#package-grid', pkItems.map(p =>
     '<article class="package reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+
     (p.service ? '<span class="svc">'+esc(p.service)+'</span>' : '')+'<h3>'+esc(p.name)+'</h3>'+
     (Number(p.price) ? '<p class="from">Starting from</p><p class="amount">'+esc(tsh(p.price))+'</p>' : '<p class="from">Price on request</p>')+
     '<ul>'+list(p.features).map(f => '<li>'+esc(typeof f === 'string' ? f : f.text)+'</li>').join('')+'</ul>'+
-    '<a class="pill" target="_blank" rel="noopener" href="'+esc(wa('Hi NEGO Technologies, I am interested in the "'+p.name+'" package'+(p.service ? ' ('+p.service+')' : '')+'.'))+'">Choose this package</a></article>').join('');
+    '<a class="pill" target="_blank" rel="noopener" href="'+esc(wa('Hi NEGO Technologies, I am interested in the "'+p.name+'" package'+(p.service ? ' ('+p.service+')' : '')+'.'))+'">Choose this package</a></article>').join(''));
 
   // Process
-  const pr = data.process || {}, steps = list(pr.steps).filter(s => s.title);
-  $('#process').hidden = !steps.length;
-  setText('#process-title', pr.title);
-  $('#steps').innerHTML = steps.map(s => '<li class="reveal"><h3>'+esc(s.title)+'</h3><p>'+esc(s.text)+'</p></li>').join('');
+  const steps = list((data.process || {}).steps).filter(s => s.title);
+  hide('#process', !steps.length);
+  html('#steps', steps.map(s => '<li class="reveal"><h3>'+esc(s.title)+'</h3><p>'+esc(s.text)+'</p></li>').join(''));
 
   // Testimonials
   const qs = list(data.testimonials).filter(q => q.quote);
-  $('#testimonials').hidden = !qs.length;
-  $('#quote-grid').innerHTML = qs.map(q => {
-    const pic = q.photo ? '<img src="'+esc(rel(q.photo))+'" alt="" loading="lazy">' : '<span class="ini" aria-hidden="true">'+esc(String(q.name || '?').trim().charAt(0).toUpperCase())+'</span>';
+  hide('#testimonials', !qs.length);
+  html('#quote-grid', qs.map(q => {
+    const pic = q.photo ? '<img src="'+esc(src(q.photo))+'" alt="" loading="lazy">' : '<span class="ini" aria-hidden="true">'+esc(String(q.name || '?').trim().charAt(0).toUpperCase())+'</span>';
     return '<figure class="quote reveal"><blockquote>'+esc(q.quote)+'</blockquote><figcaption class="who">'+pic+'<span><strong>'+esc(q.name)+'</strong><span>'+esc(q.role)+'</span></span></figcaption></figure>';
-  }).join('');
+  }).join(''));
 
-  // About + team
+  // About page
   const a = data.about || {};
-  setText('#about-title', a.title);
-  $('#about-text').textContent = a.text || '';
-  $('#facts').innerHTML = list(a.facts).map(f => '<li><strong>'+esc(f.big)+'</strong><span>'+esc(f.text)+'</span></li>').join('');
+  const at = $('#about-text'); if (at) at.textContent = a.text || '';
+  html('#facts', list(a.facts).map(f => '<li><strong>'+esc(f.big)+'</strong><span>'+esc(f.text)+'</span></li>').join(''));
   const team = list(data.team).filter(t => t.name);
-  $('#team-grid').hidden = !team.length;
-  $('#team-grid').innerHTML = team.map(t => '<article class="member reveal">'+(t.photo ? '<img src="'+esc(rel(t.photo))+'" alt="'+esc(t.name)+'" loading="lazy">' : '')+
-    '<div><strong>'+esc(t.name)+'</strong><span>'+esc(t.role)+'</span>'+(t.bio ? '<p>'+esc(t.bio)+'</p>' : '')+'</div></article>').join('');
+  hide('#team-wrap', !team.length);
+  html('#team-grid', team.map(t => '<article class="member reveal">'+(t.photo ? '<img src="'+esc(src(t.photo))+'" alt="'+esc(t.name)+'" loading="lazy">' : '')+
+    '<div><strong>'+esc(t.name)+'</strong><span>'+esc(t.role)+'</span>'+(t.bio ? '<p>'+esc(t.bio)+'</p>' : '')+'</div></article>').join(''));
 
   // FAQ
   const faq = list(data.faq).filter(f => f.q);
-  $('#faq').hidden = !faq.length;
-  $('#faq-list').innerHTML = faq.map(f => '<details class="reveal"><summary>'+esc(f.q)+'</summary><p>'+esc(f.a)+'</p></details>').join('');
+  hide('#faq', !faq.length);
+  html('#faq-list', faq.map(f => '<details class="reveal"><summary>'+esc(f.q)+'</summary><p>'+esc(f.a)+'</p></details>').join(''));
 
-  // Contact
-  const rows = [['WhatsApp', c.whatsapp, wa()]];
-  if (c.email) rows.push(['Email', c.email, 'mailto:'+c.email]);
-  if (ig) rows.push(['Instagram', '@'+ig, 'https://www.instagram.com/'+ig+'/']);
-  if (c.location) rows.push(['Location', c.location]);
-  if (c.hours) rows.push(['Hours', c.hours]);
-  if (c.payments) rows.push(['Payments', c.payments]);
-  $('#contact-list').innerHTML = rows.map(([k,v,href]) =>
-    '<li><span>'+esc(k)+'</span>'+(href ? '<a href="'+esc(href)+'"'+(href.startsWith('http')?' target="_blank" rel="noopener"':'')+'>'+esc(v)+'</a>' : '<b>'+esc(v)+'</b>')+'</li>').join('');
-  const hello = wa("Hi NEGO Technologies, I'd like to discuss a project.");
-  $('#wa-main').href = hello;
-  document.querySelectorAll('.wa-float').forEach(el => el.href = hello);
-  const igFoot = $('#ig-foot');
-  if (ig) { igFoot.href = 'https://www.instagram.com/'+ig+'/'; igFoot.querySelector('span').textContent = '@'+ig; } else igFoot.hidden = true;
+  // Contact details (contact page cards + footer list)
+  const rows = [['wa', 'WhatsApp', c.whatsapp, wa()]];
+  if (c.email) rows.push(['mail', 'Email', c.email, 'mailto:'+c.email]);
+  if (ig) rows.push(['insta', 'Instagram', '@'+ig, 'https://www.instagram.com/'+ig+'/']);
+  if (c.location) rows.push(['pin', 'Location', c.location]);
+  if (c.hours) rows.push(['clock', 'Hours', c.hours]);
+  if (c.payments) rows.push(['card', 'Payments', c.payments]);
+  const link = (v, href) => href ? '<a href="'+esc(href)+'"'+(href.startsWith('http') ? ' target="_blank" rel="noopener"' : '')+'>'+esc(v)+'</a>' : '<b>'+esc(v)+'</b>';
+  html('#contact-cards', rows.map(([ic, k, v, href]) => '<div class="c-card reveal"><span class="why-ico">'+icon(ic)+'</span><span><small>'+esc(k)+'</small>'+link(v, href)+'</span></div>').join(''));
+  html('#foot-contact', rows.map(([, k, v, href]) => '<li>'+link(v, href)+'</li>').join(''));
+  html('#foot-services', services.map(s => '<li><a href="'+esc(svcHref(s))+'">'+esc(s.name)+'</a></li>').join(''));
 
-  renderProjects(list(data.projects), services);
+  // Contact page booking form
+  const form = $('#book-form');
+  if (form) {
+    const sel = $('#book-service');
+    sel.innerHTML = services.map(s => '<option>'+esc(s.name)+'</option>').join('') + '<option>Something else</option>';
+    form.querySelector('[type=date]').min = today();
+    form.onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(form)); const url = bookingMessage(d.service, d); window.open(url, '_blank', 'noopener'); sent(url); };
+  }
+
+  renderSocial(data.social);
+  renderCarousel(projects, services);
   watchReveals();
+}
+
+/* ---------- Social media packages page ---------- */
+function renderSocial(sm){
+  const gridEl = $('#sm-grid');
+  if (!gridEl || !sm) return;
+  const pkgs = list(sm.packages).filter(p => p.name);
+  const keys = pkgs.map(p => p.name.toLowerCase());
+  let bill = 'monthly';
+  const mix = p => [['Posters', +p.posters || 0, 'a'], ['Carousels', +p.carousels || 0, 'b'], ['Reels', +p.reels || 0, 'c']];
+  const total = p => mix(p).reduce((n, m) => n + m[1], 0);
+  function cards(){
+    gridEl.innerHTML = pkgs.map(p => {
+      const full = p.monthly * 12, save = full - p.yearly;
+      const price = bill === 'monthly'
+        ? '<p class="amount">'+esc(tsh(p.monthly))+'<small>/ month</small></p><p class="sub">'+esc(tsh(p.yearly))+' a year if paid yearly</p>'
+        : '<p class="amount">'+esc(tsh(p.yearly))+'<small>/ year</small></p><p class="sub">'+esc(tsh(Math.round(p.yearly/12)))+' a month on average · you save '+esc(tsh(save))+'</p>';
+      const t = total(p);
+      const bar = mix(p).map(([k, n, c]) => n ? '<i class="seg '+c+'" style="flex:'+n+'" title="'+n+' '+k+'"></i>' : '').join('');
+      const legend = mix(p).map(([k, n, c]) => '<span><b class="dot '+c+'"></b>'+n+' '+k.toLowerCase()+'</span>').join('') + '<span><b class="dot d"></b>'+esc(p.stories)+' story frames</span>';
+      return '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+
+        '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('social')+esc(p.platforms)+' platform'+(+p.platforms === 1 ? '' : 's')+'</span></div>'+
+        price+'<p class="tagline">'+esc(p.tagline)+'</p>'+
+        '<div class="mixbox"><p><strong>'+t+'</strong> posts a month</p><div class="bar">'+bar+'</div><div class="legend">'+legend+'</div></div>'+
+        '<ul class="ticks">'+list(p.highlights).map(h => '<li>'+esc(typeof h === 'string' ? h : h.text)+'</li>').join('')+'</ul>'+
+        '<a class="pill" href="#sm-start" data-pick="'+esc(p.name)+'">Choose '+esc(p.name)+'</a></article>';
+    }).join('');
+    gridEl.querySelectorAll('[data-pick]').forEach(a => a.onclick = () => { $('#sm-package').value = a.dataset.pick; $('#sm-form [name=billing]').value = bill; syncPlatforms(); });
+    watchReveals();
+  }
+  $$('.billing button').forEach(b => b.onclick = () => {
+    bill = b.dataset.bill; $$('.billing button').forEach(x => x.setAttribute('aria-pressed', x === b)); cards();
+    gridEl.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  });
+  cards();
+  const dn = $('#sm-discount'); if (dn) dn.textContent = sm.discountNote ? '¹ ' + sm.discountNote : '';
+  const an = $('#sm-ads'); if (an) an.textContent = sm.adsNote || '';
+
+  // Compare table + mobile tabs
+  const table = $('#sm-table'), tabs = $('#sm-tabs');
+  const rows = list(sm.compare).filter(r => r.label);
+  $('#sm-compare-note').textContent = sm.compareNote || '';
+  table.innerHTML = '<thead><tr><th scope="col"><span class="sr">Service</span></th>'+pkgs.map((p,i) => '<th scope="col" class="c'+i+(p.highlight ? ' hot' : '')+'">'+esc(p.name)+'<small>'+esc(tsh(p.monthly))+' / month</small></th>').join('')+'</tr></thead><tbody>'+
+    rows.map(r => '<tr><th scope="row"><span class="lbl"><span class="why-ico sm">'+icon(r.icon)+'</span>'+esc(r.label)+'</span></th>'+keys.map((k,i) => {
+      const v = r[k] ?? ''; const no = /^not included$/i.test(v);
+      return '<td class="c'+i+(no ? ' no' : '')+'">'+(no ? '<span class="x" aria-hidden="true">—</span> ' : '')+esc(v)+'</td>'; }).join('')+'</tr>').join('')+'</tbody>';
+  const startIdx = Math.max(0, pkgs.findIndex(p => p.highlight));
+  table.dataset.active = startIdx;
+  tabs.innerHTML = pkgs.map((p,i) => '<button type="button" role="tab" aria-selected="'+(i===startIdx)+'" data-i="'+i+'">'+esc(p.name)+'</button>').join('');
+  tabs.querySelectorAll('button').forEach(b => b.onclick = () => { table.dataset.active = b.dataset.i; tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b)); });
+
+  // Counting infographic (uses the highlighted package as the example)
+  const ex = pkgs[startIdx];
+  $('#sm-count-text').textContent = sm.countText || '';
+  $('#sm-count-text2').textContent = sm.countText2 || '';
+  if (ex) {
+    const tile = (n, c, label, ic) => '<div class="tile-row"><div class="tiles">'+Array.from({length:+n||0}, () => '<i class="tile '+c+'">'+icon(ic)+'</i>').join('')+'</div><span><b>'+esc(n)+'</b> '+label+'</span></div>';
+    $('#sm-count-graphic').innerHTML = '<p class="ex">'+esc(ex.name)+'</p>'+
+      tile(ex.posters, 'a', 'posters', 'image') + tile(ex.carousels, 'b', 'carousels', 'slides') + tile(ex.reels, 'c', 'Reels', 'reel') +
+      '<div class="sum"><b>= '+total(ex)+'</b> posts <span>+ '+esc(ex.stories)+' Story frames</span></div>';
+  }
+
+  // Includes, steps, add-ons, notes
+  html('#sm-includes', list(sm.includes).map(x => '<li class="reveal"><span class="why-ico">'+icon(x.icon)+'</span><strong>'+esc(x.title)+'</strong><span>'+esc(x.text)+'</span></li>').join(''));
+  $('#sm-steps-intro').textContent = sm.stepsIntro || '';
+  html('#sm-steps', list(sm.steps).map((x,i) => '<li class="reveal"><span class="num">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></li>').join(''));
+  html('#sm-addons', '<thead><tr><th scope="col">Service</th><th scope="col">Unit</th><th scope="col">From</th></tr></thead><tbody>'+
+    list(sm.addons).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
+  html('#sm-notes', list(sm.notes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
+
+  // Start form → WhatsApp
+  const form = $('#sm-form'), sel = $('#sm-package'), err = $('#sm-error');
+  sel.innerHTML = pkgs.map(p => '<option value="'+esc(p.name)+'">'+esc(p.name)+' ('+esc(p.platforms)+' platform'+(+p.platforms === 1 ? '' : 's')+')</option>').join('');
+  sel.value = ex ? ex.name : sel.value;
+  form.querySelector('[type=date]').min = today();
+  const limit = () => +(pkgs.find(p => p.name === sel.value) || {}).platforms || 1;
+  function syncPlatforms(){
+    const n = limit(), boxes = $$('[name=platforms]', form), on = boxes.filter(b => b.checked);
+    $('#sm-plat-legend').textContent = 'Platforms (choose ' + n + ')';
+    boxes.forEach(b => b.disabled = !b.checked && on.length >= n);
+    err.textContent = '';
+  }
+  sel.onchange = syncPlatforms;
+  form.addEventListener('change', e => { if (e.target.name === 'platforms') syncPlatforms(); });
+  syncPlatforms();
+  form.onsubmit = e => {
+    e.preventDefault();
+    const fd = new FormData(form), plats = fd.getAll('platforms');
+    if (!plats.length) { err.textContent = 'Choose at least one platform.'; return; }
+    const p = pkgs.find(x => x.name === fd.get('package'));
+    const yearly = fd.get('billing') === 'yearly';
+    const lines = ['Hi NEGO Technologies, I would like to start social media management.', '',
+      'Business: ' + fd.get('business').trim(),
+      'Package: ' + p.name + ' (' + (yearly ? tsh(p.yearly) + ' per year' : tsh(p.monthly) + ' per month') + ')',
+      'Platforms: ' + plats.join(', ')];
+    if (fd.get('start')) lines.push('Preferred start date: ' + fd.get('start'));
+    const url = wa(lines.join('\n'));
+    window.open(url, '_blank', 'noopener'); sent(url);
+  };
+}
+
+/* ---------- Project modal ---------- */
+function openProject(p, services){
+  if (!p) return;
+  const shots = list(p.images).map(i => typeof i === 'string' ? i : i.image).filter(Boolean);
+  show('<h2 id="dialog-title">'+esc(p.title)+'</h2>'+(p.result ? '<span class="result">'+esc(p.result)+'</span>' : '')+'<p>'+esc(p.description)+'</p>'+artHTML(p, true)+
+    (shots.length ? '<div class="shots">'+shots.map(s => '<img src="'+esc(src(s))+'" alt="'+esc(p.title)+'" loading="lazy">').join('')+'</div>' : '')+'<div class="actions"></div>');
+  box.querySelector('.art')?.classList.add('motion');
+  box.querySelector('.play')?.remove();
+  const actions = box.querySelector('.actions');
+  if (p.link) actions.insertAdjacentHTML('beforeend','<a class="pill" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+esc(p.linkLabel || 'Open project')+' ↗</a>');
+  const book = document.createElement('button');
+  book.type = 'button'; book.className = 'pill';
+  book.textContent = 'Request something similar';
+  book.onclick = () => openBooking(services.some(s => s.name === p.service) ? p.service : (p.category || p.title));
+  actions.append(book);
 }
 
 /* ---------- Gallery + lightbox ---------- */
 function renderGallery(g){
   const items = list(g.items).filter(i => i.image);
-  $('#gallery').hidden = !items.length;
-  if (!items.length) return;
-  setText('#gallery-title', g.title);
+  hide('#gallery', !items.length);
+  const grid = $('#gallery-grid');
+  if (!items.length || !grid) return;
   const cats = [...new Set(items.map(i => i.category).filter(Boolean))];
   const filter = $('#gallery-filter');
   filter.innerHTML = cats.length > 1 ? ['All', ...cats].map((cat,i) => '<button type="button" aria-pressed="'+(i===0)+'" data-cat="'+esc(i ? cat : '')+'">'+esc(cat)+'</button>').join('') : '';
-  const grid = $('#gallery-grid');
   const draw = cat => {
     const shown = items.filter(i => !cat || i.category === cat);
-    grid.innerHTML = shown.map((i,n) => '<button type="button" data-n="'+n+'" aria-label="Open photo: '+esc(i.alt || i.category || 'photo')+'"><img src="'+esc(rel(i.image))+'" alt="'+esc(i.alt || '')+'" loading="lazy" decoding="async"></button>').join('');
+    grid.innerHTML = shown.map((i,n) => '<button type="button" data-n="'+n+'" aria-label="Open photo: '+esc(i.alt || i.category || 'photo')+'"><img src="'+esc(src(i.image))+'" alt="'+esc(i.alt || '')+'" loading="lazy" decoding="async"></button>').join('');
     grid.querySelectorAll('button').forEach(b => b.onclick = () => openLightbox(shown, +b.dataset.n));
   };
   filter.querySelectorAll('button').forEach(b => b.onclick = () => {
@@ -199,68 +384,27 @@ function renderGallery(g){
 }
 function openLightbox(items, n){
   const at = i => { n = (i + items.length) % items.length; const it = items[n];
-    show('<img src="'+esc(rel(it.image))+'" alt="'+esc(it.alt || '')+'"><p>'+esc(it.alt || it.category || '')+' · '+(n+1)+' / '+items.length+'</p>', 'lightbox'); };
+    show('<img src="'+esc(src(it.image))+'" alt="'+esc(it.alt || '')+'"><p>'+esc(it.alt || it.category || '')+' · '+(n+1)+' / '+items.length+'</p>', 'lightbox');
+    box.onclick = e => { if (e.target.tagName === 'IMG') at(n+1); }; };
   at(n);
   const keys = e => { if (!modal.open) return document.removeEventListener('keydown', keys);
     if (e.key === 'ArrowRight') at(n+1); if (e.key === 'ArrowLeft') at(n-1); };
   document.addEventListener('keydown', keys);
-  box.onclick = e => { if (e.target.tagName === 'IMG') at(n+1); };
 }
 
-/* ---------- Portfolio + featured carousel ---------- */
-function renderProjects(projects, services){
-  const used = {};
-  projects.forEach(p => { let id = slug(p.title); while (used[id]) id += '-2'; used[id] = 1; p.id = id; });
-
-  function openProject(p){
-    const shots = list(p.images).map(i => typeof i === 'string' ? i : i.image).filter(Boolean);
-    show('<h2 id="dialog-title">'+esc(p.title)+'</h2>'+(p.result ? '<span class="result">'+esc(p.result)+'</span>' : '')+'<p>'+esc(p.description)+'</p>'+artHTML(p, true)+
-      (shots.length ? '<div class="shots">'+shots.map(s => '<img src="'+esc(rel(s))+'" alt="'+esc(p.title)+'" loading="lazy">').join('')+'</div>' : '')+'<div class="actions"></div>');
-    box.querySelector('.art')?.classList.add('motion');
-    box.querySelector('.play')?.remove();
-    const actions = box.querySelector('.actions');
-    if (p.link) actions.insertAdjacentHTML('beforeend','<a class="pill" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+esc(p.linkLabel || 'Open project')+' ↗</a>');
-    const book = document.createElement('button');
-    book.type = 'button'; book.className = 'pill';
-    book.textContent = 'Request something similar';
-    book.onclick = () => openBooking(services.some(s => s.name === p.service) ? p.service : (p.category || p.title));
-    actions.append(book);
-  }
-
-  const track = $('.work-track');
-  track.innerHTML = projects.map(p =>
-    '<button type="button" class="project" id="'+p.id+'">'+artHTML(p)+
-    '<span class="caption"><span><strong>'+esc(p.title)+'</strong><small>'+esc([p.category, p.kind].filter(Boolean).join(' · '))+'</small>'+
-    (p.result ? '<span class="result">'+esc(p.result)+'</span>' : '')+'</span><b aria-hidden="true">↗</b></span></button>').join('');
-  projects.forEach(p => { document.getElementById(p.id).onclick = () => openProject(p); });
-
-  const workNav = $('.work-nav'), [prevW, nextW] = workNav.querySelectorAll('button');
-  function updateWork(){
-    const rest = track.scrollWidth - track.clientWidth;
-    workNav.hidden = rest < 2;
-    prevW.disabled = track.scrollLeft < 2;
-    nextW.disabled = track.scrollLeft >= rest - 2;
-  }
-  function moveWork(dir){
-    if (!track.firstElementChild) return;
-    const w = track.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
-    track.scrollBy({left: dir*w, behavior: reduced.matches ? 'instant' : 'smooth'});
-  }
-  prevW.onclick = () => moveWork(-1);
-  nextW.onclick = () => moveWork(1);
-  track.addEventListener('scroll', updateWork, {passive:true});
-  const workObserver = new ResizeObserver(updateWork); workObserver.observe(track);
-
-  // Carousel: featured projects
+/* ---------- Featured carousel (home) ---------- */
+function renderCarousel(projects, services){
+  const carousel = $('#featured');
+  if (!carousel) return;
   const featured = projects.filter(p => p.featured !== false);
-  const carousel = $('#featured'), slidesEl = $('.slides', carousel);
+  const slidesEl = $('.slides', carousel);
   if (!featured.length) { carousel.hidden = true; return; }
   slidesEl.innerHTML = featured.map((p,i) =>
     '<div class="slide'+(i===0?' active':'')+'"'+(i?' inert':'')+' role="group" aria-roledescription="slide" aria-label="'+(i+1)+' of '+featured.length+'">'+
-    artHTML(p, i===0, 'featured-pos')+
+    artHTML(p, true, 'featured-pos')+
     '<p class="kicker">Featured '+esc(String(p.kind || 'project').toLowerCase())+'</p><h2>'+esc(p.title)+'</h2><p class="cat">'+esc(p.category)+'</p>'+
     '<button type="button" class="pill" data-open="'+p.id+'">View project ↓</button></div>').join('');
-  slidesEl.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openProject(projects.find(p => p.id === b.dataset.open)));
+  slidesEl.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openProject(projects.find(p => p.id === b.dataset.open), services));
 
   const slides = [...slidesEl.children], count = $('.slide-count'), toggle = $('.toggle'), controls = $('.slide-controls');
   count.textContent = '1 / ' + slides.length;
@@ -293,7 +437,7 @@ const revealObserver = 'IntersectionObserver' in window
   ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'})
   : null;
 function watchReveals(){
-  document.querySelectorAll('.reveal:not(.in)').forEach(el => revealObserver ? revealObserver.observe(el) : el.classList.add('in'));
+  $$('.reveal:not(.in)').forEach(el => revealObserver ? revealObserver.observe(el) : el.classList.add('in'));
 }
 
 /* ---------- Earth video + floating WhatsApp ---------- */
@@ -305,8 +449,7 @@ function syncVideo(){
   if (!videoVisible || document.hidden || reduced.matches || state.paused) { video.pause(); return; }
   video.play().catch(() => {});
 }
-const videoObserver = new IntersectionObserver(([en]) => { videoVisible = en.isIntersecting; syncVideo(); });
-if (video) videoObserver.observe(video);
+if (video) { const videoObserver = new IntersectionObserver(([en]) => { videoVisible = en.isIntersecting; syncVideo(); }); videoObserver.observe(video); }
 const mastObserver = new IntersectionObserver(([en]) => float.classList.toggle('away', en.isIntersecting), {threshold:0.15});
 mastObserver.observe($('.mast'));
 reduced.addEventListener('change', syncVideo);
@@ -315,8 +458,8 @@ document.addEventListener('visibilitychange', syncVideo);
 $('#year').textContent = new Date().getFullYear();
 watchReveals();
 
-fetch('content/site.json', {cache: 'no-cache'})
+fetch('/content/site.json', {cache: 'no-cache'})
   .then(r => { if (!r.ok) throw Error(r.status); return r.json(); })
   .then(render)
-  .catch(() => { $('#list').textContent = 'Could not load this section. Please refresh the page.'; document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')); });
+  .catch(() => $$('.reveal').forEach(el => el.classList.add('in')));
 }

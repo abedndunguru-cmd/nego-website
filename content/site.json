@@ -1,30 +1,427 @@
 {
   "hero": {
     "line": "Creative & IT studio · Tanzania",
-    "title": "We capture your moments and build your brand online.",
-    "text": "Photography, video, websites and digital marketing for businesses, schools and families across Tanzania.",
+    "title": "We capture your *moments* and build your brand online.",
+    "text": "Photography, video, websites, digital marketing and AI for businesses, schools and families across Tanzania.",
     "primary": "Book on WhatsApp",
     "secondary": "See our work"
   },
   "stats": [],
+  "intro": {
+    "kicker": "About us",
+    "title": "One studio for your *camera*, your code and your campaign.",
+    "text": "NEGO Technologies is an independent creative and IT studio in Tanzania. We photograph and film your important moments, build websites that work well on every phone, and run the digital marketing that brings clients to you.",
+    "image": "/uploads/wedding-photography.webp",
+    "alt": "Bride and groom holding their marriage certificates, photographed by NEGO Technologies",
+    "badge": "",
+    "button": "More about us"
+  },
+  "why": [
+    {
+      "icon": "team",
+      "title": "One team, every skill",
+      "text": "Photos, video, websites and marketing from the same team, so your brand looks the same everywhere."
+    },
+    {
+      "icon": "star",
+      "title": "Real client work",
+      "text": "From Ahava Secondary School’s website to wedding photography, our portfolio is real projects for real clients."
+    },
+    {
+      "icon": "chat",
+      "title": "Easy to reach",
+      "text": "Book, ask questions and follow up on WhatsApp, the way you already talk every day."
+    },
+    {
+      "icon": "pin",
+      "title": "Local and online",
+      "text": "Based in Tanzania, working on location or online."
+    }
+  ],
+  "home": {
+    "servicesTitle": "What we *do*",
+    "workTitle": "Selected *work*"
+  },
+  "pages": {
+    "services": {
+      "title": "Our *services*",
+      "text": "Photography, video, websites, digital marketing, AI and training. Everything your brand needs, from one team."
+    },
+    "work": {
+      "title": "Our *work*",
+      "text": "Real projects for real clients across Tanzania."
+    },
+    "training": {
+      "title": "Computer and *AI* training",
+      "text": "Practical computer and AI skills in simple language: personal lessons, easy-to-follow books and hands-on practice."
+    },
+    "about": {
+      "title": "About *us*",
+      "text": "An independent creative and IT studio in Tanzania."
+    },
+    "contact": {
+      "title": "Let’s *talk*",
+      "text": "Book a service or ask a question. We reply on WhatsApp."
+    }
+  },
   "contact": {
     "whatsapp": "+255 717 460 096",
     "email": "info@negotechnologies.co.tz",
-    "location": "",
+    "location": "Dar es Salaam, Tanzania",
     "hours": "",
     "payments": "",
     "instagram": "negixdesign"
   },
   "services": [
-    { "name": "Photography & Videography", "description": "Photography, filming and video editing for corporate events, weddings, family sessions and training programmes.", "button": "Book photography", "icon": "camera" },
-    { "name": "Websites & IT Services", "description": "Portfolio sites, school and business websites, and practical IT consultations.", "button": "Discuss a website", "icon": "code" },
-    { "name": "Digital Marketing", "description": "Content planning, advertising creative and social media reviews.", "button": "Plan a campaign", "icon": "marketing" },
-    { "name": "Computer Training", "description": "Learn Word, Excel and PowerPoint through personal lessons and downloadable books.", "button": "Book a lesson", "icon": "training" }
+    {
+      "name": "Photography & Videography",
+      "description": "Photography, filming and video editing for corporate events, weddings, family sessions and training programmes.",
+      "button": "Book photography",
+      "icon": "camera",
+      "details": "",
+      "image": "/uploads/wedding-photography.webp",
+      "points": []
+    },
+    {
+      "name": "Websites & IT Services",
+      "description": "Portfolio sites, school and business websites, and practical IT consultations.",
+      "button": "Discuss a website",
+      "icon": "code",
+      "details": "",
+      "image": "/uploads/ahava-school.webp",
+      "points": []
+    },
+    {
+      "name": "Digital Marketing",
+      "description": "Content planning, advertising creative and social media reviews.",
+      "button": "Plan a campaign",
+      "icon": "marketing",
+      "details": "",
+      "image": "/uploads/noma-sana-sana.webp",
+      "points": []
+    },
+    {
+      "name": "Social Media Management",
+      "icon": "social",
+      "link": "/social-media/",
+      "button": "See packages and prices",
+      "description": "We plan, design and publish your posts, reply to your customers and report results every month. Three packages: Standard, Elite and Premium.",
+      "details": "Choose a package based on the platforms you use, the content you need and how much time you want us to spend talking with your customers.",
+      "image": "",
+      "points": [
+        "Instagram, Facebook, TikTok and LinkedIn",
+        "Posts, carousels, Reels and Stories",
+        "Monthly or yearly plans, with 10% off yearly"
+      ]
+    },
+    {
+      "name": "Computer Training",
+      "description": "Learn Word, Excel and PowerPoint through personal lessons and downloadable books.",
+      "button": "Book a lesson",
+      "icon": "training",
+      "details": "",
+      "image": "",
+      "points": []
+    },
+    {
+      "name": "AI Content & Training",
+      "description": "We create AI-powered videos, images, websites, apps and other digital content, and teach people how to use AI tools in simple, everyday language.",
+      "button": "Discuss an AI project",
+      "icon": "ai",
+      "details": "",
+      "image": "",
+      "points": [
+        "AI videos and images for your brand",
+        "Websites, apps and digital content made with AI tools",
+        "Simple AI lessons for individuals, teams and businesses"
+      ]
+    }
   ],
+  "social": {
+    "title": "Social media *management*",
+    "text": "Choose a package based on the platforms you use, the content you need and how much time you want us to spend talking with your customers.",
+    "discountNote": "Get 10% off when you pay for all 12 months in advance. The yearly average shows the cost of one month within the yearly plan.",
+    "adsNote": "Your paid advertising budget is separate from the management fee.",
+    "packages": [
+      {
+        "name": "Standard",
+        "platforms": 1,
+        "tagline": "For a business that wants to post on schedule on one page. We use the photos and videos you send to prepare 8 posts, including 2 Reels.",
+        "monthly": 350000,
+        "yearly": 3780000,
+        "posters": 5,
+        "carousels": 1,
+        "reels": 2,
+        "stories": 4,
+        "highlight": false,
+        "highlights": [
+          "1 platform",
+          "8 posts a month, including 2 Reels",
+          "4 Story frames",
+          "You send the photos and videos",
+          "Comments and messages: 15 minutes, 3 days a week",
+          "Monthly report"
+        ]
+      },
+      {
+        "name": "Elite",
+        "platforms": 2,
+        "tagline": "For a business that wants to receive and follow up customer questions. You get 12 posts, one photo and video session, and one Meta Ads campaign managed.",
+        "monthly": 750000,
+        "yearly": 8100000,
+        "posters": 6,
+        "carousels": 2,
+        "reels": 4,
+        "stories": 8,
+        "highlight": true,
+        "highlights": [
+          "2 platforms",
+          "12 posts a month, including 4 Reels",
+          "8 Story frames",
+          "1 photo and video session (2 hours)",
+          "1 Meta Ads campaign managed",
+          "Weekly list of interested customers",
+          "30-minute review every month"
+        ]
+      },
+      {
+        "name": "Premium",
+        "platforms": 3,
+        "tagline": "For a business with many products or services and ongoing campaigns. You get 20 posts, two recording sessions and follow-up of customers who show buying interest.",
+        "monthly": 1500000,
+        "yearly": 16200000,
+        "posters": 8,
+        "carousels": 4,
+        "reels": 8,
+        "stories": 16,
+        "highlight": false,
+        "highlights": [
+          "3 platforms",
+          "20 posts a month, including 8 Reels",
+          "16 Story frames",
+          "2 photo and video sessions (2 hours each)",
+          "Up to 3 Meta Ads campaigns",
+          "Weekly lead list and follow-up",
+          "Weekly and monthly reports"
+        ]
+      }
+    ],
+    "compareNote": "Post counts are the total for one business across all chosen platforms. Choose from Instagram, Facebook, TikTok and LinkedIn, depending on your content.",
+    "compare": [
+      {
+        "icon": "social",
+        "label": "Platforms managed",
+        "standard": "1",
+        "elite": "2",
+        "premium": "3"
+      },
+      {
+        "icon": "post",
+        "label": "Total posts",
+        "standard": "8",
+        "elite": "12",
+        "premium": "20"
+      },
+      {
+        "icon": "image",
+        "label": "Images or posters",
+        "standard": "5",
+        "elite": "6",
+        "premium": "8"
+      },
+      {
+        "icon": "slides",
+        "label": "Carousels (2–5 slides)",
+        "standard": "1",
+        "elite": "2",
+        "premium": "4"
+      },
+      {
+        "icon": "reel",
+        "label": "Reels (up to 60 seconds)",
+        "standard": "2",
+        "elite": "4",
+        "premium": "8"
+      },
+      {
+        "icon": "story",
+        "label": "Extra Stories (frames)",
+        "standard": "4",
+        "elite": "8",
+        "premium": "16"
+      },
+      {
+        "icon": "camera",
+        "label": "Photo and video shoot",
+        "standard": "You send the files",
+        "elite": "1 session of 2 hours",
+        "premium": "2 sessions of 2 hours each"
+      },
+      {
+        "icon": "search",
+        "label": "Competitor research",
+        "standard": "At the start",
+        "elite": "Every quarter",
+        "premium": "Every month"
+      },
+      {
+        "icon": "chat",
+        "label": "Comments and direct messages",
+        "standard": "15 minutes, 3 days a week",
+        "elite": "30 minutes per working day",
+        "premium": "60 minutes per working day"
+      },
+      {
+        "icon": "target",
+        "label": "Interested customers (leads)",
+        "standard": "We pass on enquiries",
+        "elite": "Weekly list",
+        "premium": "Weekly list and follow-up"
+      },
+      {
+        "icon": "marketing",
+        "label": "Meta Ads",
+        "standard": "Not included",
+        "elite": "1 campaign",
+        "premium": "Up to 3 campaigns"
+      },
+      {
+        "icon": "chart",
+        "label": "Performance report",
+        "standard": "Monthly",
+        "elite": "Monthly",
+        "premium": "Weekly and monthly"
+      },
+      {
+        "icon": "meet",
+        "label": "Review meeting",
+        "standard": "In writing",
+        "elite": "30 minutes a month",
+        "premium": "2 sessions of 30 minutes"
+      },
+      {
+        "icon": "refresh",
+        "label": "Revision rounds",
+        "standard": "1 round",
+        "elite": "2 rounds",
+        "premium": "3 rounds"
+      }
+    ],
+    "countTitle": "How we count content",
+    "countText": "Example, Elite: 6 posters, 2 carousels and 4 Reels make 12 posts, plus 8 Story frames. A Reel posted on Instagram and Facebook counts once. Each Story frame counts separately.",
+    "countText2": "Reel editing includes arranging the video, on-screen text and a cover. We resize content for each suitable platform.",
+    "includesTitle": "Every package *includes*",
+    "includes": [
+      {
+        "icon": "search",
+        "title": "Account review",
+        "text": "We go through your accounts before we start."
+      },
+      {
+        "icon": "user",
+        "title": "Profile and links",
+        "text": "We improve your profiles and links."
+      },
+      {
+        "icon": "calendar",
+        "title": "Monthly calendar",
+        "text": "Your posts are planned for the whole month."
+      },
+      {
+        "icon": "pen",
+        "title": "Captions written",
+        "text": "We write the text for every post."
+      },
+      {
+        "icon": "palette",
+        "title": "Designs in your colours",
+        "text": "Graphics made in your brand colours."
+      },
+      {
+        "icon": "check",
+        "title": "Your approval first",
+        "text": "Nothing is published until you approve it."
+      },
+      {
+        "icon": "chart",
+        "title": "Monthly report",
+        "text": "See what worked and what comes next."
+      }
+    ],
+    "stepsIntro": "After you choose a package, we agree in writing on the start date, goals, platforms and the person who approves content.",
+    "steps": [
+      {
+        "title": "Getting started",
+        "text": "Send your logo, colours, service details, prices and the photos you have. Give us access to manage your accounts through each platform’s own system. Your accounts stay under your ownership."
+      },
+      {
+        "title": "Content review",
+        "text": "We send the calendar and drafts before publishing. Send all your feedback together within 2 working days. Each list of feedback is one revision round. If approval is late, we set a new date."
+      },
+      {
+        "title": "Replying to customers",
+        "text": "We answer common questions Monday to Friday, 09:00 to 17:00 Tanzania time, within your package’s time. Payments, complaints and closing sales are handed to your team."
+      },
+      {
+        "title": "Measuring results",
+        "text": "The report shows people reached, engagement, link clicks and enquiries received. For paid campaigns we add spend and cost per result, and recommend next month’s steps."
+      }
+    ],
+    "addons": [
+      {
+        "name": "Extra poster",
+        "unit": "1 image",
+        "price": 30000
+      },
+      {
+        "name": "Extra carousel",
+        "unit": "Up to 5 slides",
+        "price": 60000
+      },
+      {
+        "name": "Extra Reel edit",
+        "unit": "60 seconds, your files",
+        "price": 75000
+      },
+      {
+        "name": "Photo and video shoot",
+        "unit": "2 hours, one location in Dar es Salaam",
+        "price": 200000
+      },
+      {
+        "name": "Meta Ads management",
+        "unit": "1 extra campaign",
+        "price": 100000
+      }
+    ],
+    "notes": [
+      "Payment is made before the service starts, for the month or year you choose.",
+      "Meta Ads management covers setting up the campaign, choosing the audience and tracking results. You pay the advertising budget directly to Meta.",
+      "Each recording session is at one location in Dar es Salaam. Travel outside the city, studio, actors, influencers, live broadcasts and event photography are priced separately, with your approval."
+    ]
+  },
   "books": [
-    { "title": "POWER OF IT", "price": 10000, "description": "", "cover": "", "file": "" },
-    { "title": "DIGITAL TRAINING", "price": 5000, "description": "", "cover": "", "file": "" },
-    { "title": "Excel for Small Businesses · Sample lesson", "price": 0, "description": "A free sample lesson with a daily sales exercise.", "cover": "", "file": "/uploads/excel-sample.pdf" }
+    {
+      "title": "POWER OF IT",
+      "price": 10000,
+      "description": "",
+      "cover": "",
+      "file": ""
+    },
+    {
+      "title": "DIGITAL TRAINING",
+      "price": 5000,
+      "description": "",
+      "cover": "",
+      "file": ""
+    },
+    {
+      "title": "Excel for Small Businesses · Sample lesson",
+      "price": 0,
+      "description": "A free sample lesson with a daily sales exercise.",
+      "cover": "",
+      "file": "/uploads/excel-sample.pdf"
+    }
   ],
   "showreel": {
     "title": "Our showreel",
@@ -34,32 +431,81 @@
     "poster": ""
   },
   "projects": [
-    { "title": "Ahava Secondary School", "category": "Website design", "kind": "Client project", "style": "photo",
-      "image": "/uploads/ahava-school.webp", "alt": "Ahava Secondary School students in uniform standing outside the school",
+    {
+      "title": "Ahava Secondary School",
+      "category": "Website design",
+      "kind": "Client project",
+      "style": "photo",
+      "image": "/uploads/ahava-school.webp",
+      "alt": "Ahava Secondary School students in uniform standing outside the school",
       "description": "NEGO Technologies designed the website for Ahava Secondary School in Kibondo, Kigoma. The school placed third nationally in Tanzania’s 2025 Form Four examinations.",
       "result": "Third nationally in the 2025 Form Four examinations",
       "images": [],
-      "link": "https://ahavasecondaryschool.ac.tz/", "linkLabel": "Visit school website", "service": "Websites & IT Services", "featured": true },
-    { "title": "Wedding Ceremony", "category": "Wedding photography", "kind": "Client project", "style": "photo",
-      "image": "/uploads/wedding-photography.webp", "alt": "Smiling bride and groom holding their marriage certificates in church as guests celebrate",
+      "link": "https://ahavasecondaryschool.ac.tz/",
+      "linkLabel": "Visit school website",
+      "service": "Websites & IT Services",
+      "featured": true
+    },
+    {
+      "title": "Wedding Ceremony",
+      "category": "Wedding photography",
+      "kind": "Client project",
+      "style": "photo",
+      "image": "/uploads/wedding-photography.webp",
+      "alt": "Smiling bride and groom holding their marriage certificates in church as guests celebrate",
       "description": "Wedding photography by NEGO Technologies. The bride and groom stand together at the front of the church as a guest raises a hand in the foreground.",
-      "result": "", "images": [],
-      "link": "", "linkLabel": "", "service": "Photography & Videography", "featured": true },
-    { "title": "NOMA SANA SANA", "category": "Digital design", "kind": "Studio concept", "style": "photo",
-      "image": "/uploads/noma-sana-sana.webp", "alt": "NOMA SANA SANA digital artwork cover",
+      "result": "",
+      "images": [],
+      "link": "",
+      "linkLabel": "",
+      "service": "Photography & Videography",
+      "featured": true
+    },
+    {
+      "title": "NOMA SANA SANA",
+      "category": "Digital design",
+      "kind": "Studio concept",
+      "style": "photo",
+      "image": "/uploads/noma-sana-sana.webp",
+      "alt": "NOMA SANA SANA digital artwork cover",
       "description": "A digital artwork and cover design concept created in the NEGO studio.",
-      "result": "", "images": [],
-      "link": "", "linkLabel": "", "service": "Digital Marketing", "featured": true },
-    { "title": "Wedding film titles", "category": "Video editing", "kind": "Studio concept", "style": "wedding-title",
-      "image": "", "alt": "",
+      "result": "",
+      "images": [],
+      "link": "",
+      "linkLabel": "",
+      "service": "Digital Marketing",
+      "featured": true
+    },
+    {
+      "title": "Wedding film titles",
+      "category": "Video editing",
+      "kind": "Studio concept",
+      "style": "wedding-title",
+      "image": "",
+      "alt": "",
       "description": "A title treatment for a wedding film, with a slow reveal and warm cinematic tones.",
-      "result": "", "images": [],
-      "link": "", "linkLabel": "", "service": "Photography & Videography", "featured": false },
-    { "title": "Kioo Design Studio", "category": "Web design", "kind": "Studio concept", "style": "web-mock",
-      "image": "", "alt": "",
+      "result": "",
+      "images": [],
+      "link": "",
+      "linkLabel": "",
+      "service": "Photography & Videography",
+      "featured": false
+    },
+    {
+      "title": "Kioo Design Studio",
+      "category": "Web design",
+      "kind": "Studio concept",
+      "style": "web-mock",
+      "image": "",
+      "alt": "",
       "description": "A design studio homepage concept with oversized type and a two-colour palette.",
-      "result": "", "images": [],
-      "link": "", "linkLabel": "", "service": "Websites & IT Services", "featured": false }
+      "result": "",
+      "images": [],
+      "link": "",
+      "linkLabel": "",
+      "service": "Websites & IT Services",
+      "featured": false
+    }
   ],
   "gallery": {
     "title": "Gallery",
@@ -73,10 +519,22 @@
   "process": {
     "title": "How we work",
     "steps": [
-      { "title": "Talk to us", "text": "Send a WhatsApp message or fill in a booking form with your date and what you need." },
-      { "title": "Plan and quote", "text": "We agree on the details, the timeline and the price before any work starts." },
-      { "title": "We create", "text": "Shooting, editing, designing or building, done with care by our team." },
-      { "title": "You receive", "text": "Your photos, video, website or campaign, ready to use and share." }
+      {
+        "title": "Talk to us",
+        "text": "Send a WhatsApp message or fill in a booking form with your date and what you need."
+      },
+      {
+        "title": "Plan and quote",
+        "text": "We agree on the details, the timeline and the price before any work starts."
+      },
+      {
+        "title": "We create",
+        "text": "Shooting, editing, designing or building, done with care by our team."
+      },
+      {
+        "title": "You receive",
+        "text": "Your photos, video, website or campaign, ready to use and share."
+      }
     ]
   },
   "testimonials": [],
@@ -84,15 +542,40 @@
     "title": "About NEGO Technologies",
     "text": "We are an independent creative and IT studio in Tanzania. One team handles the camera, the code and the campaign, so your photos, video, website and social media all tell the same story.",
     "facts": [
-      { "big": "4", "text": "services under one roof: media, web, marketing and training" },
-      { "big": "3rd", "text": "nationally: Ahava Secondary School, our website client, in the 2025 Form Four results" },
-      { "big": "TZ", "text": "based in Tanzania, working on location or online" }
+      {
+        "big": "5",
+        "text": "services under one roof: media, web, marketing, training and AI"
+      },
+      {
+        "big": "3rd",
+        "text": "nationally: Ahava Secondary School, our website client, in the 2025 Form Four results"
+      },
+      {
+        "big": "TZ",
+        "text": "based in Tanzania, working on location or online"
+      }
     ]
   },
   "team": [],
   "faq": [
-    { "q": "How do I book a service?", "a": "Tap the button under any service, fill in the short form, and WhatsApp opens with your request ready to send. We reply on WhatsApp to confirm the details." },
-    { "q": "How do I order a training book?", "a": "Tap “Order on WhatsApp” under the book. We reply with the payment details." },
-    { "q": "Do you work online?", "a": "Yes. We work on location in Tanzania, and online for websites, digital marketing and training." }
-  ]
+    {
+      "q": "How do I book a service?",
+      "a": "Tap the button under any service, fill in the short form, and WhatsApp opens with your request ready to send. We reply on WhatsApp to confirm the details."
+    },
+    {
+      "q": "How do I order a training book?",
+      "a": "Tap “Order on WhatsApp” under the book. We reply with the payment details."
+    },
+    {
+      "q": "Do you work online?",
+      "a": "Yes. We work on location in Tanzania, and online for websites, digital marketing and training."
+    }
+  ],
+  "cta": {
+    "title": "Ready to *start* your project?",
+    "text": "Tell us what you need. We reply on WhatsApp."
+  },
+  "footer": {
+    "text": "Creative and IT studio in Tanzania: photography, video, websites, digital marketing and computer training."
+  }
 }

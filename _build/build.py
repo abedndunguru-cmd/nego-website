@@ -1,0 +1,484 @@
+#!/usr/bin/env python3
+"""Builds the 6 static pages of negotechnologies.co.tz from one shared header and footer.
+
+Run:  python3 _build/build.py      (from the repository root)
+
+Text, photos, prices etc. are NOT here: they live in content/site.json and are edited
+in the Pages CMS admin. This file only holds the page structure.
+"""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://negotechnologies.co.tz"
+
+NAV = [("/", "Home"), ("/services/", "Services"), ("/work/", "Work"),
+       ("/training/", "Training"), ("/about/", "About"), ("/contact/", "Contact")]
+
+FONTS = ("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800"
+         "&family=Playfair+Display:ital,wght@1,500;1,600&display=swap")
+
+WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>')
+IG_ICON = ('<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'
+           '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>')
+
+
+def head(title, desc, path):
+    url = SITE + path
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#0c254c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEGO Technologies">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_TZ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+"""
+
+
+def schema():
+    return """<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"NEGO Technologies",
+ "description":"Creative and IT studio offering photography, videography, websites, digital marketing and computer training.",
+ "url":"https://negotechnologies.co.tz/","image":"https://negotechnologies.co.tz/og-image.jpg",
+ "telephone":"+255717460096","email":"info@negotechnologies.co.tz","areaServed":"Tanzania",
+ "address":{"@type":"PostalAddress","addressLocality":"Dar es Salaam","addressCountry":"TZ"},"sameAs":["https://www.instagram.com/negixdesign/"]}
+</script>
+"""
+
+
+def header(active):
+    links = "\n".join(
+        f'      <a href="{href}"{" aria-current=\"page\"" if href == active else ""}>{label}</a>'
+        for href, label in NAV)
+    return f"""  <header class="wrap nav">
+    <a class="brand" href="/">NEGO <span>Technologies</span><small>Creative &amp; IT Studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><i></i><i></i><i></i></button>
+    <nav id="site-nav" aria-label="Main">
+{links}
+      <a class="nav-book" href="/contact/#book">Book a service</a>
+    </nav>
+  </header>"""
+
+
+def page_hero(key, title, text):
+    """Short navy banner at the top of inner pages. Text is filled from site.json (pages.KEY)."""
+    return f"""<div class="mast mast-page">
+{{HEADER}}
+  <section class="wrap page-hero">
+    <div class="page-glow" aria-hidden="true"></div>
+    <h1 data-rich="pages.{key}.title">{title}</h1>
+    <p data-text="pages.{key}.text">{text}</p>
+  </section>
+</div>"""
+
+
+CTA = """<section class="wrap cta-band reveal">
+  <div>
+    <h2 data-rich="cta.title">Ready to <em>start</em> your project?</h2>
+    <p data-text="cta.text">Tell us what you need. We reply on WhatsApp.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="pill" data-wa="Hi NEGO Technologies, I'd like to start a project." href="https://wa.me/255717460096" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <a class="ghost dark" href="/contact/#book">Book a service</a>
+  </div>
+</section>"""
+
+FOOTER = f"""<div class="site-end">
+  <footer class="wrap foot">
+    <div class="foot-brand">
+      <a class="brand" href="/">NEGO <span>Technologies</span></a>
+      <p data-text="footer.text">Creative and IT studio in Tanzania: photography, video, websites, digital marketing and computer training.</p>
+      <a class="instagram" data-ig href="https://www.instagram.com/negixdesign/" target="_blank" rel="noopener">{IG_ICON}<span>@negixdesign</span></a>
+    </div>
+    <div>
+      <h3>Pages</h3>
+      <ul class="foot-links">
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/work/">Work</a></li>
+        <li><a href="/social-media/">Social media packages</a></li>
+        <li><a href="/training/">Training</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Services</h3>
+      <ul class="foot-links" id="foot-services"></ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul class="foot-links" id="foot-contact"></ul>
+    </div>
+  </footer>
+  <div class="wrap foot-bottom">
+    <span>© <span id="year">2026</span> NEGO Technologies · Tanzania</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</div>
+
+<a class="wa-float" data-wa="Hi NEGO Technologies, I'd like to discuss a project." href="https://wa.me/255717460096" target="_blank" rel="noopener" aria-label="Chat with NEGO Technologies on WhatsApp">{WA_ICON}</a>
+
+<dialog id="modal" aria-labelledby="dialog-title">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <div id="body"></div>
+</dialog>
+
+<script src="/assets/main.js" defer></script>
+</body>
+</html>
+"""
+
+# ---------------------------------------------------------------- pages
+
+HOME = """<div class="mast" id="home">
+{HEADER}
+  <main class="wrap hero" id="main">
+    <div class="earth-stage">
+      <video id="hero-earth" aria-hidden="true" muted playsinline loop preload="metadata" poster="/hero-earth.webp">
+        <source src="/hero-earth.mp4" type="video/mp4">
+      </video>
+      <div class="hero-copy">
+        <p class="hero-line" data-text="hero.line">Creative &amp; IT studio · Tanzania</p>
+        <h1 data-rich="hero.title">We capture your <em>moments</em> and build your brand online.</h1>
+        <p class="hero-text" data-text="hero.text">Photography, video, websites and digital marketing for businesses, schools and families across Tanzania.</p>
+        <div class="hero-actions">
+          <a class="pill" data-text="hero.primary" data-wa="Hi NEGO Technologies, I'd like to book a service." href="https://wa.me/255717460096" target="_blank" rel="noopener">Book on WhatsApp</a>
+          <a class="ghost" data-text="hero.secondary" href="/work/">See our work</a>
+        </div>
+      </div>
+    </div>
+    <aside id="featured" aria-label="Featured projects" aria-roledescription="carousel">
+      <svg class="circuit-pattern" viewBox="0 0 220 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+        <defs><path id="traces" d="M225 26H158L126 58H90 M225 44H165L134 75V109L115 128H68 M225 64H180L147 97V138L111 174H78 M225 100H192L162 130V166L120 208H98 M225 130H205L181 154V193L146 228V250 M225 165H214L196 183V219L166 249V286"/></defs>
+        <g fill="none" stroke-linecap="round"><use href="#traces" stroke="#8fb8f2"/><use class="circuit-pulse" href="#traces" stroke="#f8c777" stroke-width="2"/></g>
+      </svg>
+      <div class="slides"></div>
+      <div class="slide-controls">
+        <span class="slide-count" aria-live="polite">1 / 1</span>
+        <button type="button" aria-label="Previous project" data-step="-1">←</button>
+        <button type="button" class="toggle">Pause</button>
+        <button type="button" aria-label="Next project" data-step="1">→</button>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<section class="wrap stats" id="stats" hidden aria-label="NEGO in numbers"><ul id="stats-list"></ul></section>
+
+<section class="wrap block intro" id="intro">
+  <figure class="intro-photo reveal">
+    <img id="intro-img" src="/uploads/wedding-photography.webp" alt="" loading="lazy">
+    <figcaption class="intro-badge" id="intro-badge" hidden></figcaption>
+  </figure>
+  <div class="intro-copy reveal">
+    <p class="kicker-line" data-text="intro.kicker">About us</p>
+    <h2 data-rich="intro.title">One studio for your <em>camera</em>, your code and your campaign.</h2>
+    <p class="intro-text" data-text="intro.text"></p>
+    <ul class="why" id="why"></ul>
+    <a class="pill" href="/about/" data-text="intro.button">More about us</a>
+  </div>
+</section>
+
+<section class="wrap block" id="services-preview">
+  <div class="sectionhead reveal">
+    <h2 data-rich="home.servicesTitle">What we <em>do</em></h2>
+    <a class="text-link" href="/services/">All services →</a>
+  </div>
+  <div class="svc-grid" id="svc-grid"></div>
+</section>
+
+<section class="wrap block" id="work-preview">
+  <div class="sectionhead reveal">
+    <h2 data-rich="home.workTitle">Selected <em>work</em></h2>
+    <a class="text-link" href="/work/">See all work →</a>
+  </div>
+  <div class="work-grid" id="work-grid" data-limit="3"></div>
+</section>
+
+<section id="testimonials" class="wrap block" hidden>
+  <div class="sectionhead reveal"><h2>What clients <em>say</em></h2></div>
+  <div class="quote-grid" id="quote-grid"></div>
+</section>
+
+{CTA}
+"""
+
+SERVICES = """{PAGEHERO}
+<main id="main">
+<section class="wrap block" id="services">
+  <div class="svc-detail" id="svc-detail"></div>
+</section>
+
+<section id="packages" class="wrap block" hidden>
+  <div class="sectionhead reveal"><h2 data-rich="packages.title">Packages</h2><p data-text="packages.text"></p></div>
+  <div class="package-grid" id="package-grid"></div>
+</section>
+
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="sectionhead light reveal"><h2 data-rich="process.title">How we work</h2></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+</main>
+
+{CTA}
+"""
+
+WORK = """{PAGEHERO}
+<main id="main">
+<section id="showreel" class="wrap block" hidden>
+  <div class="sectionhead reveal"><h2 data-rich="showreel.title">Our showreel</h2><p data-text="showreel.text"></p></div>
+  <div class="reel-frame reveal" id="reel-frame"></div>
+</section>
+
+<section class="wrap block" id="work">
+  <div class="sectionhead reveal"><h2>Projects</h2></div>
+  <div class="work-grid" id="work-grid"></div>
+</section>
+
+<section id="gallery" class="wrap block" hidden>
+  <div class="sectionhead reveal"><h2 data-rich="gallery.title">Gallery</h2><div class="chips" id="gallery-filter" role="group" aria-label="Filter photos"></div></div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</section>
+</main>
+
+{CTA}
+"""
+
+TRAINING = """{PAGEHERO}
+<main id="main">
+<section class="wrap block" id="training">
+  <div class="svc-detail" id="svc-detail" data-only="training,ai"></div>
+</section>
+
+<section class="wrap block" id="books">
+  <div class="sectionhead reveal"><h2>Training <em>books</em></h2><p>Order on WhatsApp, or download the free sample lesson.</p></div>
+  <div class="catalogue-grid"></div>
+</section>
+</main>
+
+{CTA}
+"""
+
+ABOUT = """{PAGEHERO}
+<main id="main">
+<section class="wrap block intro" id="intro">
+  <figure class="intro-photo reveal">
+    <img id="intro-img" src="/uploads/wedding-photography.webp" alt="" loading="lazy">
+    <figcaption class="intro-badge" id="intro-badge" hidden></figcaption>
+  </figure>
+  <div class="intro-copy reveal">
+    <h2 data-rich="about.title">About NEGO Technologies</h2>
+    <p class="intro-text" id="about-text"></p>
+    <ul class="facts" id="facts"></ul>
+  </div>
+</section>
+
+<section class="wrap stats flat" id="stats" hidden aria-label="NEGO in numbers"><ul id="stats-list"></ul></section>
+
+<section class="wrap block">
+  <div class="sectionhead reveal"><h2>Why <em>NEGO</em></h2></div>
+  <ul class="why cards" id="why"></ul>
+</section>
+
+<section class="wrap block" id="team-wrap" hidden>
+  <div class="sectionhead reveal"><h2>The <em>team</em></h2></div>
+  <div class="team-grid" id="team-grid"></div>
+</section>
+
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="sectionhead light reveal"><h2 data-rich="process.title">How we work</h2></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+</main>
+
+{CTA}
+"""
+
+CONTACT = """{PAGEHERO}
+<main id="main">
+<section class="wrap block contact-grid">
+  <div class="contact-cards" id="contact-cards"></div>
+  <div class="book-panel reveal" id="book">
+    <h2>Book a <em>service</em></h2>
+    <p class="note">Fill this in and WhatsApp opens with your request ready to send.</p>
+    <form id="book-form">
+      <label>Service<select name="service" id="book-service" required></select></label>
+      <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
+      <label>Preferred date<input name="day" type="date"></label>
+      <label>Location or online<input name="location" maxlength="180" placeholder="Town, venue or online"></label>
+      <label>Tell us about your project<textarea name="brief" maxlength="1500" required></textarea></label>
+      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+    </form>
+  </div>
+</section>
+
+<section id="faq" class="wrap block narrow">
+  <div class="sectionhead reveal"><h2>Questions</h2></div>
+  <div class="faq-list" id="faq-list"></div>
+</section>
+</main>
+"""
+
+
+SOCIAL = """<div class="mast mast-page">
+{HEADER}
+  <section class="wrap page-hero">
+    <div class="page-glow" aria-hidden="true"></div>
+    <p class="hero-line">Social media management</p>
+    <h1 data-rich="social.title">Social media <em>management</em></h1>
+    <p data-text="social.text">Choose a package based on the platforms you use, the content you need and how much time you want us to spend talking with your customers.</p>
+    <div class="hero-actions"><a class="pill" href="#sm-packages">See packages</a><a class="ghost" href="#sm-start">Start now</a></div>
+  </section>
+</div>
+
+<main id="main">
+<section class="wrap block" id="sm-packages">
+  <div class="sectionhead reveal">
+    <h2>Packages and <em>prices</em></h2>
+    <div class="billing" role="group" aria-label="Billing period">
+      <button type="button" aria-pressed="true" data-bill="monthly">Monthly</button>
+      <button type="button" aria-pressed="false" data-bill="yearly">Yearly <span>−10%</span></button>
+    </div>
+  </div>
+  <div class="sm-grid" id="sm-grid"></div>
+  <p class="sm-note" id="sm-discount"></p>
+  <p class="sm-note strong" id="sm-ads"></p>
+</section>
+
+<section class="wrap block" id="sm-compare-wrap">
+  <div class="sectionhead reveal">
+    <h2>Compare <em>everything</em></h2>
+    <p id="sm-compare-note"></p>
+  </div>
+  <div class="sm-tabs" role="tablist" aria-label="Choose a package to view" id="sm-tabs"></div>
+  <div class="sm-table-wrap reveal"><table class="sm-table" id="sm-table" data-active="1"></table></div>
+</section>
+
+<section class="wrap block sm-count reveal" id="sm-count">
+  <div>
+    <h2 data-text="social.countTitle">How we count content</h2>
+    <p id="sm-count-text"></p>
+    <p class="muted" id="sm-count-text2"></p>
+  </div>
+  <div class="sm-count-graphic" id="sm-count-graphic" aria-hidden="true"></div>
+</section>
+
+<section class="sm-includes">
+  <div class="wrap block">
+    <div class="sectionhead light reveal"><h2 data-rich="social.includesTitle">Every package <em>includes</em></h2></div>
+    <ul class="inc-grid" id="sm-includes"></ul>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="sectionhead reveal"><h2>How we <em>work</em> together</h2><p id="sm-steps-intro"></p></div>
+  <ol class="sm-steps" id="sm-steps"></ol>
+</section>
+
+<section class="wrap block sm-extra">
+  <div class="reveal">
+    <h2>Extra <em>services</em></h2>
+    <table class="addon-table" id="sm-addons"></table>
+  </div>
+  <div class="reveal">
+    <h2>Payment and <em>other costs</em></h2>
+    <ul class="sm-notes" id="sm-notes"></ul>
+  </div>
+</section>
+
+<section class="wrap block" id="sm-start">
+  <div class="book-panel sm-start reveal">
+    <div>
+      <h2>Start with a <em>package</em></h2>
+      <p class="note">Fill this in and WhatsApp opens with your request ready to send. We confirm everything with you in writing before we start.</p>
+    </div>
+    <form id="sm-form">
+      <label>Business name<input name="business" maxlength="120" required></label>
+      <label>Package<select name="package" id="sm-package"></select></label>
+      <label>Billing<select name="billing"><option value="monthly">Monthly</option><option value="yearly">Yearly (10% off)</option></select></label>
+      <label>Preferred start date<input name="start" type="date"></label>
+      <fieldset class="platforms"><legend id="sm-plat-legend">Platforms</legend>
+        <label><input type="checkbox" name="platforms" value="Instagram"> Instagram</label>
+        <label><input type="checkbox" name="platforms" value="Facebook"> Facebook</label>
+        <label><input type="checkbox" name="platforms" value="TikTok"> TikTok</label>
+        <label><input type="checkbox" name="platforms" value="LinkedIn"> LinkedIn</label>
+      </fieldset>
+      <p class="form-error" id="sm-error" role="alert"></p>
+      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+    </form>
+  </div>
+</section>
+</main>
+"""
+
+PAGES = [
+    # path, file, title, description, body, (page-hero defaults)
+    ("/", "index.html", "NEGO Technologies | Photography, Video & Websites in Tanzania",
+     "NEGO Technologies is a creative and IT studio in Tanzania: photography, videography, websites, digital marketing and computer training. Book on WhatsApp.",
+     HOME, None),
+    ("/services/", "services/index.html", "Services | NEGO Technologies",
+     "Photography, videography, websites, IT services, digital marketing, AI content and training in Tanzania, with packages and prices.",
+     SERVICES, ("services", "Our <em>services</em>", "Photography, video, websites, digital marketing and training. Everything your brand needs, from one team.")),
+    ("/work/", "work/index.html", "Work and portfolio | NEGO Technologies",
+     "Selected projects by NEGO Technologies: school and business websites, wedding photography, video and design.",
+     WORK, ("work", "Our <em>work</em>", "Real projects for real clients across Tanzania.")),
+    ("/social-media/", "social-media/index.html", "Social media management packages | NEGO Technologies",
+     "Social media management in Tanzania: Standard, Elite and Premium packages for Instagram, Facebook, TikTok and LinkedIn, with monthly and yearly prices.",
+     SOCIAL, None),
+    ("/training/", "training/index.html", "Computer and AI training | NEGO Technologies",
+     "Learn computers and AI with NEGO Technologies: Word, Excel, PowerPoint and AI tools in simple language, with personal lessons and books.",
+     TRAINING, ("training", "Computer and <em>AI</em> training", "Practical computer and AI skills in simple language: personal lessons, easy-to-follow books and hands-on practice.")),
+    ("/about/", "about/index.html", "About | NEGO Technologies",
+     "NEGO Technologies is an independent creative and IT studio in Tanzania. Meet the team and see how we work.",
+     ABOUT, ("about", "About <em>us</em>", "An independent creative and IT studio in Tanzania.")),
+    ("/contact/", "contact/index.html", "Contact and booking | NEGO Technologies",
+     "Contact NEGO Technologies on WhatsApp, email or Instagram, or send a booking request in one minute.",
+     CONTACT, ("contact", "Let’s <em>talk</em>", "Book a service or ask a question. We reply on WhatsApp.")),
+]
+
+
+def build():
+    urls = []
+    for path, file, title, desc, body, ph in PAGES:
+        active = "/services/" if path == "/social-media/" else path
+        html = head(title, desc, path) + (schema() if path == "/" else "") + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
+        if ph:
+            body = body.replace("{PAGEHERO}", page_hero(*ph))
+        body = body.replace("{HEADER}", header(active)).replace("{CTA}", CTA)
+        html += body + "\n" + FOOTER
+        out = ROOT / file
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(html, encoding="utf-8")
+        urls.append(SITE + path)
+        print("built", file)
+    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sitemap += [f"  <url><loc>{u}</loc></url>" for u in urls]
+    sitemap.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
+    print("built sitemap.xml")
+
+
+if __name__ == "__main__":
+    build()

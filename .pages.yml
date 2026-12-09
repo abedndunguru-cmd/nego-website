@@ -15,17 +15,17 @@ content:
     fields:
       # ---------------- TOP OF PAGE ----------------
       - name: hero
-        label: "1. Top of page (hero)"
+        label: "Top of page (hero)"
         type: object
         fields:
           - { name: line, label: Small line above the heading, type: string, description: "e.g. Creative & IT studio · Tanzania" }
-          - { name: title, label: Main heading, type: string, description: Keep it short, one sentence }
+          - { name: title, label: Main heading, type: string, description: "Keep it short. Put *stars* around one word to make it gold italic, e.g. We capture your *moments*" }
           - { name: text, label: Text under the heading, type: text }
           - { name: primary, label: Blue button text (opens WhatsApp), type: string }
           - { name: secondary, label: Second button text (goes to Portfolio), type: string }
 
       - name: stats
-        label: "2. Numbers strip (e.g. 50+ weddings)"
+        label: "Numbers strip (e.g. 50+ weddings)"
         description: Leave empty to hide. Use only real numbers.
         type: object
         list: true
@@ -33,9 +33,75 @@ content:
           - { name: number, label: Number, type: string, description: "e.g. 50+" }
           - { name: label, label: Label, type: string, description: "e.g. weddings photographed" }
 
+      # ---------------- HOME: ABOUT INTRO ----------------
+      - name: intro
+        label: "Home: About section under the top (also used on the About page)"
+        type: object
+        fields:
+          - { name: kicker, label: Small line above the heading, type: string }
+          - { name: title, label: Heading, type: string, description: "Put *stars* around one word to make it blue italic" }
+          - { name: text, label: Paragraph, type: text }
+          - { name: image, label: Photo (left side), type: image, description: "A portrait photo works best, e.g. you at work" }
+          - { name: alt, label: Photo description, type: string }
+          - { name: badge, label: Badge on the photo, type: string, description: "e.g. Since 2019. Leave empty to hide" }
+          - { name: button, label: Button text, type: string }
+
+      - name: why
+        label: "Why NEGO (what makes you different)"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Short explanation, type: text }
+          - name: icon
+            label: Icon
+            type: select
+            options:
+              values:
+                - { value: team, label: Team }
+                - { value: star, label: Star }
+                - { value: chat, label: Chat }
+                - { value: pin, label: Location pin }
+                - { value: clock, label: Clock }
+                - { value: camera, label: Camera }
+                - { value: code, label: Website / code }
+                - { value: ai, label: AI sparkle }
+
+      - name: home
+        label: "Home: section headings"
+        type: object
+        fields:
+          - { name: servicesTitle, label: Services heading, type: string, description: "Put *stars* around one word for italic" }
+          - { name: workTitle, label: Work heading, type: string }
+
+      - name: pages
+        label: "Page banners (title and text at the top of each page)"
+        type: object
+        fields:
+          - name: services
+            label: Services page
+            type: object
+            fields: [ { name: title, label: Title, type: string }, { name: text, label: Text, type: text } ]
+          - name: work
+            label: Work page
+            type: object
+            fields: [ { name: title, label: Title, type: string }, { name: text, label: Text, type: text } ]
+          - name: training
+            label: Training page
+            type: object
+            fields: [ { name: title, label: Title, type: string }, { name: text, label: Text, type: text } ]
+          - name: about
+            label: About page
+            type: object
+            fields: [ { name: title, label: Title, type: string }, { name: text, label: Text, type: text } ]
+          - name: contact
+            label: Contact page
+            type: object
+            fields: [ { name: title, label: Title, type: string }, { name: text, label: Text, type: text } ]
+
       # ---------------- CONTACT ----------------
       - name: contact
-        label: "3. Contact details"
+        label: "Contact details"
         type: object
         fields:
           - { name: whatsapp, label: WhatsApp number, type: string, required: true, description: "Include the country code, e.g. +255 717 460 096" }
@@ -47,13 +113,17 @@ content:
 
       # ---------------- SERVICES & BOOKS ----------------
       - name: services
-        label: "4. Services"
+        label: "Services"
         type: object
         list: true
         fields:
           - { name: name, label: Service name, type: string, required: true }
           - { name: description, label: Description, type: text }
           - { name: button, label: Button text, type: string, description: "e.g. Book photography" }
+          - { name: link, label: Link to a dedicated page (optional), type: string, description: "e.g. /social-media/ — leave empty for normal services" }
+          - { name: details, label: Longer description (Services page), type: text }
+          - { name: points, label: Key points (Services page), type: string, list: true }
+          - { name: image, label: Photo for the Services page, type: image, description: Optional. Without a photo the icon is shown }
           - name: icon
             label: Icon
             type: select
@@ -63,10 +133,87 @@ content:
                 - { value: code, label: Website / code }
                 - { value: marketing, label: Megaphone }
                 - { value: training, label: Graduation cap }
+                - { value: ai, label: AI sparkle }
+                - { value: social, label: Social media }
                 - { value: studio, label: Briefcase }
 
+      # ---------------- SOCIAL MEDIA PACKAGES PAGE ----------------
+      - name: social
+        label: "Social media management page (packages and prices)"
+        type: object
+        fields:
+          - { name: title, label: Page title, type: string, description: "Put *stars* around one word for gold italic" }
+          - { name: text, label: Text under the title, type: text }
+          - name: packages
+            label: Packages
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Package name, type: string, required: true }
+              - { name: platforms, label: Number of platforms, type: number }
+              - { name: monthly, label: Price per month (TSh), type: number }
+              - { name: yearly, label: Price per year with discount (TSh), type: number, description: "Savings and monthly average are calculated automatically" }
+              - { name: tagline, label: Who it is for, type: text }
+              - { name: posters, label: Posters per month (for the chart), type: number }
+              - { name: carousels, label: Carousels per month (for the chart), type: number }
+              - { name: reels, label: Reels per month (for the chart), type: number }
+              - { name: stories, label: Story frames per month, type: number }
+              - { name: highlights, label: Main points on the card, type: string, list: true }
+              - { name: highlight, label: Mark as "Most popular", type: boolean }
+          - { name: discountNote, label: Yearly discount note, type: text }
+          - { name: adsNote, label: Ads budget note, type: string }
+          - { name: compareNote, label: Text above the comparison table, type: text }
+          - name: compare
+            label: Comparison table rows
+            description: "Columns must match the package names: standard, elite, premium"
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Row name, type: string, required: true }
+              - name: icon
+                label: Icon
+                type: select
+                options:
+                  values: [social, post, image, slides, reel, story, camera, search, chat, target, marketing, chart, meet, refresh, user, calendar, pen, palette, check, team, star, pin, clock, code, ai]
+              - { name: standard, label: Standard, type: string }
+              - { name: elite, label: Elite, type: string }
+              - { name: premium, label: Premium, type: string }
+          - { name: countTitle, label: "'How we count content' heading", type: string }
+          - { name: countText, label: How we count content, type: text }
+          - { name: countText2, label: Extra note on Reels, type: text }
+          - { name: includesTitle, label: "'Every package includes' heading", type: string }
+          - name: includes
+            label: Every package includes
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: string }
+              - name: icon
+                label: Icon
+                type: select
+                options:
+                  values: [social, post, image, slides, reel, story, camera, search, chat, target, marketing, chart, meet, refresh, user, calendar, pen, palette, check, team, star, pin, clock, code, ai]
+          - { name: stepsIntro, label: Text above the steps, type: text }
+          - name: steps
+            label: Steps
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+          - name: addons
+            label: Extra services
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Service, type: string }
+              - { name: unit, label: Unit, type: string }
+              - { name: price, label: Price from (TSh), type: number }
+          - { name: notes, label: Payment and other costs, type: text, list: true }
+
       - name: books
-        label: "5. Training books"
+        label: "Training books"
         type: object
         list: true
         fields:
@@ -78,7 +225,7 @@ content:
 
       # ---------------- SHOWREEL ----------------
       - name: showreel
-        label: "6. Showreel video"
+        label: "Showreel video"
         description: Add a video file OR a YouTube link. Leave both empty to hide.
         type: object
         fields:
@@ -90,7 +237,7 @@ content:
 
       # ---------------- PORTFOLIO ----------------
       - name: projects
-        label: "7. Portfolio projects"
+        label: "Portfolio projects"
         type: object
         list: true
         fields:
@@ -122,7 +269,7 @@ content:
 
       # ---------------- GALLERY ----------------
       - name: gallery
-        label: "8. Photo gallery"
+        label: "Photo gallery"
         description: Leave empty to hide. Categories create filter buttons automatically.
         type: object
         fields:
@@ -138,7 +285,7 @@ content:
 
       # ---------------- PACKAGES ----------------
       - name: packages
-        label: "9. Packages and prices"
+        label: "Packages and prices"
         description: Leave empty to hide.
         type: object
         fields:
@@ -157,7 +304,7 @@ content:
 
       # ---------------- PROCESS ----------------
       - name: process
-        label: "10. How we work"
+        label: "How we work"
         type: object
         fields:
           - { name: title, label: Heading, type: string }
@@ -171,7 +318,7 @@ content:
 
       # ---------------- TESTIMONIALS ----------------
       - name: testimonials
-        label: "11. Client testimonials"
+        label: "Client testimonials"
         description: Real words from real clients only (ask their permission). Leave empty to hide.
         type: object
         list: true
@@ -183,7 +330,7 @@ content:
 
       # ---------------- ABOUT & TEAM ----------------
       - name: about
-        label: "12. About section"
+        label: "About section"
         type: object
         fields:
           - { name: title, label: Heading, type: string }
@@ -197,7 +344,7 @@ content:
               - { name: text, label: Description, type: string }
 
       - name: team
-        label: "13. Team / founder"
+        label: "Team / founder"
         description: Leave empty to hide.
         type: object
         list: true
@@ -209,9 +356,23 @@ content:
 
       # ---------------- FAQ ----------------
       - name: faq
-        label: "14. Questions (FAQ)"
+        label: "Questions (FAQ)"
         type: object
         list: true
         fields:
           - { name: q, label: Question, type: string, required: true }
           - { name: a, label: Answer, type: text }
+
+      # ---------------- CALL TO ACTION + FOOTER ----------------
+      - name: cta
+        label: "Blue 'Ready to start' box (bottom of pages)"
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string, description: "Put *stars* around one word for gold italic" }
+          - { name: text, label: Text, type: string }
+
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - { name: text, label: Short text under the logo, type: text }
