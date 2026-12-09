@@ -59,7 +59,7 @@ nav .nav-book{background:var(--blue);border:1px solid var(--blue-line);color:#ff
 .hero-line{font-size:15px;font-weight:600;color:#a9cdf7;margin-bottom:12px;display:flex;align-items:center;gap:10px}
 .hero-line::before{content:"";width:28px;height:2px;background:var(--amber);border-radius:2px}
 .hero-copy h1{font-size:clamp(32px,3.7vw,54px);line-height:1.04;letter-spacing:-.045em;font-weight:700;text-wrap:balance;max-width:17ch}
-.hero-text{margin-top:16px;font-size:clamp(16px,1.25vw,18px);color:#cfe0f7;max-width:46ch}
+.hero-text{margin-top:16px;font-size:clamp(16px,1.25vw,18px);color:#cfe0f7;max-width:50ch;text-wrap:pretty}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 
 /* Featured carousel */

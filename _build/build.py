@@ -212,8 +212,8 @@ HOME = """<div class="mast" id="home">
       </video>
       <div class="hero-copy">
         <p class="hero-line" data-text="hero.line">IT &amp; digital services · Tanzania</p>
-        <h1 data-rich="hero.title">We build your <em>website</em>, create your content and grow your business online.</h1>
-        <p class="hero-text" data-text="hero.text">Websites and IT services, AI content and training, social media management, computer training and digital marketing for businesses, schools and individuals across Tanzania.</p>
+        <h1 data-rich="hero.title">Technology that moves your business <em>forward</em>.</h1>
+        <p class="hero-text" data-text="hero.text">NEGO Technologies is an IT and digital services company in Tanzania. Websites, AI content, social media, digital marketing, photography, video and design, all under one roof.</p>
         <div class="hero-actions">
           <a class="pill" data-text="hero.primary" data-wa="Hi NEGO Technologies, I'd like to book a service." href="https://wa.me/255717460096" target="_blank" rel="noopener">Book on WhatsApp</a>
           <a class="ghost" data-text="hero.secondary" href="/work/">See our work</a>
