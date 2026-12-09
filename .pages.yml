@@ -413,6 +413,53 @@ content:
               - { name: price, label: Price from (TSh), type: number }
           - { name: notes, label: Payment and other costs, type: text, list: true }
 
+      # ---------------- COMPUTER TRAINING PAGE ----------------
+      - name: ct
+        label: "Computer training page (prices)"
+        type: object
+        fields:
+          - { name: title, label: Heading (put *word* for gold italic), type: string }
+          - { name: text, label: Intro text, type: text }
+          - name: packages
+            label: Packages
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: price, label: Course fee (TSh), type: number }
+              - { name: highlight, label: Highlight, type: boolean }
+              - { name: tagline, label: Short description, type: text }
+          - name: modules
+            label: Topics
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: Icon, type: string }
+              - { name: name, label: Topic, type: string }
+              - name: group
+                label: In which packages
+                type: select
+                options: { values: [ { value: office, label: Both packages }, { value: full, label: Full Package only } ] }
+              - { name: text, label: What you learn, type: text }
+          - name: method
+            label: How each lesson works
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: exampleTitle, label: Example title, type: string }
+          - { name: exampleText, label: Example text, type: text }
+          - name: exampleSteps
+            label: Example steps
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: Icon, type: string }
+              - { name: app, label: Program, type: string }
+              - { name: text, label: Task, type: string }
+          - { name: registerNote, label: Registration note, type: text }
+
       # ---------------- AI CONTENT & TRAINING PAGE ----------------
       - name: ai
         label: "AI content and training page (prices)"

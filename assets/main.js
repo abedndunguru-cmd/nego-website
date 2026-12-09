@@ -261,6 +261,7 @@ function render(data){
   renderSocial(data.social);
   renderWeb(data.web, projects);
   renderAI(data.ai);
+  renderCT(data.ct);
   renderPhoto(data.photo);
   renderEvent(data.events);
   renderCarousel(projects, services);
@@ -447,6 +448,50 @@ function renderWeb(wb, projects){
     if (d.pages.trim()) lines.push('Pages: ' + d.pages.trim());
     if (d.launch) lines.push('Preferred launch date: ' + d.launch);
     lines.push('Domain: ' + d.domain);
+    if (d.notes.trim()) lines.push('', d.notes.trim());
+    const url = wa(lines.join('\n'));
+    window.open(url, '_blank', 'noopener'); sent(url);
+  };
+}
+
+/* ---------- Computer training page ---------- */
+function renderCT(ct){
+  const gridEl = $('#ct-grid');
+  if (!gridEl || !ct) return;
+  const pkgs = list(ct.packages).filter(p => p.name);
+  const mods = list(ct.modules).filter(m => m.name);
+  const inPkg = (p, m) => m.group === 'office' || /full/i.test(p.name);
+  gridEl.innerHTML = pkgs.map(p => {
+    const got = mods.filter(m => inPkg(p, m));
+    return '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most complete</span>' : '')+
+      '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('user')+'1 student</span></div>'+
+      '<p class="amount">'+esc(tsh(p.price))+'</p><p class="sub">Course fee</p>'+
+      '<p class="tagline">'+esc(p.tagline)+'</p>'+
+      '<div class="kpis"><span>'+icon('training')+'<b>'+got.length+'</b>topics</span><span>'+icon('user')+'<b>1:1</b>with a trainer</span></div>'+
+      '<ul class="ticks">'+mods.map(m => inPkg(p, m) ? '<li>'+esc(m.name)+'</li>' : '<li class="off">'+esc(m.name)+'</li>').join('')+'</ul>'+
+      '<a class="pill" href="#ct-start" data-pick="'+esc(p.name)+'">Choose '+esc(p.name)+'</a></article>';
+  }).join('');
+  const rows = mods.map(m => { const r = {icon: m.icon, label: m.name}; pkgs.forEach(p => r[p.name.toLowerCase()] = inPkg(p, m) ? 'Yes' : 'Not included'); return r; });
+  compareTable($('#ct-table'), $('#ct-tabs'), pkgs, rows, p => tsh(p.price));
+  html('#ct-mods', mods.map(m => '<article class="mod reveal"><span class="why-ico">'+icon(m.icon)+'</span><div><h3>'+esc(m.name)+'</h3><span class="mod-tag'+(m.group === 'office' ? '' : ' full')+'">'+(m.group === 'office' ? 'Both packages' : 'Full Package')+'</span><p>'+esc(m.text)+'</p></div></article>').join(''));
+  html('#ct-method', list(ct.method).map((x,i) => '<li class="reveal"><span class="num">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></li>').join(''));
+  $('#ct-ex-title').textContent = ct.exampleTitle || '';
+  $('#ct-ex-text').textContent = ct.exampleText || '';
+  html('#ct-flow', list(ct.exampleSteps).map(x => '<li><span class="why-ico">'+icon(x.icon)+'</span><b>'+esc(x.app)+'</b><small>'+esc(x.text)+'</small></li>').join(''));
+  $('#ct-reg-note').textContent = ct.registerNote || '';
+
+  const form = $('#ct-form'), sel = $('#ct-package');
+  sel.innerHTML = pkgs.map(p => '<option value="'+esc(p.name)+'">'+esc(p.name)+' ('+esc(tsh(p.price))+')</option>').join('') + '<option value="Not sure yet">Not sure yet</option>';
+  $$('#main [data-pick]').forEach(a => a.addEventListener('click', () => { sel.value = a.dataset.pick; }));
+  form.querySelector('[type=date]').min = today();
+  form.onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    const p = pkgs.find(x => x.name === d.package);
+    const lines = ['Hi NEGO Technologies, I would like to register for computer training.', '',
+      'Name: ' + d.name.trim(), 'Package: ' + d.package + (p ? ' (' + tsh(p.price) + ')' : ''),
+      'Time that suits me: ' + d.time, 'Level: ' + d.level, 'Computer: ' + d.pc];
+    if (d.start) lines.push('Preferred start date: ' + d.start);
     if (d.notes.trim()) lines.push('', d.notes.trim());
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);

@@ -131,7 +131,8 @@
       "icon": "training",
       "details": "",
       "image": "",
-      "points": []
+      "points": [],
+      "link": "/training/"
     },
     {
       "name": "AI Content & Training",
@@ -1851,5 +1852,95 @@
       "The fee includes practice instructions, a project review and message support on working days.",
       "Tool subscriptions, AI credits, venue and transport are paid separately after you confirm the estimate."
     ]
+  },
+  "ct": {
+    "title": "Private computer *training*",
+    "text": "Learn to use a computer for everyday work, school and business. Your trainer shows you step by step, then you do the exercise yourself and get feedback at your own level.",
+    "packages": [
+      {
+        "name": "Full Package",
+        "price": 500000,
+        "highlight": true,
+        "tagline": "Office applications, computer basics, installing software and fixing common problems."
+      },
+      {
+        "name": "Office Applications",
+        "price": 300000,
+        "highlight": false,
+        "tagline": "Microsoft Word, Excel and PowerPoint only."
+      }
+    ],
+    "modules": [
+      {
+        "icon": "pen",
+        "name": "Microsoft Word",
+        "group": "office",
+        "text": "Write formal letters and a CV, lay out pages, add tables and save documents as PDF to send or print."
+      },
+      {
+        "icon": "chart",
+        "name": "Microsoft Excel",
+        "group": "office",
+        "text": "Build a budget, keep sales and expense records, use SUM and AVERAGE formulas, filter data and draw charts."
+      },
+      {
+        "icon": "slides",
+        "name": "Microsoft PowerPoint",
+        "group": "office",
+        "text": "Prepare a presentation with slides, pictures and charts, and learn to present your slides to an audience."
+      },
+      {
+        "icon": "device",
+        "name": "Computer basics",
+        "group": "full",
+        "text": "Use the keyboard, mouse and Windows. Organise files in folders, find documents, make backup copies and send an email with an attachment."
+      },
+      {
+        "icon": "folder",
+        "name": "Installing software",
+        "group": "full",
+        "text": "Download software from the official source, check its requirements, install it and test that it works. Also learn to update and remove it."
+      },
+      {
+        "icon": "search",
+        "name": "Fixing common problems",
+        "group": "full",
+        "text": "Practise finding why a computer is slow, Wi-Fi won't connect, the printer won't print or a program won't open, and learn when to call a technician."
+      }
+    ],
+    "method": [
+      {
+        "title": "Your trainer shows you",
+        "text": "Every skill is shown step by step on a real computer, at your pace."
+      },
+      {
+        "title": "You practise yourself",
+        "text": "You repeat the exercise on your own, with real work from your job, school or business."
+      },
+      {
+        "title": "You get feedback",
+        "text": "Your trainer checks your work and adjusts the next lesson to your level."
+      }
+    ],
+    "exampleTitle": "Example practical exercise",
+    "exampleText": "You prepare a small business budget in Excel, write a short report in Word and present the results with PowerPoint.",
+    "exampleSteps": [
+      {
+        "icon": "chart",
+        "app": "Excel",
+        "text": "Small business budget"
+      },
+      {
+        "icon": "pen",
+        "app": "Word",
+        "text": "Short report"
+      },
+      {
+        "icon": "slides",
+        "app": "PowerPoint",
+        "text": "Present the results"
+      }
+    ],
+    "registerNote": "To register, send your name, the package and a time that suits you. WhatsApp opens with your request ready to send."
   }
 }

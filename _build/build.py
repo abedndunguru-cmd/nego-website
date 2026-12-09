@@ -315,19 +315,70 @@ WORK = """{PAGEHERO}
 {CTA}
 """
 
-TRAINING = """{PAGEHERO}
+TRAINING = """<div class="mast mast-page">
+{HEADER}
+  <section class="wrap page-hero">
+    <div class="page-glow" aria-hidden="true"></div>
+    <p class="hero-line">One student, one trainer</p>
+    <h1 data-rich="ct.title">Private computer <em>training</em></h1>
+    <p data-text="ct.text">Learn to use a computer for everyday work, school and business. Your trainer shows you step by step, then you do the exercise yourself and get feedback at your own level.</p>
+    <div class="hero-actions"><a class="pill" href="#ct-packages">See packages</a><a class="ghost" href="#ct-start">Register</a></div>
+  </section>
+</div>
+
 <main id="main">
-<section class="wrap block" id="training">
-  <div class="svc-detail" id="svc-detail" data-only="training,ai"></div>
+<section class="wrap block" id="ct-packages">
+  <div class="sectionhead reveal"><h2>Choose your <em>package</em></h2><p>One course fee for private lessons with your own trainer.</p></div>
+  <div class="ct-grid" id="ct-grid"></div>
+</section>
+
+<section class="wrap block">
+  <div class="sectionhead reveal"><h2>What you will <em>learn</em></h2><p>Office applications are in both packages. The Full Package adds three more topics.</p></div>
+  <div class="sm-tabs" role="tablist" aria-label="Choose a package to view" id="ct-tabs"></div>
+  <div class="sm-table-wrap reveal"><table class="sm-table" id="ct-table" data-active="0"></table></div>
+  <div class="mod-grid" id="ct-mods"></div>
+</section>
+
+<section class="sm-includes">
+  <div class="wrap block">
+    <div class="sectionhead light reveal"><h2>How each lesson <em>works</em></h2></div>
+    <ol class="ct-method" id="ct-method"></ol>
+    <div class="ct-example reveal">
+      <h3 id="ct-ex-title">Example practical exercise</h3>
+      <ol class="ct-flow" id="ct-flow"></ol>
+      <p id="ct-ex-text"></p>
+    </div>
+  </div>
 </section>
 
 <section class="wrap block" id="books">
   <div class="sectionhead reveal"><h2>Training <em>books</em></h2><p>Order on WhatsApp, or download the free sample lesson.</p></div>
   <div class="catalogue-grid"></div>
 </section>
-</main>
 
-{CTA}
+<section class="wrap block">
+  <a class="ai-link reveal" href="/ai/#ai-training"><span class="why-ico">AI</span><span><strong>Want to learn AI content too?</strong> Courses on making AI images, videos and ads for your business.</span><b>See AI training →</b></a>
+</section>
+
+<section class="wrap block" id="ct-start">
+  <div class="book-panel sm-start reveal">
+    <div>
+      <h2>Register for <em>training</em></h2>
+      <p class="note" id="ct-reg-note"></p>
+    </div>
+    <form id="ct-form">
+      <label>Your name<input name="name" maxlength="120" required></label>
+      <label>Package<select name="package" id="ct-package"></select></label>
+      <label>Time that suits you<select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Weekend</option></select></label>
+      <label>Preferred start date<input name="start" type="date"></label>
+      <label>Your level<select name="level"><option>Complete beginner</option><option>I know a little</option><option>I want to improve</option></select></label>
+      <label>Do you have a computer?<select name="pc"><option>Yes, a laptop</option><option>Yes, a desktop</option><option>Not yet</option></select></label>
+      <label class="full">What you want to use it for<textarea name="notes" maxlength="1000" placeholder="Work, school, business, a CV, a budget…"></textarea></label>
+      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+    </form>
+  </div>
+</section>
+</main>
 """
 
 ABOUT = """{PAGEHERO}
@@ -929,9 +980,9 @@ PAGES = [
     ("/ai/", "ai/index.html", "AI content and AI training in Tanzania | NEGO Technologies",
      "AI videos, product images and monthly business content, plus AI content creation courses in Dar es Salaam and online, with Standard, Elite and Premium prices.",
      AI, None),
-    ("/training/", "training/index.html", "Computer and AI training | NEGO Technologies",
-     "Learn computers and AI with NEGO Technologies: Word, Excel, PowerPoint and AI tools in simple language, with personal lessons and books.",
-     TRAINING, ("training", "Computer and <em>AI</em> training", "Practical computer and AI skills in simple language: personal lessons, easy-to-follow books and hands-on practice.")),
+    ("/training/", "training/index.html", "Private computer training in Dar es Salaam | NEGO Technologies",
+     "Private computer lessons with your own trainer: Microsoft Word, Excel, PowerPoint, computer basics, installing software and fixing common problems. Full Package and Office Applications prices.",
+     TRAINING, None),
     ("/about/", "about/index.html", "About | NEGO Technologies",
      "NEGO Technologies is an independent creative and IT studio in Tanzania. Meet the team and see how we work.",
      ABOUT, ("about", "About <em>us</em>", "An independent creative and IT studio in Tanzania.")),
