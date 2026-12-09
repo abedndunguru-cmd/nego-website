@@ -148,6 +148,7 @@ content:
             label: Corporate events
             type: object
             fields:
+              - { name: image, label: Card photo (Photography page), type: image }
               - { name: title, label: Heading, type: string }
               - { name: text, label: Text, type: text }
               - name: packages
@@ -193,6 +194,7 @@ content:
             label: Portraits, graduation and family
             type: object
             fields:
+              - { name: image, label: Card photo (Photography page), type: image }
               - { name: title, label: Heading, type: string }
               - { name: text, label: Text, type: text }
               - name: packages

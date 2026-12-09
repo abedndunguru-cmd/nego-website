@@ -69,10 +69,48 @@ def schema():
 """
 
 
-def header(active):
-    links = "\n".join(
-        f'      <a href="{href}"{" aria-current=\"page\"" if href == active else ""}>{label}</a>'
-        for href, label in NAV)
+SERVICE_MENU = [
+    ("Photography & Videography", "/photography/", "camera", [
+        ("Corporate events", "/photography/corporate/"),
+        ("Weddings", "/photography/weddings/"),
+        ("Send-off", "/photography/send-off/"),
+        ("Portraits & family", "/photography/portraits/")]),
+    ("Websites & IT Services", "/websites/", "code", []),
+    ("Social Media Management", "/social-media/", "social", []),
+    ("Digital Marketing", "/services/#digital-marketing", "marketing", []),
+    ("AI Content & Training", "/services/#ai-content-and-training", "ai", []),
+    ("Computer Training", "/training/", "training", []),
+]
+
+MENU_ICONS = {
+    "camera": '<path d="M4 7h4l2-3h4l2 3h4a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/>',
+    "code": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20m-13 3-3 3 3 3m6-6 3 3-3 3"/>',
+    "social": '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
+    "marketing": '<path d="m3 10 5-1 12-5v15L8 14l-5-1Zm5 4 2 6H7l-2-6M17 6v11"/>',
+    "ai": '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/>',
+    "training": '<path d="m2 9 10-5 10 5-10 5Zm4 3v4c3 4 9 4 12 0v-4m4-3v7"/>',
+}
+
+
+def header(active, path=""):
+    def item(href, label):
+        cur = ' aria-current="page"' if href == active else ""
+        return f'      <a href="{href}"{cur}>{label}</a>'
+    svc_cur = ' aria-current="page"' if active == "/services/" else ""
+    cols = []
+    for name, href, ic, subs in SERVICE_MENU:
+        here = ' class="here"' if path == href or (href != "/" and path.startswith(href) and href.endswith("/") and len(href) > 1) else ""
+        sub = "".join(f'<a class="sub{" here" if path == h else ""}" href="{h}">{l}</a>' for l, h in subs)
+        cols.append(f'<div class="mm-item"><a href="{href}"{here}><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true">{MENU_ICONS[ic]}</svg></span>{name}</a>{sub}</div>')
+    dropdown = f"""      <div class="has-menu">
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="svc-menu"{svc_cur}>Services <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="mega" id="svc-menu">
+          <div class="mega-grid">{"".join(cols)}</div>
+          <a class="mega-all" href="/services/">All services →</a>
+        </div>
+      </div>"""
+    links = [item("/", "Home"), dropdown] + [item(h, l) for h, l in NAV if h not in ("/", "/services/")]
+    links = "\n".join(links)
     return f"""  <header class="wrap nav">
     <a class="brand" href="/">NEGO <span>Technologies</span><small>Creative &amp; IT Studio</small></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><i></i><i></i><i></i></button>
@@ -534,42 +572,14 @@ PHOTO = """<div class="mast mast-page">
     <div class="page-glow" aria-hidden="true"></div>
     <p class="hero-line">Photography and videography</p>
     <h1 data-rich="photo.title">Photography and <em>videography</em></h1>
-    <p data-text="photo.text">Corporate events, weddings, celebrations and portraits, photographed and filmed by one team in Dar es Salaam.</p>
-    <nav class="jump" aria-label="On this page">
-      <a href="#ph-corporate">Corporate events</a><a href="#ph-wedding">Weddings</a><a href="#ph-portrait">Portraits and family</a><a href="#ph-extras">Extras and payment</a>
-    </nav>
+    <p data-text="photo.text"></p>
   </section>
 </div>
 
 <main id="main">
-<section class="wrap block" id="ph-corporate">
-  <div class="sectionhead reveal">
-    <div><h2 data-rich="photo.corporate.title">Corporate <em>events</em></h2><p data-text="photo.corporate.text"></p></div>
-    <div class="billing cover" role="group" aria-label="Coverage">
-      <button type="button" aria-pressed="false" data-cover="photos">Photos</button>
-      <button type="button" aria-pressed="false" data-cover="video">Video</button>
-      <button type="button" aria-pressed="true" data-cover="both">Photos + video</button>
-    </div>
-  </div>
-  <div class="sm-grid" id="ph-corp-grid"></div>
-  <ul class="sm-notes inline" id="ph-corp-notes"></ul>
-  <details class="more-table reveal"><summary>Compare corporate packages</summary>
-    <div class="sm-tabs" role="tablist" aria-label="Choose a package to view" id="ph-corp-tabs"></div>
-    <div class="sm-table-wrap"><table class="sm-table" id="ph-corp-table" data-active="1"></table></div>
-  </details>
-</section>
-
-<section class="ph-wedding-band" id="ph-wedding">
-  <div class="wrap block">
-    <div class="sectionhead light reveal"><div><h2 data-rich="photo.wedding.title">Weddings and <em>celebrations</em></h2><p data-text="photo.wedding.text"></p></div></div>
-    <div class="event-links" id="ph-event-links"></div>
-  </div>
-</section>
-
-<section class="wrap block" id="ph-portrait">
-  <div class="sectionhead reveal"><div><h2 data-rich="photo.portrait.title">Portraits, graduation and <em>family</em></h2><p data-text="photo.portrait.text"></p></div></div>
-  <div class="portrait-grid" id="ph-por-grid"></div>
-  <ul class="sm-notes inline" id="ph-por-notes"></ul>
+<section class="wrap block" id="ph-hub">
+  <div class="sectionhead reveal"><h2>Choose your <em>event</em></h2><p>Each type of event has its own packages, prices and what you receive.</p></div>
+  <div class="hub-grid" id="ph-hub-grid"></div>
 </section>
 
 <section class="wrap block sm-extra" id="ph-extras">
@@ -588,6 +598,100 @@ PHOTO = """<div class="mast mast-page">
 <section class="wrap block">
   <div class="sectionhead reveal"><h2>Booking and <em>delivery</em></h2></div>
   <ul class="why cards" id="ph-terms"></ul>
+</section>
+
+<section class="wrap block" id="ph-start">
+  <div class="book-panel sm-start reveal">
+    <div>
+      <h2>Ask for a <em>quote</em></h2>
+      <p class="note">Tell us the package and the services you need. WhatsApp opens with your request ready to send, and we confirm all costs in writing before work begins.</p>
+    </div>
+    <form id="ph-form">
+      <label>Type of event<select name="category" id="ph-cat">
+        <option value="corporate">Corporate event</option><option value="wedding">Wedding or celebration</option><option value="portrait">Portrait, graduation or family</option></select></label>
+      <label>Package<select name="package" id="ph-package"><option>Standard</option><option>Elite</option><option>Premium</option></select></label>
+      <label id="ph-cover-label">Coverage<select name="coverage" id="ph-cover"><option value="both">Photos and video</option><option value="photos">Photos only</option><option value="video">Video only</option></select></label>
+      <label>Date<input name="date" type="date"></label>
+      <label class="full">Venue or location<input name="venue" maxlength="180" placeholder="Venue, area or town"></label>
+      <label class="full">Programme and extras<textarea name="notes" maxlength="1500" placeholder="Start time, key moments, extra services you need"></textarea></label>
+      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+    </form>
+  </div>
+</section>
+</main>
+"""
+
+PHOTO_CORP = """<div class="mast mast-page">
+{HEADER}
+  <section class="wrap page-hero">
+    <div class="page-glow" aria-hidden="true"></div>
+    <p class="crumbs"><a href="/photography/">Photography</a> / <span>Corporate events</span></p>
+    <h1 data-rich="photo.corporate.title">Corporate <em>events</em></h1>
+    <p data-text="photo.corporate.text"></p>
+    <div class="hero-actions"><a class="pill" href="#ph-corporate">See packages</a><a class="ghost" href="#ph-start">Ask for a quote</a></div>
+  </section>
+</div>
+
+<main id="main">
+<section class="wrap block" id="ph-corporate">
+  <div class="sectionhead reveal">
+    <div><h2>Packages and <em>prices</em></h2><p>Starting prices for a one-day event in Dar es Salaam.</p></div>
+    <div class="billing cover" role="group" aria-label="Coverage">
+      <button type="button" aria-pressed="false" data-cover="photos">Photos</button>
+      <button type="button" aria-pressed="false" data-cover="video">Video</button>
+      <button type="button" aria-pressed="true" data-cover="both">Photos + video</button>
+    </div>
+  </div>
+  <div class="sm-grid" id="ph-corp-grid"></div>
+  <ul class="sm-notes inline" id="ph-corp-notes"></ul>
+  <details class="more-table reveal"><summary>Compare corporate packages</summary>
+    <div class="sm-tabs" role="tablist" aria-label="Choose a package to view" id="ph-corp-tabs"></div>
+    <div class="sm-table-wrap"><table class="sm-table" id="ph-corp-table" data-active="1"></table></div>
+  </details>
+</section>
+
+<section class="wrap block">
+  <div class="sectionhead reveal"><h2>Booking and <em>delivery</em></h2></div>
+  <ul class="why cards" id="ph-terms"></ul>
+</section>
+
+<section class="wrap block" id="ph-start">
+  <div class="book-panel sm-start reveal">
+    <div>
+      <h2>Ask for a <em>quote</em></h2>
+      <p class="note">Tell us the package and the services you need. WhatsApp opens with your request ready to send, and we confirm all costs in writing before work begins.</p>
+    </div>
+    <form id="ph-form">
+      <label>Type of event<select name="category" id="ph-cat">
+        <option value="corporate">Corporate event</option><option value="wedding">Wedding or celebration</option><option value="portrait">Portrait, graduation or family</option></select></label>
+      <label>Package<select name="package" id="ph-package"><option>Standard</option><option>Elite</option><option>Premium</option></select></label>
+      <label id="ph-cover-label">Coverage<select name="coverage" id="ph-cover"><option value="both">Photos and video</option><option value="photos">Photos only</option><option value="video">Video only</option></select></label>
+      <label>Date<input name="date" type="date"></label>
+      <label class="full">Venue or location<input name="venue" maxlength="180" placeholder="Venue, area or town"></label>
+      <label class="full">Programme and extras<textarea name="notes" maxlength="1500" placeholder="Start time, key moments, extra services you need"></textarea></label>
+      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+    </form>
+  </div>
+</section>
+</main>
+"""
+
+PHOTO_POR = """<div class="mast mast-page">
+{HEADER}
+  <section class="wrap page-hero">
+    <div class="page-glow" aria-hidden="true"></div>
+    <p class="crumbs"><a href="/photography/">Photography</a> / <span>Portraits &amp; family</span></p>
+    <h1 data-rich="photo.portrait.title">Portraits, graduation and <em>family</em></h1>
+    <p data-text="photo.portrait.text"></p>
+    <div class="hero-actions"><a class="pill" href="#ph-portrait">See packages</a><a class="ghost" href="#ph-start">Book a session</a></div>
+  </section>
+</div>
+
+<main id="main">
+<section class="wrap block" id="ph-portrait">
+  <div class="sectionhead reveal"><div><h2>Packages and <em>prices</em></h2></div></div>
+  <div class="portrait-grid" id="ph-por-grid"></div>
+  <ul class="sm-notes inline" id="ph-por-notes"></ul>
 </section>
 
 <section class="wrap block" id="ph-start">
@@ -697,6 +801,12 @@ PAGES = [
     ("/photography/", "photography/index.html", "Photography and videography packages | NEGO Technologies",
      "Event, wedding and portrait photography and videography in Dar es Salaam, with Standard, Elite and Premium packages and prices.",
      PHOTO, None),
+    ("/photography/corporate/", "photography/corporate/index.html", "Corporate event photography and video | NEGO Technologies",
+     "Photography and video for conferences, meetings, trainings, launches and award ceremonies in Dar es Salaam, with photos-only, video-only and combined prices.",
+     PHOTO_CORP, None),
+    ("/photography/portraits/", "photography/portraits/index.html", "Portrait, graduation and family photography | NEGO Technologies",
+     "Personal, graduation and family photo sessions in Dar es Salaam: Standard, Elite and Premium packages.",
+     PHOTO_POR, None),
     ("/photography/weddings/", "photography/weddings/index.html", "Wedding photography and video packages | NEGO Technologies",
      "Wedding photography and film in Dar es Salaam: Standard, Elite and Premium packages with photos, films, Reels, prints and photobooks.",
      event_page("wedding", "Weddings", "sendoff", "Send-off", "/photography/send-off/"), None),
@@ -728,7 +838,7 @@ def build():
         html = head(title, desc, path) + (schema() if path == "/" else "") + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
         if ph:
             body = body.replace("{PAGEHERO}", page_hero(*ph))
-        body = body.replace("{HEADER}", header(active)).replace("{CTA}", CTA)
+        body = body.replace("{HEADER}", header(active, path)).replace("{CTA}", CTA)
         html += body + "\n" + FOOTER.replace("MAINVER", ver("assets/main.js"))
         out = ROOT / file
         out.parent.mkdir(parents=True, exist_ok=True)

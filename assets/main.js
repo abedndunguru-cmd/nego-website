@@ -68,7 +68,19 @@ const menuBtn = $('.menu-btn'), nav = $('#site-nav');
 function setMenu(open){ menuBtn.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); }
 menuBtn.onclick = () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
 nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); setDrop(false); } });
+
+/* Services dropdown */
+const dropBtn = $('.menu-toggle'), drop = $('.has-menu');
+function setDrop(open){ if (!dropBtn) return; dropBtn.setAttribute('aria-expanded', open); drop.classList.toggle('open', open); }
+if (dropBtn) {
+  dropBtn.onclick = e => { e.stopPropagation(); setDrop(dropBtn.getAttribute('aria-expanded') !== 'true'); };
+  document.addEventListener('click', e => { if (!drop.contains(e.target)) setDrop(false); });
+  if (matchMedia('(hover: hover) and (min-width: 761px)').matches) {
+    let t; drop.addEventListener('mouseenter', () => { clearTimeout(t); setDrop(true); });
+    drop.addEventListener('mouseleave', () => { t = setTimeout(() => setDrop(false), 180); });
+  }
+}
 
 /* ---------- Modal ---------- */
 const modal = $('#modal'), box = $('#body');
@@ -443,7 +455,7 @@ function renderWeb(wb, projects){
 /* ---------- Photography and videography page ---------- */
 function renderPhoto(ph){
   const corpGrid = $('#ph-corp-grid');
-  if (!corpGrid || !ph) return;
+  if (!ph || !$('#ph-form')) return;
   const kpi = (ic, b, t) => '<span>'+icon(ic)+'<b>'+esc(b)+'</b>'+esc(t)+'</span>';
   const card = (p, inner) => '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+inner+'</article>';
   const notes = (sel, arr) => html(sel, list(arr).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
@@ -466,6 +478,7 @@ function renderPhoto(ph){
     corpGrid.querySelectorAll('[data-pick]').forEach(a => a.onclick = () => choose('corporate', a.dataset.pick, cover));
     watchReveals();
   }
+  if (corpGrid) {
   $$('[data-cover]').forEach(b => b.onclick = () => {
     cover = b.dataset.cover; $$('[data-cover]').forEach(x => x.setAttribute('aria-pressed', x === b)); corpCards();
     corpGrid.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
@@ -473,15 +486,20 @@ function renderPhoto(ph){
   corpCards();
   notes('#ph-corp-notes', corp.notes);
   compareTable($('#ph-corp-table'), $('#ph-corp-tabs'), cpk, list(corp.compare).filter(r => r.label), p => (p.hours || '') + ' hours');
+  }
 
-  // Weddings and send-offs: links to their own pages
-  const evs = (DATA.events || {});
-  const evCard = (key, path) => { const e = evs[key] || {}; const pk = list(e.packages); if (!pk.length) return '';
-    const from = Math.min(...pk.map(p => +p.price || Infinity));
-    return '<a class="event-link reveal" href="'+path+'"><img src="'+esc(src(e.image))+'" alt="" loading="lazy"><span class="ev-shade"></span><span class="ev-copy"><small>'+pk.length+' packages · photos and film</small><strong>'+esc(e.label)+'</strong><span>from '+esc(tsh(from))+'</span><b class="text-link">See packages →</b></span></a>'; };
-  const b = evs.bundle || {};
-  html('#ph-event-links', evCard('wedding', '/photography/weddings/') + evCard('sendoff', '/photography/send-off/') +
-    (b.discount ? '<p class="bundle-chip reveal">'+icon('star')+'Book both together and save '+esc(b.discount)+'%</p>' : ''));
+  // Hub: one card per type of event
+  const evs = DATA.events || {}, por0 = ph.portrait || {};
+  const minOf = arr => { const v = arr.map(Number).filter(n => n > 0); return v.length ? Math.min(...v) : 0; };
+  const hub = [
+    {name: 'Corporate events', href: '/photography/corporate/', img: corp.image || '/uploads/ahava-school.webp', from: minOf(cpk.map(p => p.photos)), sub: 'Conferences, trainings, launches', ic: 'team'},
+    {name: (evs.wedding || {}).label || 'Weddings', href: '/photography/weddings/', img: (evs.wedding || {}).image, from: minOf(list((evs.wedding || {}).packages).map(p => p.price)), sub: 'Photos, film, prints and albums', ic: 'camera'},
+    {name: (evs.sendoff || {}).label || 'Send-off', href: '/photography/send-off/', img: (evs.sendoff || {}).image, from: minOf(list((evs.sendoff || {}).packages).map(p => p.price)), sub: 'Photos, film, prints and albums', ic: 'camera'},
+    {name: 'Portraits & family', href: '/photography/portraits/', img: por0.image, from: minOf(list(por0.packages).map(p => p.price)), sub: 'Personal, graduation and family', ic: 'user'}];
+  const bundle = (evs.bundle || {}).discount;
+  html('#ph-hub-grid', hub.map(h => '<a class="event-link hub reveal'+(h.img ? '' : ' noimg')+'" href="'+h.href+'">'+(h.img ? '<img src="'+esc(src(h.img))+'" alt="" loading="lazy">' : '<span class="hub-ico">'+icon(h.ic)+'</span>')+
+    '<span class="ev-shade"></span><span class="ev-copy"><small>'+esc(h.sub)+'</small><strong>'+esc(h.name)+'</strong>'+(h.from ? '<span>from '+esc(tsh(h.from))+'</span>' : '')+'<b class="text-link">See packages →</b></span></a>').join('') +
+    (bundle ? '<p class="bundle-chip reveal">'+icon('star')+'Wedding and send-off together: save '+esc(bundle)+'%</p>' : ''));
 
   // Portraits
   const por = ph.portrait || {};
@@ -493,12 +511,12 @@ function renderPhoto(ph){
   notes('#ph-por-notes', por.notes);
 
   // Extras + cost example
-  $('#ph-extras-intro').textContent = ph.extrasIntro || '';
+  const ei = $('#ph-extras-intro'); if (ei) ei.textContent = ph.extrasIntro || '';
   html('#ph-extras-table', '<thead><tr><th scope="col">Service</th><th scope="col">Unit</th><th scope="col">From</th></tr></thead><tbody>'+
     list(ph.extras).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
-  $('#ph-extras-note').textContent = ph.extrasNote || '';
+  const en = $('#ph-extras-note'); if (en) en.textContent = ph.extrasNote || '';
   const ex = ph.example;
-  if (ex && ex.base) {
+  if (ex && ex.base && $('#ph-example')) {
     const total = (+ex.base.price || 0) + (+(ex.add || {}).price || 0), dep = Math.round(total * (+ex.deposit || 50) / 100);
     html('#ph-example', '<p class="ex">'+esc(ex.title)+'</p>'+
       '<div class="eq"><span><small>'+esc(ex.base.label)+'</small><b>'+esc(tsh(ex.base.price))+'</b></span><i>+</i>'+
@@ -512,6 +530,7 @@ function renderPhoto(ph){
   // Quote form
   const form = $('#ph-form');
   function syncCat(){ $('#ph-cover-label').hidden = $('#ph-cat').value !== 'corporate'; }
+  if (corpGrid) $('#ph-cat').value = 'corporate'; else if ($('#ph-por-grid')) $('#ph-cat').value = 'portrait';
   $('#ph-cat').onchange = syncCat; syncCat();
   form.querySelector('[type=date]').min = today();
   form.onsubmit = e => {
