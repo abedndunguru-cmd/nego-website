@@ -18,7 +18,7 @@ def ver(rel):
 SITE = "https://negotechnologies.co.tz"
 
 NAV = [("/", "Home"), ("/services/", "Services"), ("/work/", "Work"),
-       ("/training/", "Training"), ("/about/", "About"), ("/contact/", "Contact")]
+       ("/training/", "Training"), ("/msaada/", "Msaada wa IT"), ("/about/", "About"), ("/contact/", "Contact")]
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800"
          "&family=Playfair+Display:ital,wght@1,500;1,600&display=swap")
@@ -28,10 +28,10 @@ IG_ICON = ('<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" f
            '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>')
 
 
-def head(title, desc, path):
+def head(title, desc, path, lang="en", ogtype="website"):
     url = SITE + path
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,7 +40,7 @@ def head(title, desc, path):
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#0c254c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{ogtype}">
 <meta property="og:site_name" content="NEGO Technologies">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -48,7 +48,7 @@ def head(title, desc, path):
 <meta property="og:image" content="{SITE}/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="en_TZ">
+<meta property="og:locale" content="{"sw_TZ" if lang == "sw" else "en_TZ"}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -170,6 +170,7 @@ FOOTER = f"""<div class="site-end">
         <li><a href="/digital-marketing/">Digital marketing course</a></li>
         <li><a href="/photography/">Photo and video packages</a></li>
         <li><a href="/graphic-design/">Graphic design prices</a></li>
+        <li><a href="/msaada/">Msaada wa IT (makala)</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
@@ -1144,6 +1145,178 @@ PAGES = [
 ]
 
 
+
+# ---------------- Msaada wa IT (articles) ----------------
+import html as _html, json as _json, re as _re, datetime as _dt
+try:
+    import markdown as _md
+except ImportError:
+    _md = None
+try:
+    import yaml as _yaml
+except ImportError:
+    _yaml = None
+
+MONTHS_SW = ["Januari", "Februari", "Machi", "Aprili", "Mei", "Juni", "Julai", "Agosti", "Septemba", "Oktoba", "Novemba", "Desemba"]
+ART_ICONS = {
+    "code": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20m-13 3-3 3 3 3m6-6 3 3-3 3"/>',
+    "device": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8m-4-4v4"/>',
+    "chat": '<path d="M4 5h16v11H8l-4 4Z"/><path d="M8 9h8m-8 3h5"/>',
+    "ai": '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/>',
+    "marketing": '<path d="m3 10 5-1 12-5v15L8 14l-5-1Zm5 4 2 6H7l-2-6M17 6v11"/>',
+    "social": '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
+    "palette": '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.6 0-1.3-1-1.6-1-2.6 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+    "camera": '<path d="M4 7h4l2-3h4l2 3h4a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/>',
+    "training": '<path d="m2 9 10-5 10 5-10 5Zm4 3v4c3 4 9 4 12 0v-4m4-3v7"/>',
+}
+
+
+def _ico(name):
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ART_ICONS.get(name, ART_ICONS["code"]) + "</svg>"
+
+
+def _date_sw(d):
+    return f"{d.day} {MONTHS_SW[d.month - 1]} {d.year}"
+
+
+def load_articles():
+    folder = ROOT / "content" / "msaada"
+    arts = []
+    if not folder.exists() or not _md or not _yaml:
+        return arts
+    for f in sorted(folder.glob("*.md")):
+        raw = f.read_text(encoding="utf-8")
+        m = _re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)$", raw, _re.S)
+        if not m:
+            continue
+        meta = _yaml.safe_load(m.group(1)) or {}
+        if meta.get("draft"):
+            continue
+        body = m.group(2)
+        d = meta.get("date") or _dt.date.today()
+        if isinstance(d, str):
+            d = _dt.date.fromisoformat(d[:10])
+        elif isinstance(d, _dt.datetime):
+            d = d.date()
+        words = len(_re.findall(r"\w+", _re.sub(r"<[^>]+>", " ", body)))
+        arts.append({
+            "slug": f.stem, "title": str(meta.get("title", f.stem)), "desc": str(meta.get("description", "")),
+            "date": d, "category": str(meta.get("category", "IT")), "icon": str(meta.get("icon", "code")),
+            "service": str(meta.get("service", "/services/")), "serviceLabel": str(meta.get("serviceLabel", "Angalia huduma zetu")),
+            "html": _md.markdown(body, extensions=["tables", "sane_lists"]),
+            "mins": max(2, -(-words // 180)), "order": int(meta.get("order") or 99),
+        })
+    arts.sort(key=lambda a: (-a["date"].toordinal(), a["order"], a["title"]))
+    return arts
+
+
+def art_card(a):
+    e = _html.escape
+    return (f'<a class="art-card reveal" href="/msaada/{a["slug"]}/"><span class="art-ico">{_ico(a["icon"])}</span>'
+            f'<span class="art-cat">{e(a["category"])} · {a["mins"]} dk</span><h3>{e(a["title"])}</h3><p>{e(a["desc"])}</p>'
+            f'<span class="text-link">Soma makala →</span></a>')
+
+
+def article_page(a, arts):
+    e = _html.escape
+    url = f"{SITE}/msaada/{a['slug']}/"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": a["title"], "description": a["desc"], "inLanguage": "sw",
+         "datePublished": a["date"].isoformat(), "dateModified": a["date"].isoformat(),
+         "author": {"@type": "Organization", "name": "NEGO Technologies", "url": SITE + "/"},
+         "publisher": {"@type": "Organization", "name": "NEGO Technologies", "url": SITE + "/"},
+         "mainEntityOfPage": url, "image": SITE + "/og-image.jpg"},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Msaada wa IT", "item": SITE + "/msaada/"},
+            {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]}]}
+    others = [x for x in arts if x["slug"] != a["slug"]][:3]
+    wa_text = _html.escape("https://wa.me/255717460096?text=" + __import__("urllib.parse").parse.quote(f"Habari NEGO Technologies, nimesoma makala \"{a['title']}\" na ninahitaji msaada."))
+    body = f"""<div class="mast mast-page">
+{{HEADER}}
+  <section class="wrap page-hero art-hero">
+    <div class="page-glow" aria-hidden="true"></div>
+    <p class="crumbs"><a href="/msaada/">Msaada wa IT</a> / <span>{e(a["category"])}</span></p>
+    <h1>{e(a["title"])}</h1>
+    <p>{e(a["desc"])}</p>
+    <p class="art-meta"><span>{_date_sw(a["date"])}</span><span>Dakika {a["mins"]} kusoma</span><span>NEGO Technologies</span></p>
+  </section>
+</div>
+
+<main id="main">
+<div class="wrap block art-wrap">
+  <article class="prose" lang="sw">
+{a["html"]}
+  </article>
+  <aside class="art-side">
+    <div class="art-cta">
+      <span class="art-ico">{_ico(a["icon"])}</span>
+      <h2>Unahitaji <em>msaada?</em></h2>
+      <p>Timu ya NEGO Technologies inaweza kukusaidia moja kwa moja, Dar es Salaam au mtandaoni.</p>
+      <a class="pill" href="{e(a["service"])}">{e(a["serviceLabel"])} →</a>
+      <a class="ghost" href="{wa_text}" target="_blank" rel="noopener">Tuandikie WhatsApp</a>
+    </div>
+  </aside>
+</div>
+""" + (f"""<section class="wrap block">
+  <div class="sectionhead reveal"><h2>Makala <em>nyingine</em></h2><a class="text-link" href="/msaada/">Makala zote →</a></div>
+  <div class="art-grid">{"".join(art_card(x) for x in others)}</div>
+</section>
+""" if others else "") + "</main>\n"
+    return body, '<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False) + "</script>\n"
+
+
+def blog_index(arts):
+    cats = []
+    for a in arts:
+        if a["category"] not in cats:
+            cats.append(a["category"])
+    chips = "".join(f'<span>{_html.escape(c)}</span>' for c in cats)
+    return f"""<div class="mast mast-page">
+{{HEADER}}
+  <section class="wrap page-hero">
+    <div class="page-glow" aria-hidden="true"></div>
+    <p class="hero-line">Makala kwa Kiswahili</p>
+    <h1>Msaada wa <em>IT</em></h1>
+    <p>Majibu ya maswali ya kompyuta, websites, email, AI na masoko ya kidijitali, kwa lugha rahisi. Imeandikwa na timu ya NEGO Technologies.</p>
+    <div class="art-chips">{chips}</div>
+  </section>
+</div>
+
+<main id="main">
+<section class="wrap block">
+  <div class="art-grid">{"".join(art_card(a) for a in arts)}</div>
+</section>
+<section class="wrap block">
+  <div class="art-ask reveal">
+    <div><h2>Una swali <em>lako?</em></h2><p>Tuulize kwenye WhatsApp. Swali lako linaweza kuwa makala yetu inayofuata.</p></div>
+    <a class="pill" href="https://wa.me/255717460096?text=Habari%20NEGO%20Technologies%2C%20nina%20swali%20la%20IT%3A%20" target="_blank" rel="noopener">Uliza kwenye WhatsApp ↗</a>
+  </div>
+</section>
+</main>
+"""
+
+
+def build_blog(urls):
+    arts = load_articles()
+    if not arts:
+        return
+    pages = [("/msaada/", "msaada/index.html", "Msaada wa IT: makala za kompyuta, websites na AI kwa Kiswahili | NEGO Technologies",
+              "Makala za Kiswahili kuhusu kompyuta, websites, email ya kampuni, AI na masoko ya kidijitali kwa biashara Tanzania, kutoka NEGO Technologies.",
+              blog_index(arts), "", "website")]
+    for a in arts:
+        body, ld = article_page(a, arts)
+        pages.append((f"/msaada/{a['slug']}/", f"msaada/{a['slug']}/index.html", f"{a['title']} | NEGO Technologies", a["desc"], body, ld, "article"))
+    for path, file, title, desc, body, ld, ogt in pages:
+        html = head(_html.escape(title), _html.escape(desc), path, lang="sw", ogtype=ogt) + ld + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Ruka hadi maudhui</a>\n\n"
+        html += body.replace("{HEADER}", header("/msaada/", path)) + "\n" + FOOTER.replace("MAINVER", ver("assets/main.js"))
+        out = ROOT / file
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(html, encoding="utf-8")
+        urls.append(SITE + path)
+        print("built", file)
+
+
 def build():
     urls = []
     for path, file, title, desc, body, ph in PAGES:
@@ -1158,6 +1331,7 @@ def build():
         out.write_text(html, encoding="utf-8")
         urls.append(SITE + path)
         print("built", file)
+    build_blog(urls)
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sitemap += [f"  <url><loc>{u}</loc></url>" for u in urls]

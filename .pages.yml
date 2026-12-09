@@ -938,3 +938,40 @@ content:
         type: object
         fields:
           - { name: text, label: Short text under the logo, type: text }
+
+  # ---------------- MSAADA WA IT (ARTICLES) ----------------
+  # Each article becomes a page at /msaada/<file-name>/. After you save,
+  # GitHub rebuilds the pages automatically (about 2-3 minutes).
+  - name: msaada
+    label: "Msaada wa IT (makala)"
+    type: collection
+    path: content/msaada
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      fields: [title, category, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Kichwa cha makala, type: string, required: true }
+      - { name: description, label: Maelezo mafupi (yanaonekana Google), type: text, required: true, description: "Sentensi 1-2, herufi 120-160" }
+      - { name: date, label: Tarehe, type: date }
+      - { name: order, label: Mpangilio (siku moja), type: number, description: "Namba ndogo inakaa juu kati ya makala za tarehe moja" }
+      - name: category
+        label: Kundi
+        type: select
+        options: { values: [Websites, Kompyuta, AI, Masoko ya kidijitali, Mitandao ya kijamii, Picha na video, Graphic design] }
+      - name: icon
+        label: Ikoni
+        type: select
+        options: { values: [code, device, chat, ai, marketing, social, palette, camera, training] }
+      - name: service
+        label: Ukurasa wa huduma (link)
+        type: select
+        options: { values: [/websites/, /ai/, /social-media/, /training/, /digital-marketing/, /photography/, /graphic-design/, /services/] }
+      - { name: serviceLabel, label: Maandishi ya kitufe cha huduma, type: string }
+      - { name: draft, label: Rasimu (usichapishe bado), type: boolean, default: false }
+      - { name: body, label: Makala, type: rich-text, options: { format: markdown } }
