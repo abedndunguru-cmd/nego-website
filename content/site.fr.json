@@ -6,14 +6,31 @@
     "primary": "Réserver sur WhatsApp",
     "secondary": "Voir nos réalisations"
   },
-  "home": { "servicesTitle": "Ce que nous *faisons*", "workTitle": "Nos *réalisations*" },
-  "pages": {
-    "services": { "title": "Nos *services*", "text": "Sites web et informatique, contenu IA, réseaux sociaux, formation informatique, marketing digital, photographie et graphisme. Tout ce dont votre entreprise a besoin, avec une seule équipe." },
-    "work": { "title": "Nos *réalisations*", "text": "De vrais projets pour de vrais clients partout en Tanzanie." },
-    "about": { "title": "À *propos*", "text": "Une entreprise indépendante de services informatiques et numériques en Tanzanie." },
-    "contact": { "title": "Parlons-*en*", "text": "Réservez un service ou posez une question. Nous répondons sur WhatsApp." }
+  "home": {
+    "servicesTitle": "Ce que nous *faisons*",
+    "workTitle": "Nos *réalisations*"
   },
-  "contact": { "location": "Dar es Salaam, Tanzanie" },
+  "pages": {
+    "services": {
+      "title": "Nos *services*",
+      "text": "Sites web et informatique, contenu IA, réseaux sociaux, formation informatique, marketing digital, photographie et graphisme. Tout ce dont votre entreprise a besoin, avec une seule équipe."
+    },
+    "work": {
+      "title": "Nos *réalisations*",
+      "text": "De vrais projets pour de vrais clients partout en Tanzanie."
+    },
+    "about": {
+      "title": "À *propos*",
+      "text": "Une entreprise indépendante de services informatiques et numériques en Tanzanie."
+    },
+    "contact": {
+      "title": "Parlons-*en*",
+      "text": "Réservez un service ou posez une question. Nous répondons sur WhatsApp."
+    }
+  },
+  "contact": {
+    "location": "Dar es Salaam, Tanzanie"
+  },
   "intro": {
     "kicker": "À propos",
     "title": "Une seule équipe pour tous vos besoins *numériques*.",
@@ -23,49 +40,712 @@
     "button": "En savoir plus"
   },
   "why": [
-    { "icon": "team", "title": "Une équipe, toutes les compétences", "text": "Sites web, contenu IA, réseaux sociaux, formation et design par la même équipe, pour une image de marque cohérente partout." },
-    { "icon": "star", "title": "De vrais projets clients", "text": "Du site web de l’Ahava Secondary School à un camion de livraison entièrement habillé, notre portfolio présente de vrais projets pour de vrais clients." },
-    { "icon": "chat", "title": "Facile à joindre", "text": "Réservez, posez vos questions et suivez votre projet sur WhatsApp, comme vous communiquez déjà au quotidien." },
-    { "icon": "pin", "title": "Sur place et en ligne", "text": "Basés en Tanzanie, nous travaillons sur place ou en ligne." }
+    {
+      "icon": "team",
+      "title": "Une équipe, toutes les compétences",
+      "text": "Sites web, contenu IA, réseaux sociaux, formation et design par la même équipe, pour une image de marque cohérente partout."
+    },
+    {
+      "icon": "star",
+      "title": "De vrais projets clients",
+      "text": "Du site web de l’Ahava Secondary School à un camion de livraison entièrement habillé, notre portfolio présente de vrais projets pour de vrais clients."
+    },
+    {
+      "icon": "chat",
+      "title": "Facile à joindre",
+      "text": "Réservez, posez vos questions et suivez votre projet sur WhatsApp, comme vous communiquez déjà au quotidien."
+    },
+    {
+      "icon": "pin",
+      "title": "Sur place et en ligne",
+      "text": "Basés en Tanzanie, nous travaillons sur place ou en ligne."
+    }
   ],
   "services": [
-    { "icon": "code", "name": "Sites web et services informatiques", "description": "Sites vitrines, sites d’écoles et d’entreprises, portfolios et conseil informatique pratique.", "button": "Voir les formules et les prix", "points": ["Sites vitrines, sites avec CMS et boutiques en ligne", "Adaptés aux téléphones, tablettes et ordinateurs", "Site d’une page à partir de 250 000 TSh"] },
-    { "icon": "ai", "name": "Contenu IA et formation", "description": "Nous créons des vidéos, images, sites web, applications et autres contenus numériques avec l’IA, et nous apprenons à utiliser les outils d’IA dans un langage simple.", "button": "Parler d’un projet IA", "points": ["Vidéos et images IA pour votre marque", "Sites web, applications et contenus créés avec l’IA", "Cours d’IA simples pour particuliers, équipes et entreprises"] },
-    { "icon": "social", "name": "Gestion des réseaux sociaux", "description": "Nous planifions, concevons et publions vos posts, répondons à vos clients et vous envoyons un rapport chaque mois. Trois formules : Standard, Elite et Premium.", "button": "Voir les formules et les prix", "details": "Choisissez une formule selon les plateformes que vous utilisez, le contenu dont vous avez besoin et le temps que nous consacrons à vos clients.", "points": ["Instagram, Facebook, TikTok et LinkedIn", "Posts, carrousels, Reels et Stories", "Abonnement mensuel ou annuel, 10 % de remise à l’année"] },
-    { "icon": "training", "name": "Formation informatique", "description": "Cours particuliers avec votre propre formateur : Word, Excel, PowerPoint, bases de l’informatique, installation de logiciels et résolution des problèmes courants.", "button": "Réserver un cours" },
-    { "icon": "marketing", "name": "Marketing digital", "description": "Une formation pratique de 7 jours pour apprendre aux entrepreneurs à toucher les bons clients sur Instagram, Facebook et WhatsApp Business, et à transformer les demandes en commandes payées.", "button": "Voir la formation", "points": ["Instagram, Facebook et WhatsApp Business", "Meta Ads et suivi du coût de chaque commande", "7 jours, 350 000 TSh pour toute la formation"] },
-    { "icon": "camera", "name": "Photographie et vidéographie", "description": "Photographie, tournage et montage vidéo pour événements d’entreprise, mariages, séances en famille et programmes de formation.", "button": "Voir les formules et les prix", "points": ["Événements d’entreprise, conférences et lancements", "Mariages, send-off et fêtes de famille", "Portraits, remises de diplômes et séances en famille"] },
-    { "icon": "palette", "name": "Graphisme", "description": "Logos, affiches, flyers, brochures et habillage de véhicules qui donnent à votre entreprise une image professionnelle et facile à reconnaître.", "button": "Voir les prix du design", "points": ["Logos et kits de marque", "Affiches, flyers et brochures", "Habillage de voitures, fourgons et camions"] }
+    {
+      "icon": "code",
+      "name": "Sites web et services informatiques",
+      "description": "Sites vitrines, sites d’écoles et d’entreprises, portfolios et conseil informatique pratique.",
+      "button": "Voir les formules et les prix",
+      "points": [
+        "Sites vitrines, sites avec CMS et boutiques en ligne",
+        "Adaptés aux téléphones, tablettes et ordinateurs",
+        "Site d’une page à partir de 250 000 TSh"
+      ]
+    },
+    {
+      "icon": "ai",
+      "name": "Contenu IA et formation",
+      "description": "Nous créons des vidéos, images, sites web, applications et autres contenus numériques avec l’IA, et nous apprenons à utiliser les outils d’IA dans un langage simple.",
+      "button": "Parler d’un projet IA",
+      "points": [
+        "Vidéos et images IA pour votre marque",
+        "Sites web, applications et contenus créés avec l’IA",
+        "Cours d’IA simples pour particuliers, équipes et entreprises"
+      ]
+    },
+    {
+      "icon": "social",
+      "name": "Gestion des réseaux sociaux",
+      "description": "Nous planifions, concevons et publions vos posts, répondons à vos clients et vous envoyons un rapport chaque mois. Trois formules : Standard, Elite et Premium.",
+      "button": "Voir les formules et les prix",
+      "details": "Choisissez une formule selon les plateformes que vous utilisez, le contenu dont vous avez besoin et le temps que nous consacrons à vos clients.",
+      "points": [
+        "Instagram, Facebook, TikTok et LinkedIn",
+        "Posts, carrousels, Reels et Stories",
+        "Abonnement mensuel ou annuel, 10 % de remise à l’année"
+      ]
+    },
+    {
+      "icon": "training",
+      "name": "Formation informatique",
+      "description": "Cours particuliers avec votre propre formateur : Word, Excel, PowerPoint, bases de l’informatique, installation de logiciels et résolution des problèmes courants.",
+      "button": "Réserver un cours"
+    },
+    {
+      "icon": "marketing",
+      "name": "Marketing digital",
+      "description": "Une formation pratique de 7 jours pour apprendre aux entrepreneurs à toucher les bons clients sur Instagram, Facebook et WhatsApp Business, et à transformer les demandes en commandes payées.",
+      "button": "Voir la formation",
+      "points": [
+        "Instagram, Facebook et WhatsApp Business",
+        "Meta Ads et suivi du coût de chaque commande",
+        "7 jours, 350 000 TSh pour toute la formation"
+      ]
+    },
+    {
+      "icon": "camera",
+      "name": "Photographie et vidéographie",
+      "description": "Photographie, tournage et montage vidéo pour événements d’entreprise, mariages, séances en famille et programmes de formation.",
+      "button": "Voir les formules et les prix",
+      "points": [
+        "Événements d’entreprise, conférences et lancements",
+        "Mariages, send-off et fêtes de famille",
+        "Portraits, remises de diplômes et séances en famille"
+      ]
+    },
+    {
+      "icon": "palette",
+      "name": "Graphisme",
+      "description": "Logos, affiches, flyers, brochures et habillage de véhicules qui donnent à votre entreprise une image professionnelle et facile à reconnaître.",
+      "button": "Voir les prix du design",
+      "points": [
+        "Logos et kits de marque",
+        "Affiches, flyers et brochures",
+        "Habillage de voitures, fourgons et camions"
+      ]
+    }
   ],
   "process": {
     "title": "Notre méthode",
     "steps": [
-      { "title": "Contactez-nous", "text": "Envoyez un message WhatsApp ou remplissez le formulaire avec votre date et votre besoin." },
-      { "title": "Plan et devis", "text": "Nous convenons des détails, du délai et du prix avant de commencer." },
-      { "title": "Nous créons", "text": "Prise de vue, montage, design ou développement, réalisés avec soin par notre équipe." },
-      { "title": "Vous recevez", "text": "Votre site, votre contenu, votre campagne ou votre nouvelle compétence, prêts à être utilisés et partagés." }
+      {
+        "title": "Contactez-nous",
+        "text": "Envoyez un message WhatsApp ou remplissez le formulaire avec votre date et votre besoin."
+      },
+      {
+        "title": "Plan et devis",
+        "text": "Nous convenons des détails, du délai et du prix avant de commencer."
+      },
+      {
+        "title": "Nous créons",
+        "text": "Prise de vue, montage, design ou développement, réalisés avec soin par notre équipe."
+      },
+      {
+        "title": "Vous recevez",
+        "text": "Votre site, votre contenu, votre campagne ou votre nouvelle compétence, prêts à être utilisés et partagés."
+      }
     ]
   },
   "faq": [
-    { "q": "Comment réserver un service ?", "a": "Appuyez sur le bouton sous un service, remplissez le court formulaire, et WhatsApp s’ouvre avec votre demande prête à envoyer. Nous répondons sur WhatsApp pour confirmer les détails." },
-    { "q": "Comment commander un livre de formation ?", "a": "Appuyez sur « Commander sur WhatsApp » sous le livre. Nous vous envoyons les informations de paiement." },
-    { "q": "Travaillez-vous en ligne ?", "a": "Oui. Nous travaillons sur place en Tanzanie, et en ligne pour les sites web, le marketing digital et la formation." }
+    {
+      "q": "Comment réserver un service ?",
+      "a": "Appuyez sur le bouton sous un service, remplissez le court formulaire, et WhatsApp s’ouvre avec votre demande prête à envoyer. Nous répondons sur WhatsApp pour confirmer les détails."
+    },
+    {
+      "q": "Comment commander un livre de formation ?",
+      "a": "Appuyez sur « Commander sur WhatsApp » sous le livre. Nous vous envoyons les informations de paiement."
+    },
+    {
+      "q": "Travaillez-vous en ligne ?",
+      "a": "Oui. Nous travaillons sur place en Tanzanie, et en ligne pour les sites web, le marketing digital et la formation."
+    }
   ],
-  "cta": { "title": "Prêt à *lancer* votre projet ?", "text": "Dites-nous ce dont vous avez besoin. Nous répondons sur WhatsApp." },
-  "footer": { "text": "Services informatiques et numériques en Tanzanie : sites web, contenu IA, réseaux sociaux, formation informatique, marketing digital, photographie et graphisme." },
+  "cta": {
+    "title": "Prêt à *lancer* votre projet ?",
+    "text": "Dites-nous ce dont vous avez besoin. Nous répondons sur WhatsApp."
+  },
+  "footer": {
+    "text": "Services informatiques et numériques en Tanzanie : sites web, contenu IA, réseaux sociaux, formation informatique, marketing digital, photographie et graphisme."
+  },
   "about": {
     "title": "À propos de NEGO Technologies",
     "text": "Nous sommes une entreprise indépendante de services informatiques et numériques en Tanzanie. Une seule équipe gère votre technologie, votre contenu et vos compétences, pour que votre marque raconte la même histoire partout.",
     "facts": [
-      { "text": "services sous un même toit : web et informatique, IA, réseaux sociaux, formation, marketing, photographie et design" },
-      { "big": "3e", "text": "au niveau national : l’Ahava Secondary School, notre client web, aux résultats du Form Four 2025" },
-      { "text": "basés en Tanzanie, sur place ou en ligne" }
+      {
+        "text": "services sous un même toit : web et informatique, IA, réseaux sociaux, formation, marketing, photographie et design"
+      },
+      {
+        "big": "3e",
+        "text": "au niveau national : l’Ahava Secondary School, notre client web, aux résultats du Form Four 2025"
+      },
+      {
+        "text": "basés en Tanzanie, sur place ou en ligne"
+      }
     ]
   },
   "projects": [
-    { "image": "/uploads/ahava-school.webp", "category": "Conception de site web", "kind": "Projet client", "description": "NEGO Technologies a conçu le site web de l’Ahava Secondary School à Kibondo, Kigoma. L’école s’est classée troisième au niveau national aux examens du Form Four 2025 en Tanzanie.", "result": "3e au niveau national, Form Four 2025", "linkLabel": "Visiter le site de l’école", "alt": "Élèves de l’Ahava Secondary School en uniforme devant l’école" },
-    { "image": "/uploads/corporate-team.webp", "category": "Conception de site web", "kind": "Projet client", "description": "NEGO Technologies a conçu le site web de The Eagles Auditors, un cabinet d’audit, de fiscalité et de conseil à Mikocheni, Dar es Salaam. Le site présente leurs services, leur équipe et leurs offres d’emploi, avec un formulaire de demande de consultation et une inscription à la newsletter.", "result": "Une vitrine professionnelle pour un cabinet d’audit et de conseil", "linkLabel": "Visiter le site", "alt": "L’équipe de The Eagles Auditors à Dar es Salaam" },
-    { "image": "/uploads/banyenzako-truck-branding.webp", "category": "Habillage de véhicule", "kind": "Projet client", "description": "Habillage du camion frigorifique de Banyenzako Fishing, qui livre du poisson frais du lac Tanganyika : logo, illustration sous-marine, message sur la chaîne du froid et numéro de contact.", "result": "Un camion qui fait la publicité de l’entreprise à chaque trajet", "linkLabel": "Voir les prix du graphisme", "alt": "Camion frigorifique Banyenzako Fishing habillé par NEGO Technologies" },
-    { "image": "/uploads/wedding-photography.webp", "title": "Cérémonie de mariage", "category": "Photographie de mariage", "kind": "Projet client", "description": "Photographie de mariage par NEGO Technologies. Les mariés se tiennent ensemble à l’avant de l’église tandis qu’un invité lève la main au premier plan.", "alt": "Les mariés souriants tenant leurs certificats de mariage à l’église, entourés d’invités" }
-  ]
+    {
+      "image": "/uploads/ahava-school.webp",
+      "category": "Conception de site web",
+      "kind": "Projet client",
+      "description": "NEGO Technologies a conçu le site web de l’Ahava Secondary School à Kibondo, Kigoma. L’école s’est classée troisième au niveau national aux examens du Form Four 2025 en Tanzanie.",
+      "result": "3e au niveau national, Form Four 2025",
+      "linkLabel": "Visiter le site de l’école",
+      "alt": "Élèves de l’Ahava Secondary School en uniforme devant l’école"
+    },
+    {
+      "image": "/uploads/corporate-team.webp",
+      "category": "Conception de site web",
+      "kind": "Projet client",
+      "description": "NEGO Technologies a conçu le site web de The Eagles Auditors, un cabinet d’audit, de fiscalité et de conseil à Mikocheni, Dar es Salaam. Le site présente leurs services, leur équipe et leurs offres d’emploi, avec un formulaire de demande de consultation et une inscription à la newsletter.",
+      "result": "Une vitrine professionnelle pour un cabinet d’audit et de conseil",
+      "linkLabel": "Visiter le site",
+      "alt": "L’équipe de The Eagles Auditors à Dar es Salaam"
+    },
+    {
+      "image": "/uploads/banyenzako-truck-branding.webp",
+      "category": "Habillage de véhicule",
+      "kind": "Projet client",
+      "description": "Habillage du camion frigorifique de Banyenzako Fishing, qui livre du poisson frais du lac Tanganyika : logo, illustration sous-marine, message sur la chaîne du froid et numéro de contact.",
+      "result": "Un camion qui fait la publicité de l’entreprise à chaque trajet",
+      "linkLabel": "Voir les prix du graphisme",
+      "alt": "Camion frigorifique Banyenzako Fishing habillé par NEGO Technologies"
+    },
+    {
+      "image": "/uploads/wedding-photography.webp",
+      "title": "Cérémonie de mariage",
+      "category": "Photographie de mariage",
+      "kind": "Projet client",
+      "description": "Photographie de mariage par NEGO Technologies. Les mariés se tiennent ensemble à l’avant de l’église tandis qu’un invité lève la main au premier plan.",
+      "alt": "Les mariés souriants tenant leurs certificats de mariage à l’église, entourés d’invités"
+    }
+  ],
+  "web": {
+    "title": "Conception et développement de *sites web*",
+    "text": "Choisissez un site selon ce que vous voulez que vos visiteurs fassent : découvrir vos services, demander un prix ou commander des produits en ligne.",
+    "onePage": {
+      "name": "Une page",
+      "text": "Pour une campagne, un événement ou un service unique. Une page jusqu’à 5 sections, avec photos et bouton WhatsApp ou appel. Comprend 1 série de modifications et 14 jours de support après la mise en ligne.",
+      "days": "3 à 5 jours ouvrés"
+    },
+    "packages": [
+      {
+        "type": "Site vitrine",
+        "tagline": "Pour une petite entreprise ou un professionnel qui veut présenter ses services et recevoir des demandes. Exemple de cinq pages : Accueil, À propos, Services, Réalisations et Contact.",
+        "highlights": [
+          "Modèle aux couleurs de votre marque",
+          "1 formulaire et WhatsApp",
+          "Carte et liens vers vos réseaux sociaux",
+          "Jusqu’à 10 photos",
+          "Visible sur Google : titres et descriptions",
+          "Formation de 30 minutes",
+          "1 série de modifications"
+        ]
+      },
+      {
+        "type": "Site avec CMS",
+        "tagline": "Pour une école, une institution, un hôtel ou une entreprise qui publie régulièrement actualités et projets. Avec un système de gestion de contenu (CMS), votre équipe modifie informations, photos et actualités sans coder.",
+        "highlights": [
+          "Design sur mesure",
+          "2 formulaires et WhatsApp",
+          "Modifiez pages et actualités vous-même (CMS)",
+          "25 photos et 3 actualités",
+          "Google Analytics et sitemap pour Google",
+          "Formation d’1 heure",
+          "2 séries de modifications"
+        ]
+      },
+      {
+        "type": "Boutique en ligne",
+        "tagline": "Pour les vendeurs qui veulent présenter leurs produits, recevoir des commandes et suivre leur stock. Nous ajoutons vos 30 premiers produits et connectons un moyen de paiement approuvé.",
+        "highlights": [
+          "Design de la boutique et des produits",
+          "Catalogue et panier avec vos 30 premiers produits",
+          "1 prestataire de paiement en ligne",
+          "Modifiez pages, produits et commandes (CMS)",
+          "2 formulaires et notifications de commande",
+          "Google Analytics avec les commandes",
+          "Formation de 2 heures et 3 séries de modifications"
+        ]
+      }
+    ],
+    "priceNote": "Ces prix uniques couvrent la création du site. Le nom de domaine et l’hébergement sont payés à part : voir l’estimation de la première année ci-dessous.",
+    "compareNote": "Tous nos sites fonctionnent sur téléphone, tablette et ordinateur. Nous respectons vos couleurs et votre logo, et testons chaque lien avant la mise en ligne.",
+    "compare": [
+      {
+        "icon": "code",
+        "label": "Type de site",
+        "standard": "Site vitrine",
+        "elite": "Site avec CMS",
+        "premium": "Boutique en ligne"
+      },
+      {
+        "icon": "post",
+        "label": "Pages d’information",
+        "standard": "Jusqu’à 5",
+        "elite": "Jusqu’à 10",
+        "premium": "Jusqu’à 12"
+      },
+      {
+        "icon": "clock",
+        "label": "Délai de livraison",
+        "standard": "5 à 7 jours ouvrés",
+        "elite": "10 à 15 jours ouvrés",
+        "premium": "15 à 25 jours ouvrés"
+      },
+      {
+        "icon": "check",
+        "label": "Support après la mise en ligne",
+        "standard": "30 jours",
+        "elite": "60 jours",
+        "premium": "90 jours"
+      },
+      {
+        "icon": "palette",
+        "label": "Design des pages",
+        "standard": "Modèle à vos couleurs",
+        "elite": "Design sur mesure",
+        "premium": "Design boutique et produits"
+      },
+      {
+        "icon": "chat",
+        "label": "Contact",
+        "standard": "1 formulaire et WhatsApp",
+        "elite": "2 formulaires et WhatsApp",
+        "premium": "2 formulaires et notifications de commande"
+      },
+      {
+        "icon": "pin",
+        "label": "Carte et réseaux sociaux",
+        "standard": "Oui",
+        "elite": "Oui",
+        "premium": "Oui"
+      },
+      {
+        "icon": "pen",
+        "label": "Modifier le contenu (CMS)",
+        "standard": "Non inclus",
+        "elite": "Pages et actualités",
+        "premium": "Pages, produits et commandes"
+      },
+      {
+        "icon": "image",
+        "label": "Photos et actualités",
+        "standard": "Jusqu’à 10 photos",
+        "elite": "25 photos et 3 actualités",
+        "premium": "25 photos et 5 actualités"
+      },
+      {
+        "icon": "search",
+        "label": "Visible sur Google (SEO)",
+        "standard": "Titres et descriptions",
+        "elite": "Plus un sitemap",
+        "premium": "Plus les données produits"
+      },
+      {
+        "icon": "chart",
+        "label": "Statistiques de visite",
+        "standard": "Non inclus",
+        "elite": "Google Analytics",
+        "premium": "Google Analytics et commandes"
+      },
+      {
+        "icon": "cart",
+        "label": "Catalogue et panier",
+        "standard": "Non inclus",
+        "elite": "Non inclus",
+        "premium": "30 premiers produits"
+      },
+      {
+        "icon": "card",
+        "label": "Paiement en ligne",
+        "standard": "Non inclus",
+        "elite": "Non inclus",
+        "premium": "1 prestataire"
+      },
+      {
+        "icon": "training",
+        "label": "Formation",
+        "standard": "30 minutes",
+        "elite": "1 heure",
+        "premium": "2 heures"
+      },
+      {
+        "icon": "refresh",
+        "label": "Séries de modifications",
+        "standard": "1",
+        "elite": "2",
+        "premium": "3"
+      }
+    ],
+    "includesTitle": "Chaque site *comprend*",
+    "includes": [
+      {
+        "icon": "device",
+        "title": "Adapté à tous les écrans",
+        "text": "Téléphones, tablettes et ordinateurs."
+      },
+      {
+        "icon": "palette",
+        "title": "Votre marque",
+        "text": "Conçu avec vos couleurs et votre logo."
+      },
+      {
+        "icon": "pin",
+        "title": "Carte et réseaux sociaux",
+        "text": "Vos clients vous trouvent et vous suivent facilement."
+      },
+      {
+        "icon": "check",
+        "title": "Testé avant la mise en ligne",
+        "text": "Nous vérifions chaque lien avant le lancement."
+      },
+      {
+        "icon": "user",
+        "title": "Domaine à votre nom",
+        "text": "Votre nom de domaine est enregistré à votre nom."
+      },
+      {
+        "icon": "folder",
+        "title": "Tout vous est remis",
+        "text": "Les fichiers du site et les accès sont à vous."
+      }
+    ],
+    "handover": "Une fois le paiement terminé, nous vous remettons les fichiers du site, une copie de la base de données le cas échéant, et les accès à vos comptes. Le nom de domaine est enregistré à votre nom. Les licences des services externes suivent les conditions de ces prestataires.",
+    "handover2": "Le prix couvre une langue. Vous fournissez le logo, les textes, les photos et les informations produits. Les pages produits de la formule Premium ne comptent pas dans les 12 pages d’information.",
+    "costIntro": "Le prix final dépend des pages, des travaux supplémentaires et des services externes choisis. Nous vous envoyons un devis à valider avant de commencer.",
+    "firstYearNote": "Ces totaux comprennent uniquement la création, le domaine et l’hébergement. Si vous avez déjà un domaine et un hébergement adaptés, vous pouvez les utiliser.",
+    "firstYear": [
+      {
+        "name": "Une page"
+      },
+      {},
+      {},
+      {}
+    ],
+    "payments": [
+      {
+        "label": "au démarrage"
+      },
+      {
+        "label": "à la validation de la maquette"
+      },
+      {
+        "label": "avant la mise en ligne"
+      }
+    ],
+    "paymentNote": "Cet échéancier concerne la création. Le domaine et l’hébergement sont payés d’avance. Les jours ouvrés commencent à la réception du premier paiement et de tous vos contenus.",
+    "addons": [
+      {
+        "name": "Domaine et hébergement (standard)",
+        "unit": "Par an, avec SSL"
+      },
+      {
+        "name": "Domaine et hébergement (boutique)",
+        "unit": "Par an, avec SSL"
+      },
+      {
+        "name": "Maintenance optionnelle",
+        "unit": "Par mois, jusqu’à 2 heures"
+      },
+      {
+        "name": "Page supplémentaire",
+        "unit": "Par page d’information"
+      },
+      {
+        "name": "Ajout de produits",
+        "unit": "Par lot de 10 produits"
+      },
+      {
+        "name": "Rédaction de contenu",
+        "unit": "Par page de 300 mots"
+      },
+      {
+        "name": "Système de réservation",
+        "unit": "Calendrier et demandes de réservation"
+      }
+    ],
+    "notes": [
+      "Après la mise en ligne : nous corrigeons les erreurs du travail convenu pendant la période de support. La maintenance optionnelle couvre mises à jour, sauvegardes et petites modifications. La deuxième année, vous ne renouvelez que le domaine, l’hébergement et les services choisis.",
+      "Travaux spécifiques : frais de transaction, licences, traduction, photos et vidéos sont facturés à part. Les systèmes pour élèves, comptes d’acheteurs de terrains ou paiements échelonnés font l’objet d’un devis séparé. L’intégration du paiement dépend de l’accord du prestataire."
+    ]
+  },
+  "ai": {
+    "title": "Contenu IA et *formation*",
+    "text": "Vidéos IA, images de produits et contenus de campagne pour votre entreprise, ainsi que des cours pratiques pour apprendre à les créer vous-même, dans un langage simple.",
+    "videoIntro": "Le prix dépend de la durée finale de la vidéo, du nombre de scènes et du montage. Choisissez une formule selon votre message et l’endroit où la vidéo sera diffusée.",
+    "videos": [
+      {
+        "length": "Jusqu’à 15 s",
+        "scenes": "Jusqu’à 2",
+        "tagline": "Un message court et clair pour un Statut, une Story ou une promotion rapide.",
+        "highlights": [
+          "Un brief court",
+          "Texte à l’écran avec le message principal",
+          "1 format",
+          "1 série de modifications"
+        ]
+      },
+      {
+        "length": "16–30 s",
+        "scenes": "Jusqu’à 4",
+        "tagline": "Une publicité complète avec script, voix off IA et sous-titres.",
+        "highlights": [
+          "Script et plan de la vidéo",
+          "1 voix IA",
+          "Sous-titres",
+          "1 format",
+          "2 séries de modifications"
+        ]
+      },
+      {
+        "length": "31–60 s",
+        "scenes": "Jusqu’à 8",
+        "tagline": "Une histoire plus longue avec un plan dessiné pour chaque scène, en deux formats.",
+        "highlights": [
+          "Script et storyboard pour chaque scène",
+          "1 voix IA",
+          "Sous-titres",
+          "2 formats",
+          "3 séries de modifications"
+        ]
+      }
+    ],
+    "videoCompare": [
+      {
+        "icon": "clock",
+        "label": "Durée de la vidéo",
+        "standard": "Jusqu’à 15 s",
+        "elite": "16–30 s",
+        "premium": "31–60 s"
+      },
+      {
+        "icon": "slides",
+        "label": "Scènes différentes",
+        "standard": "Jusqu’à 2",
+        "elite": "Jusqu’à 4",
+        "premium": "Jusqu’à 8"
+      },
+      {
+        "icon": "pen",
+        "label": "Préparation",
+        "standard": "Brief court",
+        "elite": "Script et plan de la vidéo",
+        "premium": "Script et storyboard pour chaque scène"
+      },
+      {
+        "icon": "chat",
+        "label": "Voix off",
+        "standard": "Texte uniquement",
+        "elite": "1 voix IA",
+        "premium": "1 voix IA"
+      },
+      {
+        "icon": "post",
+        "label": "Texte à l’écran",
+        "standard": "Message principal",
+        "elite": "Sous-titres",
+        "premium": "Sous-titres"
+      },
+      {
+        "icon": "device",
+        "label": "Formats",
+        "standard": "1",
+        "elite": "1",
+        "premium": "2"
+      },
+      {
+        "icon": "refresh",
+        "label": "Modifications",
+        "standard": "1 série",
+        "elite": "2 séries",
+        "premium": "3 séries"
+      },
+      {
+        "icon": "calendar",
+        "label": "Livraison",
+        "standard": "2 jours ouvrés",
+        "elite": "3–4 jours ouvrés",
+        "premium": "5–7 jours ouvrés"
+      }
+    ],
+    "longVideos": [
+      {
+        "length": "61–90 secondes",
+        "scenes": "Jusqu’à 12 scènes"
+      },
+      {
+        "length": "91–120 secondes",
+        "scenes": "Jusqu’à 16 scènes"
+      },
+      {
+        "length": "121–180 secondes",
+        "scenes": "Jusqu’à 24 scènes"
+      }
+    ],
+    "longNote": "Ces vidéos incluent les services Premium. Comptez 7 à 15 jours ouvrés. Pour les vidéos de plus de 3 minutes, nous établissons un devis après lecture du script et du nombre de scènes.",
+    "exampleTitle": "Exemple : une publicité de 30 secondes",
+    "exampleSteps": [
+      "Le problème du client",
+      "Votre produit",
+      "Un avantage clair",
+      "Un appel à commander"
+    ],
+    "exampleText": "Vous recevez une vidéo avec votre logo, une voix IA et des sous-titres en swahili ou en anglais.",
+    "formats": "Choisissez vertical (9:16), carré (1:1) ou paysage (16:9). Chaque version est un fichier MP4 Full HD. Une deuxième version reprend le même message adapté à un autre format.",
+    "contentIntro": "Vidéos courtes, images de produits et textes publicitaires pour une campagne d’un mois. Ces formules couvrent la création du contenu ; la gestion des comptes peut être commandée séparément.",
+    "contentCompare": [
+      {
+        "icon": "reel",
+        "label": "Vidéos IA",
+        "standard": "4 de 15 s max.",
+        "elite": "4 de 30 s max.",
+        "premium": "4 de 60 s max."
+      },
+      {
+        "icon": "image",
+        "label": "Images publicitaires",
+        "standard": "2",
+        "elite": "4",
+        "premium": "8"
+      },
+      {
+        "icon": "pen",
+        "label": "Textes de publication",
+        "standard": "6",
+        "elite": "8",
+        "premium": "12"
+      },
+      {
+        "icon": "calendar",
+        "label": "Calendrier éditorial",
+        "standard": "4 semaines",
+        "elite": "4 semaines",
+        "premium": "4 semaines"
+      },
+      {
+        "icon": "folder",
+        "label": "Livraison",
+        "standard": "Chaque semaine",
+        "elite": "Chaque semaine",
+        "premium": "Chaque semaine"
+      }
+    ],
+    "contentNote": "Chaque vidéo suit les caractéristiques de son niveau dans les formules vidéo. Chaque affiche présente un produit ou un service. Le contenu mensuel est payé avant le début du travail.",
+    "addons": [
+      {
+        "name": "Image produit IA",
+        "unit": "1 image retouchée"
+      },
+      {
+        "name": "Affiche d’entreprise",
+        "unit": "1 affiche avec logo et message"
+      },
+      {
+        "name": "Carrousel éducatif ou commercial",
+        "unit": "Jusqu’à 5 visuels"
+      },
+      {
+        "name": "Script publicitaire seul",
+        "unit": "Jusqu’à 60 secondes"
+      },
+      {
+        "name": "Autre format vidéo",
+        "unit": "1 version jusqu’à 60 secondes"
+      },
+      {
+        "name": "Deuxième langue",
+        "unit": "Voix et sous-titres jusqu’à 1 minute"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Envoyez vos informations",
+        "text": "Nous avons besoin de votre objectif, de votre public, de vraies photos de vos produits, de votre logo et de votre offre. Utilisez uniquement des photos, visages et voix que vous avez le droit d’utiliser."
+      },
+      {
+        "title": "Validez le plan",
+        "text": "Pour un travail ponctuel, payez 50 % au démarrage et le solde après avoir vu un aperçu. Le délai commence à la réception du paiement et de toutes les informations."
+      },
+      {
+        "title": "Recevez vos fichiers",
+        "text": "Nous livrons les vidéos MP4 et les images finales. Un changement d’idée après validation est chiffré avant de continuer."
+      }
+    ],
+    "notes": [
+      "Les vraies séances photo, les acteurs, le budget publicitaire et les fichiers sources du projet ne sont pas inclus.",
+      "Le contenu mensuel est payé avant le début du travail.",
+      "Pour un travail ponctuel : 50 % au démarrage, le solde après avoir vu un aperçu."
+    ],
+    "trainingIntro": "Apprenez en travaillant sur votre propre activité. Choisissez un cours en groupe de 5 à 10 personnes, des cours particuliers ou une formation pour l’équipe d’une organisation.",
+    "fees": [
+      {
+        "label": "Cours en groupe, par personne"
+      },
+      {
+        "label": "Cours particulier avec un formateur"
+      },
+      {
+        "label": "Équipe de 1 à 10 personnes (total)"
+      }
+    ],
+    "trainingInfo": [
+      {
+        "icon": "calendar",
+        "label": "Durée",
+        "standard": "1 jour × 3 heures",
+        "elite": "3 jours × 3 heures",
+        "premium": "5 jours × 3 heures"
+      },
+      {
+        "icon": "clock",
+        "label": "Total d’heures",
+        "standard": "3",
+        "elite": "9",
+        "premium": "15"
+      },
+      {
+        "icon": "chat",
+        "label": "Support après la formation",
+        "standard": "7 jours",
+        "elite": "14 jours",
+        "premium": "30 jours"
+      }
+    ],
+    "levels": [
+      {
+        "title": "Les bases",
+        "text": "Rédigez des prompts IA, créez une image produit et préparez un message de vente.",
+        "result": "Vous terminez une affiche et un brouillon de publicité de 15 secondes."
+      },
+      {
+        "title": "Une publicité complète",
+        "text": "Après les bases, planifiez les scènes, créez des clips, ajoutez une voix off et des sous-titres, puis montez la vidéo.",
+        "result": "Vous terminez une publicité de 30 secondes et deux images de campagne."
+      },
+      {
+        "title": "Une campagne d’entreprise",
+        "text": "Créez une identité cohérente sur plusieurs vidéos, vérifiez les informations produits et planifiez un budget IA.",
+        "result": "Vous terminez des vidéos de 15, 30 et 60 secondes, trois affiches et un calendrier de deux semaines."
+      }
+    ],
+    "trainingNotes": [
+      "Les cours en groupe et particuliers ont lieu en ligne. Les équipes peuvent se former en ligne ou dans leurs locaux à Dar es Salaam.",
+      "Le tarif équipe couvre tout le groupe. Au-delà de 10 personnes, demandez un prix spécial.",
+      "Chaque participant a besoin d’un appareil connecté à internet et de comptes sur les outils utilisés. Un ordinateur est recommandé pour le montage.",
+      "Le tarif comprend les consignes d’exercice, une revue de projet et un support par message les jours ouvrés.",
+      "Abonnements aux outils, crédits IA, salle et transport sont payés à part après validation de l’estimation."
+    ]
+  }
 }

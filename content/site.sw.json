@@ -230,5 +230,522 @@
       "description": "Picha za harusi na NEGO Technologies. Bwana na bibi harusi wamesimama pamoja mbele ya kanisa huku mgeni akinyoosha mkono mbele.",
       "alt": "Bwana na bibi harusi wakitabasamu wakiwa wameshika vyeti vya ndoa kanisani huku wageni wakishangilia"
     }
-  ]
+  ],
+  "web": {
+    "title": "Kubuni na kutengeneza *websites*",
+    "text": "Chagua website kulingana na unachotaka mgeni afanye akiingia: asome kuhusu huduma zako, aombe bei au aagize bidhaa mtandaoni.",
+    "onePage": {
+      "name": "Ukurasa mmoja",
+      "text": "Kwa kampeni, tukio au huduma moja. Ukurasa wenye sehemu hadi 5, picha na kitufe cha WhatsApp au kupiga simu. Unajumuisha raundi 1 ya marekebisho na siku 14 za msaada baada ya kuwa hewani.",
+      "days": "Siku 3–5 za kazi"
+    },
+    "packages": [
+      {
+        "type": "Website ya kampuni",
+        "tagline": "Kwa kampuni ndogo au mtaalamu anayetaka kuonyesha huduma zake na kupokea maulizo. Mfano wa kurasa tano: Nyumbani, Kuhusu, Huduma, Kazi zetu na Mawasiliano.",
+        "highlights": [
+          "Template kwa rangi za brand yako",
+          "Fomu 1 na WhatsApp",
+          "Ramani na viungo vya mitandao ya kijamii",
+          "Hadi picha 10",
+          "Inaonekana Google: vichwa na maelezo",
+          "Mafunzo ya dakika 30",
+          "Raundi 1 ya marekebisho"
+        ]
+      },
+      {
+        "type": "Website yenye CMS",
+        "tagline": "Kwa shule, taasisi, hoteli au kampuni inayoshiriki habari na miradi mara kwa mara. Kwa mfumo wa kusimamia maudhui (CMS), timu yako inaweza kubadilisha taarifa, picha na habari bila kuandika code.",
+        "highlights": [
+          "Design maalum",
+          "Fomu 2 na WhatsApp",
+          "Hariri kurasa na habari mwenyewe (CMS)",
+          "Picha 25 na habari 3",
+          "Google Analytics na sitemap ya Google",
+          "Mafunzo ya saa 1",
+          "Raundi 2 za marekebisho"
+        ]
+      },
+      {
+        "type": "Duka la mtandaoni",
+        "tagline": "Kwa wauzaji wanaotaka kuonyesha bidhaa, kupokea oda na kufuatilia stoo. Tunapakia bidhaa zako 30 za kwanza na kuunganisha njia moja ya malipo iliyoidhinishwa.",
+        "highlights": [
+          "Design ya duka na bidhaa",
+          "Catalogue na kikapu chenye bidhaa zako 30 za kwanza",
+          "Mtoa huduma 1 wa malipo mtandaoni",
+          "Hariri kurasa, bidhaa na oda (CMS)",
+          "Fomu 2 na taarifa za oda",
+          "Google Analytics pamoja na oda",
+          "Mafunzo ya saa 2 na raundi 3 za marekebisho"
+        ]
+      }
+    ],
+    "priceNote": "Hizi ni bei za mara moja za kutengeneza website. Domain na hosting zinalipiwa peke yake: angalia makadirio ya mwaka wa kwanza hapa chini.",
+    "compareNote": "Websites zote zinafanya kazi kwenye simu, tablet na kompyuta. Tunafuata rangi na logo ya brand yako, na tunajaribu kila link kabla ya kuwa hewani.",
+    "compare": [
+      {
+        "icon": "code",
+        "label": "Aina ya website",
+        "standard": "Website ya kampuni",
+        "elite": "Website yenye CMS",
+        "premium": "Duka la mtandaoni"
+      },
+      {
+        "icon": "post",
+        "label": "Kurasa za maelezo",
+        "standard": "Hadi 5",
+        "elite": "Hadi 10",
+        "premium": "Hadi 12"
+      },
+      {
+        "icon": "clock",
+        "label": "Muda wa kukabidhi",
+        "standard": "Siku 5–7 za kazi",
+        "elite": "Siku 10–15 za kazi",
+        "premium": "Siku 15–25 za kazi"
+      },
+      {
+        "icon": "check",
+        "label": "Msaada baada ya kuwa hewani",
+        "standard": "Siku 30",
+        "elite": "Siku 60",
+        "premium": "Siku 90"
+      },
+      {
+        "icon": "palette",
+        "label": "Design ya kurasa",
+        "standard": "Template kwa rangi zako",
+        "elite": "Design maalum",
+        "premium": "Design ya duka na bidhaa"
+      },
+      {
+        "icon": "chat",
+        "label": "Mawasiliano",
+        "standard": "Fomu 1 na WhatsApp",
+        "elite": "Fomu 2 na WhatsApp",
+        "premium": "Fomu 2 na taarifa za oda"
+      },
+      {
+        "icon": "pin",
+        "label": "Ramani na mitandao ya kijamii",
+        "standard": "Ndiyo",
+        "elite": "Ndiyo",
+        "premium": "Ndiyo"
+      },
+      {
+        "icon": "pen",
+        "label": "Kuhariri maudhui kwa CMS",
+        "standard": "Haijajumuishwa",
+        "elite": "Kurasa na habari",
+        "premium": "Kurasa, bidhaa na oda"
+      },
+      {
+        "icon": "image",
+        "label": "Picha na habari",
+        "standard": "Hadi picha 10",
+        "elite": "Picha 25 na habari 3",
+        "premium": "Picha 25 na habari 5"
+      },
+      {
+        "icon": "search",
+        "label": "Kuonekana Google (SEO)",
+        "standard": "Vichwa na maelezo",
+        "elite": "Pamoja na sitemap",
+        "premium": "Pamoja na taarifa za bidhaa"
+      },
+      {
+        "icon": "chart",
+        "label": "Takwimu za wageni",
+        "standard": "Haijajumuishwa",
+        "elite": "Google Analytics",
+        "premium": "Google Analytics na oda"
+      },
+      {
+        "icon": "cart",
+        "label": "Catalogue na kikapu",
+        "standard": "Haijajumuishwa",
+        "elite": "Haijajumuishwa",
+        "premium": "Bidhaa 30 za kwanza"
+      },
+      {
+        "icon": "card",
+        "label": "Malipo mtandaoni",
+        "standard": "Haijajumuishwa",
+        "elite": "Haijajumuishwa",
+        "premium": "Mtoa huduma 1"
+      },
+      {
+        "icon": "training",
+        "label": "Mafunzo",
+        "standard": "Dakika 30",
+        "elite": "Saa 1",
+        "premium": "Saa 2"
+      },
+      {
+        "icon": "refresh",
+        "label": "Raundi za marekebisho",
+        "standard": "1",
+        "elite": "2",
+        "premium": "3"
+      }
+    ],
+    "includesTitle": "Kila website *inajumuisha*",
+    "includes": [
+      {
+        "icon": "device",
+        "title": "Inafanya kazi kila skrini",
+        "text": "Simu, tablet na kompyuta."
+      },
+      {
+        "icon": "palette",
+        "title": "Brand yako",
+        "text": "Imejengwa kwa rangi na logo yako."
+      },
+      {
+        "icon": "pin",
+        "title": "Ramani na mitandao ya kijamii",
+        "text": "Wateja wanakupata na kukufuata kwa urahisi."
+      },
+      {
+        "icon": "check",
+        "title": "Inajaribiwa kabla ya kuwa hewani",
+        "text": "Tunakagua kila link kabla ya kuzindua."
+      },
+      {
+        "icon": "user",
+        "title": "Domain kwa jina lako",
+        "text": "Domain yako inasajiliwa kwa jina lako."
+      },
+      {
+        "icon": "folder",
+        "title": "Unakabidhiwa kila kitu",
+        "text": "Mafaili ya website na akaunti ni mali yako."
+      }
+    ],
+    "handover": "Malipo yakikamilika, tunakukabidhi mafaili ya website, nakala ya database inapohitajika, na taarifa za kuingia kwenye akaunti zako. Domain inasajiliwa kwa jina lako. Leseni za huduma za nje zinafuata masharti ya watoa huduma hao.",
+    "handover2": "Bei inahusu lugha moja. Wewe unaleta logo, maandishi, picha na maelezo ya bidhaa. Kurasa za bidhaa kwenye Premium hazihesabiwi kwenye kurasa 12 za maelezo.",
+    "costIntro": "Bei ya mwisho inategemea kurasa, kazi za ziada na huduma za nje unazochagua. Tunakutumia bei upitishe kabla ya kuanza.",
+    "firstYearNote": "Jumla hizi zinajumuisha kutengeneza, domain na hosting tu. Kama tayari una domain na hosting zinazokidhi mahitaji, unaweza kuzitumia.",
+    "firstYear": [
+      {
+        "name": "Ukurasa mmoja"
+      },
+      {},
+      {},
+      {}
+    ],
+    "payments": [
+      {
+        "label": "kuanza"
+      },
+      {
+        "label": "ukikubali rasimu"
+      },
+      {
+        "label": "kabla ya kuwa hewani"
+      }
+    ],
+    "paymentNote": "Ratiba hii ni ya gharama ya kutengeneza. Domain na hosting zinalipiwa mapema. Siku za kazi zinaanza kuhesabiwa tukipokea malipo ya kwanza na maudhui yako yote.",
+    "addons": [
+      {
+        "name": "Domain na hosting (kawaida)",
+        "unit": "Kwa mwaka, pamoja na SSL"
+      },
+      {
+        "name": "Domain na hosting (duka)",
+        "unit": "Kwa mwaka, pamoja na SSL"
+      },
+      {
+        "name": "Matengenezo ya hiari",
+        "unit": "Kwa mwezi, hadi saa 2"
+      },
+      {
+        "name": "Ukurasa wa ziada",
+        "unit": "Kwa kila ukurasa wa maelezo"
+      },
+      {
+        "name": "Kupakia bidhaa zaidi",
+        "unit": "Kwa kila bidhaa 10"
+      },
+      {
+        "name": "Kuandika maudhui",
+        "unit": "Kwa ukurasa wa maneno 300"
+      },
+      {
+        "name": "Mfumo wa booking",
+        "unit": "Kalenda na maombi ya booking"
+      }
+    ],
+    "notes": [
+      "Baada ya kuwa hewani: tunarekebisha makosa ya kazi tuliyokubaliana ndani ya kipindi cha msaada. Matengenezo ya hiari yanajumuisha updates, backup na mabadiliko madogo. Mwaka wa pili unalipia domain, hosting na huduma ulizochagua tu.",
+      "Kazi maalum: ada za miamala, leseni, tafsiri, picha na video zinalipiwa peke yake. Mifumo ya wanafunzi, akaunti za wanunuzi wa viwanja au malipo kwa awamu inahitaji bei yake. Kuunganisha malipo kunategemea idhini ya mtoa huduma."
+    ]
+  },
+  "ai": {
+    "title": "Maudhui ya AI na *mafunzo*",
+    "text": "Video za AI, picha za bidhaa na maudhui ya kampeni kwa biashara yako, pamoja na madarasa ya vitendo ambapo unajifunza kuyatengeneza mwenyewe, kwa lugha rahisi.",
+    "videoIntro": "Bei inategemea urefu wa mwisho wa video, idadi ya matukio na kazi ya kuedit. Chagua kifurushi kulingana na ujumbe wako na mahali video itaonyeshwa.",
+    "videos": [
+      {
+        "length": "Hadi sekunde 15",
+        "scenes": "Hadi 2",
+        "tagline": "Ujumbe mmoja mfupi na wazi kwa Status, Story au tangazo la haraka.",
+        "highlights": [
+          "Maelezo mafupi ya kazi",
+          "Maandishi kwenye video yenye ujumbe mkuu",
+          "Ukubwa 1",
+          "Raundi 1 ya marekebisho"
+        ]
+      },
+      {
+        "length": "Sekunde 16–30",
+        "scenes": "Hadi 4",
+        "tagline": "Tangazo kamili lenye script, sauti ya AI na subtitles.",
+        "highlights": [
+          "Script na mpango wa video",
+          "Sauti 1 ya AI",
+          "Subtitles",
+          "Ukubwa 1",
+          "Raundi 2 za marekebisho"
+        ]
+      },
+      {
+        "length": "Sekunde 31–60",
+        "scenes": "Hadi 8",
+        "tagline": "Hadithi ndefu zaidi yenye mpango uliochorwa kwa kila tukio, kwa ukubwa mbili.",
+        "highlights": [
+          "Script na storyboard kwa kila tukio",
+          "Sauti 1 ya AI",
+          "Subtitles",
+          "Ukubwa 2",
+          "Raundi 3 za marekebisho"
+        ]
+      }
+    ],
+    "videoCompare": [
+      {
+        "icon": "clock",
+        "label": "Urefu wa video",
+        "standard": "Hadi sekunde 15",
+        "elite": "Sekunde 16–30",
+        "premium": "Sekunde 31–60"
+      },
+      {
+        "icon": "slides",
+        "label": "Matukio tofauti",
+        "standard": "Hadi 2",
+        "elite": "Hadi 4",
+        "premium": "Hadi 8"
+      },
+      {
+        "icon": "pen",
+        "label": "Maandalizi",
+        "standard": "Maelezo mafupi",
+        "elite": "Script na mpango wa video",
+        "premium": "Script na storyboard kwa kila tukio"
+      },
+      {
+        "icon": "chat",
+        "label": "Sauti (voice-over)",
+        "standard": "Maandishi tu",
+        "elite": "Sauti 1 ya AI",
+        "premium": "Sauti 1 ya AI"
+      },
+      {
+        "icon": "post",
+        "label": "Maandishi kwenye video",
+        "standard": "Ujumbe mkuu",
+        "elite": "Subtitles",
+        "premium": "Subtitles"
+      },
+      {
+        "icon": "device",
+        "label": "Ukubwa",
+        "standard": "1",
+        "elite": "1",
+        "premium": "2"
+      },
+      {
+        "icon": "refresh",
+        "label": "Marekebisho",
+        "standard": "Raundi 1",
+        "elite": "Raundi 2",
+        "premium": "Raundi 3"
+      },
+      {
+        "icon": "calendar",
+        "label": "Kukabidhi",
+        "standard": "Siku 2 za kazi",
+        "elite": "Siku 3–4 za kazi",
+        "premium": "Siku 5–7 za kazi"
+      }
+    ],
+    "longVideos": [
+      {
+        "length": "Sekunde 61–90",
+        "scenes": "Hadi matukio 12"
+      },
+      {
+        "length": "Sekunde 91–120",
+        "scenes": "Hadi matukio 16"
+      },
+      {
+        "length": "Sekunde 121–180",
+        "scenes": "Hadi matukio 24"
+      }
+    ],
+    "longNote": "Video hizi zinajumuisha huduma za Premium. Weka siku 7–15 za kazi. Kwa video ndefu zaidi ya dakika 3, tunatoa bei baada ya kupitia script na idadi ya matukio.",
+    "exampleTitle": "Mfano: tangazo la sekunde 30",
+    "exampleSteps": [
+      "Tatizo la mteja",
+      "Bidhaa yako",
+      "Faida moja wazi",
+      "Mwaliko wa kuagiza"
+    ],
+    "exampleText": "Unapokea video moja yenye logo yako, sauti ya AI na subtitles kwa Kiswahili au Kiingereza.",
+    "formats": "Chagua wima (9:16), mraba (1:1) au mlalo (16:9). Kila toleo ni faili la MP4 la Full HD. Toleo la pili linabeba ujumbe uleule uliopangwa kwa ukubwa mwingine.",
+    "contentIntro": "Video fupi, picha za bidhaa na captions za matangazo kwa kampeni ya mwezi mmoja. Vifurushi hivi vinahusu kutengeneza maudhui; usimamizi wa akaunti unaweza kuuagiza peke yake.",
+    "contentCompare": [
+      {
+        "icon": "reel",
+        "label": "Video za AI",
+        "standard": "4 hadi sekunde 15",
+        "elite": "4 hadi sekunde 30",
+        "premium": "4 hadi sekunde 60"
+      },
+      {
+        "icon": "image",
+        "label": "Picha za matangazo",
+        "standard": "2",
+        "elite": "4",
+        "premium": "8"
+      },
+      {
+        "icon": "pen",
+        "label": "Captions za posts",
+        "standard": "6",
+        "elite": "8",
+        "premium": "12"
+      },
+      {
+        "icon": "calendar",
+        "label": "Ratiba ya maudhui",
+        "standard": "Wiki 4",
+        "elite": "Wiki 4",
+        "premium": "Wiki 4"
+      },
+      {
+        "icon": "folder",
+        "label": "Kukabidhi",
+        "standard": "Kila wiki",
+        "elite": "Kila wiki",
+        "premium": "Kila wiki"
+      }
+    ],
+    "contentNote": "Kila video inafuata vipengele vya kiwango chake kwenye vifurushi vya video. Kila poster inaonyesha bidhaa au huduma moja. Maudhui ya mwezi yanalipiwa kabla ya kazi kuanza.",
+    "addons": [
+      {
+        "name": "Picha ya bidhaa kwa AI",
+        "unit": "Picha 1 iliyoeditiwa"
+      },
+      {
+        "name": "Poster ya biashara",
+        "unit": "Poster 1 yenye logo na ujumbe"
+      },
+      {
+        "name": "Carousel ya mafunzo au mauzo",
+        "unit": "Hadi slides 5"
+      },
+      {
+        "name": "Script ya tangazo tu",
+        "unit": "Hadi sekunde 60"
+      },
+      {
+        "name": "Ukubwa mwingine wa video",
+        "unit": "Toleo 1 hadi sekunde 60"
+      },
+      {
+        "name": "Lugha ya pili",
+        "unit": "Sauti na subtitles hadi dakika 1"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Tuma maelezo yako",
+        "text": "Tunahitaji lengo lako, walengwa, picha halisi za bidhaa, logo na maelezo ya ofa. Tumia picha, sura na sauti ulizo na ruhusa ya kuzitumia tu."
+      },
+      {
+        "title": "Kubali mpango",
+        "text": "Kwa kazi moja, lipa 50% kuanza na kiasi kilichobaki baada ya kuona sampuli. Muda unaanza tukipokea malipo na maelezo yote."
+      },
+      {
+        "title": "Pokea mafaili yako",
+        "text": "Tunakukabidhi video za MP4 na picha zilizokamilika. Kubadilisha wazo baada ya kukubali kunapewa bei kabla ya kuendelea."
+      }
+    ],
+    "notes": [
+      "Upigaji picha halisi, waigizaji, bajeti ya matangazo na mafaili ya chanzo ya mradi hayajajumuishwa.",
+      "Maudhui ya mwezi yanalipiwa kabla ya kazi kuanza.",
+      "Kwa kazi moja: 50% kuanza, kiasi kilichobaki baada ya kuona sampuli."
+    ],
+    "trainingIntro": "Jifunze kwa kufanyia kazi biashara yako mwenyewe. Chagua darasa la kikundi la watu 5–10, masomo ya mtu mmoja au mafunzo ya timu ya taasisi moja.",
+    "fees": [
+      {
+        "label": "Darasa la kikundi, kwa mtu"
+      },
+      {
+        "label": "Mtu mmoja na mkufunzi"
+      },
+      {
+        "label": "Timu ya watu 1–10 (jumla)"
+      }
+    ],
+    "trainingInfo": [
+      {
+        "icon": "calendar",
+        "label": "Muda",
+        "standard": "Siku 1 × saa 3",
+        "elite": "Siku 3 × saa 3",
+        "premium": "Siku 5 × saa 3"
+      },
+      {
+        "icon": "clock",
+        "label": "Jumla ya saa",
+        "standard": "3",
+        "elite": "9",
+        "premium": "15"
+      },
+      {
+        "icon": "chat",
+        "label": "Msaada baada ya kozi",
+        "standard": "Siku 7",
+        "elite": "Siku 14",
+        "premium": "Siku 30"
+      }
+    ],
+    "levels": [
+      {
+        "title": "Misingi",
+        "text": "Andika maagizo (prompts) ya AI, tengeneza picha ya bidhaa na andaa ujumbe wa mauzo.",
+        "result": "Unamaliza poster moja na rasimu ya tangazo la sekunde 15."
+      },
+      {
+        "title": "Tangazo kamili",
+        "text": "Baada ya misingi, panga matukio, tengeneza vipande vya video, weka sauti na subtitles, kisha edit video.",
+        "result": "Unamaliza tangazo moja la sekunde 30 na picha mbili za kampeni."
+      },
+      {
+        "title": "Kampeni ya biashara",
+        "text": "Jenga mwonekano mmoja kwenye video tofauti, hakiki taarifa za bidhaa na panga bajeti ya AI.",
+        "result": "Unamaliza video za sekunde 15, 30 na 60, posters tatu na ratiba ya wiki mbili."
+      }
+    ],
+    "trainingNotes": [
+      "Madarasa ya kikundi na ya mtu mmoja yanafanyika mtandaoni. Timu zinaweza kujifunza mtandaoni au kwenye taasisi yao Dar es Salaam.",
+      "Ada ya timu inahusu kikundi kizima. Kwa zaidi ya watu 10, omba bei maalum.",
+      "Kila mshiriki anahitaji kifaa chenye intaneti na akaunti za zana zitakazotumika. Kompyuta inashauriwa kwa kuedit.",
+      "Ada inajumuisha maelekezo ya mazoezi, kupitiwa kwa mradi na msaada wa ujumbe siku za kazi.",
+      "Usajili wa zana, credits za AI, ukumbi na usafiri vinalipiwa peke yake baada ya kukubali makadirio."
+    ]
+  }
 }

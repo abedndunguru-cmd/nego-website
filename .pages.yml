@@ -975,10 +975,11 @@ content:
       - { name: serviceLabel, label: Maandishi ya kitufe cha huduma, type: string }
       - { name: draft, label: Rasimu (usichapishe bado), type: boolean, default: false }
       - { name: body, label: Makala, type: rich-text, options: { format: markdown } }
+
   # ---------------- TRANSLATIONS (SW / FR) ----------------
   # Text only. Prices, photos and links come from "Website content" for every language.
   - name: site_sw
-    label: 'Tafsiri: Kiswahili (kurasa kuu)'
+    label: 'Tafsiri: Kiswahili'
     type: file
     path: content/site.sw.json
     format: json
@@ -1193,6 +1194,390 @@ content:
             label: Design palette
           - value: studio
             label: Briefcase
+    - name: ai
+      label: AI content and training page (prices)
+      type: object
+      fields:
+      - name: title
+        label: Heading (put *word* for gold italic)
+        type: string
+      - name: text
+        label: Intro text
+        type: text
+      - name: videoIntro
+        label: AI videos intro
+        type: text
+      - name: videos
+        label: AI video packages
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Name
+          type: string
+        - name: length
+          label: Length
+          type: string
+        - name: scenes
+          label: Scenes
+          type: string
+        - name: days
+          label: Working days
+          type: string
+        - name: tagline
+          label: Short description
+          type: text
+        - name: highlights
+          label: Key points
+          type: string
+          list: true
+      - name: videoCompare
+        label: AI video comparison rows
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: label
+          label: Row
+          type: string
+        - name: standard
+          label: Standard
+          type: string
+        - name: elite
+          label: Elite
+          type: string
+        - name: premium
+          label: Premium
+          type: string
+      - name: longVideos
+        label: Videos over one minute
+        type: object
+        list: true
+        fields:
+        - name: length
+          label: Length
+          type: string
+        - name: scenes
+          label: Included
+          type: string
+      - name: longNote
+        label: Long videos note
+        type: text
+      - name: exampleTitle
+        label: Example title
+        type: string
+      - name: exampleSteps
+        label: Example steps
+        type: string
+        list: true
+      - name: exampleText
+        label: Example text
+        type: text
+      - name: formats
+        label: Video sizes note
+        type: text
+      - name: contentIntro
+        label: Monthly content intro
+        type: text
+      - name: content
+        label: Monthly content packages
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Name
+          type: string
+      - name: contentCompare
+        label: Monthly content comparison rows
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: label
+          label: Row
+          type: string
+        - name: standard
+          label: Standard
+          type: string
+        - name: elite
+          label: Elite
+          type: string
+        - name: premium
+          label: Premium
+          type: string
+      - name: contentNote
+        label: Monthly content note
+        type: text
+      - name: addons
+        label: Services ordered separately
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Service
+          type: string
+        - name: unit
+          label: Unit
+          type: string
+      - name: steps
+        label: How to order
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: notes
+        label: Good to know
+        type: text
+        list: true
+      - name: trainingIntro
+        label: Training intro
+        type: text
+      - name: fees
+        label: Training fees
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Class type
+          type: string
+      - name: trainingInfo
+        label: Training details rows
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: label
+          label: Row
+          type: string
+        - name: standard
+          label: Standard
+          type: string
+        - name: elite
+          label: Elite
+          type: string
+        - name: premium
+          label: Premium
+          type: string
+      - name: levels
+        label: Course levels
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Level
+          type: string
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: What you do
+          type: text
+        - name: result
+          label: What you finish
+          type: text
+      - name: trainingNotes
+        label: Training notes
+        type: text
+        list: true
+    - name: web
+      label: Website packages page (prices)
+      type: object
+      fields:
+      - name: title
+        label: Page title
+        type: string
+        description: Put *stars* around one word for gold italic
+      - name: text
+        label: Text under the title
+        type: text
+      - name: onePage
+        label: One-page website (starter option)
+        type: object
+        fields:
+        - name: name
+          label: Name
+          type: string
+        - name: days
+          label: Delivery time
+          type: string
+        - name: text
+          label: Description
+          type: text
+      - name: packages
+        label: Packages
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Package name
+          type: string
+          required: true
+        - name: type
+          label: Type of website
+          type: string
+        - name: days
+          label: Working days
+          type: string
+          description: e.g. 5–7
+        - name: tagline
+          label: Who it is for
+          type: text
+        - name: highlights
+          label: Main points on the card
+          type: string
+          list: true
+      - name: priceNote
+        label: Note under the packages
+        type: text
+      - name: compareNote
+        label: Text above the comparison table
+        type: text
+      - name: compare
+        label: Comparison table rows
+        description: Write Not included or Yes to show a dash or a tick
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Row name
+          type: string
+          required: true
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: select
+          options: &id003
+            values:
+            - code
+            - post
+            - clock
+            - check
+            - palette
+            - chat
+            - pin
+            - pen
+            - image
+            - search
+            - chart
+            - cart
+            - card
+            - training
+            - refresh
+            - device
+            - user
+            - folder
+            - social
+            - camera
+            - star
+            - team
+            - ai
+        - name: standard
+          label: Standard
+          type: string
+        - name: elite
+          label: Elite
+          type: string
+        - name: premium
+          label: Premium
+          type: string
+      - name: includesTitle
+        label: '''Every website includes'' heading'
+        type: string
+      - name: includes
+        label: Every website includes
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: string
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: select
+          options: &id004
+            values:
+            - code
+            - post
+            - clock
+            - check
+            - palette
+            - chat
+            - pin
+            - pen
+            - image
+            - search
+            - chart
+            - cart
+            - card
+            - training
+            - refresh
+            - device
+            - user
+            - folder
+            - social
+            - camera
+            - star
+            - team
+            - ai
+      - name: handover
+        label: What you receive
+        type: text
+      - name: handover2
+        label: What you provide
+        type: text
+      - name: costIntro
+        label: Text above costs
+        type: text
+      - name: firstYear
+        label: First-year estimate
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Option
+          type: string
+      - name: firstYearNote
+        label: First-year note
+        type: text
+      - name: payments
+        label: Payment steps
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: When
+          type: string
+      - name: paymentNote
+        label: Payment note
+        type: text
+      - name: addons
+        label: Extra services
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Service
+          type: string
+        - name: unit
+          label: Unit
+          type: string
+      - name: notes
+        label: Good to know
+        type: text
+        list: true
     - name: projects
       label: Portfolio projects
       type: object
@@ -1209,7 +1594,7 @@ content:
       - name: kind
         label: Project type
         type: select
-        options: &id003
+        options: &id005
           values:
           - Client project
           - Studio concept
@@ -1302,7 +1687,7 @@ content:
         label: Short text under the logo
         type: text
   - name: site_fr
-    label: 'Tafsiri: Français (kurasa kuu)'
+    label: 'Tafsiri: Français'
     type: file
     path: content/site.fr.json
     format: json
@@ -1483,6 +1868,342 @@ content:
         label: Icon (usibadilishe, inaunganisha tafsiri)
         type: select
         options: *id002
+    - name: ai
+      label: AI content and training page (prices)
+      type: object
+      fields:
+      - name: title
+        label: Heading (put *word* for gold italic)
+        type: string
+      - name: text
+        label: Intro text
+        type: text
+      - name: videoIntro
+        label: AI videos intro
+        type: text
+      - name: videos
+        label: AI video packages
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Name
+          type: string
+        - name: length
+          label: Length
+          type: string
+        - name: scenes
+          label: Scenes
+          type: string
+        - name: days
+          label: Working days
+          type: string
+        - name: tagline
+          label: Short description
+          type: text
+        - name: highlights
+          label: Key points
+          type: string
+          list: true
+      - name: videoCompare
+        label: AI video comparison rows
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: label
+          label: Row
+          type: string
+        - name: standard
+          label: Standard
+          type: string
+        - name: elite
+          label: Elite
+          type: string
+        - name: premium
+          label: Premium
+          type: string
+      - name: longVideos
+        label: Videos over one minute
+        type: object
+        list: true
+        fields:
+        - name: length
+          label: Length
+          type: string
+        - name: scenes
+          label: Included
+          type: string
+      - name: longNote
+        label: Long videos note
+        type: text
+      - name: exampleTitle
+        label: Example title
+        type: string
+      - name: exampleSteps
+        label: Example steps
+        type: string
+        list: true
+      - name: exampleText
+        label: Example text
+        type: text
+      - name: formats
+        label: Video sizes note
+        type: text
+      - name: contentIntro
+        label: Monthly content intro
+        type: text
+      - name: content
+        label: Monthly content packages
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Name
+          type: string
+      - name: contentCompare
+        label: Monthly content comparison rows
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: label
+          label: Row
+          type: string
+        - name: standard
+          label: Standard
+          type: string
+        - name: elite
+          label: Elite
+          type: string
+        - name: premium
+          label: Premium
+          type: string
+      - name: contentNote
+        label: Monthly content note
+        type: text
+      - name: addons
+        label: Services ordered separately
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Service
+          type: string
+        - name: unit
+          label: Unit
+          type: string
+      - name: steps
+        label: How to order
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: notes
+        label: Good to know
+        type: text
+        list: true
+      - name: trainingIntro
+        label: Training intro
+        type: text
+      - name: fees
+        label: Training fees
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Class type
+          type: string
+      - name: trainingInfo
+        label: Training details rows
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: label
+          label: Row
+          type: string
+        - name: standard
+          label: Standard
+          type: string
+        - name: elite
+          label: Elite
+          type: string
+        - name: premium
+          label: Premium
+          type: string
+      - name: levels
+        label: Course levels
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Level
+          type: string
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: What you do
+          type: text
+        - name: result
+          label: What you finish
+          type: text
+      - name: trainingNotes
+        label: Training notes
+        type: text
+        list: true
+    - name: web
+      label: Website packages page (prices)
+      type: object
+      fields:
+      - name: title
+        label: Page title
+        type: string
+        description: Put *stars* around one word for gold italic
+      - name: text
+        label: Text under the title
+        type: text
+      - name: onePage
+        label: One-page website (starter option)
+        type: object
+        fields:
+        - name: name
+          label: Name
+          type: string
+        - name: days
+          label: Delivery time
+          type: string
+        - name: text
+          label: Description
+          type: text
+      - name: packages
+        label: Packages
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Package name
+          type: string
+          required: true
+        - name: type
+          label: Type of website
+          type: string
+        - name: days
+          label: Working days
+          type: string
+          description: e.g. 5–7
+        - name: tagline
+          label: Who it is for
+          type: text
+        - name: highlights
+          label: Main points on the card
+          type: string
+          list: true
+      - name: priceNote
+        label: Note under the packages
+        type: text
+      - name: compareNote
+        label: Text above the comparison table
+        type: text
+      - name: compare
+        label: Comparison table rows
+        description: Write Not included or Yes to show a dash or a tick
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Row name
+          type: string
+          required: true
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: select
+          options: *id003
+        - name: standard
+          label: Standard
+          type: string
+        - name: elite
+          label: Elite
+          type: string
+        - name: premium
+          label: Premium
+          type: string
+      - name: includesTitle
+        label: '''Every website includes'' heading'
+        type: string
+      - name: includes
+        label: Every website includes
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: string
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: select
+          options: *id004
+      - name: handover
+        label: What you receive
+        type: text
+      - name: handover2
+        label: What you provide
+        type: text
+      - name: costIntro
+        label: Text above costs
+        type: text
+      - name: firstYear
+        label: First-year estimate
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Option
+          type: string
+      - name: firstYearNote
+        label: First-year note
+        type: text
+      - name: payments
+        label: Payment steps
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: When
+          type: string
+      - name: paymentNote
+        label: Payment note
+        type: text
+      - name: addons
+        label: Extra services
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Service
+          type: string
+        - name: unit
+          label: Unit
+          type: string
+      - name: notes
+        label: Good to know
+        type: text
+        list: true
     - name: projects
       label: Portfolio projects
       type: object
@@ -1499,7 +2220,7 @@ content:
       - name: kind
         label: Project type
         type: select
-        options: *id003
+        options: *id005
       - name: image
         label: Picha (usibadilishe, inaunganisha tafsiri)
         type: string

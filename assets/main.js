@@ -33,6 +33,8 @@ function mergeLang(base, over){
   if (typeof over === 'string') return over.trim() ? over : base;
   return base;
 }
+// Number part of 'Up to 5', 'Hadi 5', 'Jusqu’à 5 s'…
+const bare = v => String(v ?? '').replace(/^(up to|hadi|jusqu[’']à)\s*/i, '').replace(/\s*(sec\.?|sekunde|s)$/i, '');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let WA = '255717460096';
 const wa = text => 'https://wa.me/' + WA + (text ? '?text=' + encodeURIComponent(text) : '');
@@ -313,12 +315,12 @@ function renderSocial(sm){
       const t = total(p);
       const bar = mix(p).map(([k, n, c]) => n ? '<i class="seg '+c+'" style="flex:'+n+'" title="'+n+' '+k+'"></i>' : '').join('');
       const legend = mix(p).map(([k, n, c]) => '<span><b class="dot '+c+'"></b>'+n+' '+k.toLowerCase()+'</span>').join('') + '<span><b class="dot d"></b>'+esc(p.stories)+' story frames</span>';
-      return '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+
+      return '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">'+t('Most popular')+'</span>' : '')+
         '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('social')+esc(p.platforms)+' platform'+(+p.platforms === 1 ? '' : 's')+'</span></div>'+
         price+'<p class="tagline">'+esc(p.tagline)+'</p>'+
         '<div class="mixbox"><p><strong>'+t+'</strong> posts a month</p><div class="bar">'+bar+'</div><div class="legend">'+legend+'</div></div>'+
         '<ul class="ticks">'+list(p.highlights).map(h => '<li>'+esc(typeof h === 'string' ? h : h.text)+'</li>').join('')+'</ul>'+
-        '<a class="pill" href="#sm-start" data-pick="'+esc(p.name)+'">Choose '+esc(p.name)+'</a></article>';
+        '<a class="pill" href="#sm-start" data-pick="'+esc(p.name)+'">'+t('Choose {name}', {name: esc(p.name)})+'</a></article>';
     }).join('');
     gridEl.querySelectorAll('[data-pick]').forEach(a => a.onclick = () => { $('#sm-package').value = a.dataset.pick; $('#sm-form [name=billing]').value = bill; syncPlatforms(); });
     watchReveals();
@@ -359,7 +361,7 @@ function renderSocial(sm){
   html('#sm-includes', list(sm.includes).map(x => '<li class="reveal"><span class="why-ico">'+icon(x.icon)+'</span><strong>'+esc(x.title)+'</strong><span>'+esc(x.text)+'</span></li>').join(''));
   $('#sm-steps-intro').textContent = sm.stepsIntro || '';
   html('#sm-steps', list(sm.steps).map((x,i) => '<li class="reveal"><span class="num">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></li>').join(''));
-  html('#sm-addons', '<thead><tr><th scope="col">Service</th><th scope="col">Unit</th><th scope="col">From</th></tr></thead><tbody>'+
+  html('#sm-addons', '<thead><tr><th scope="col">'+t('Service')+'</th><th scope="col">'+t('Unit')+'</th><th scope="col">'+t('From')+'</th></tr></thead><tbody>'+
     list(sm.addons).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
   html('#sm-notes', list(sm.notes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
 
@@ -397,9 +399,9 @@ function renderSocial(sm){
 /* ---------- Shared: comparison table with mobile tabs ---------- */
 function compareTable(table, tabs, pkgs, rows, sub){
   const keys = pkgs.map(p => p.name.toLowerCase());
-  table.innerHTML = '<thead><tr><th scope="col"><span class="sr">Feature</span></th>'+pkgs.map((p,i) => '<th scope="col" class="c'+i+(p.highlight ? ' hot' : '')+'">'+esc(p.name)+'<small>'+esc(sub(p))+'</small></th>').join('')+'</tr></thead><tbody>'+
+  table.innerHTML = '<thead><tr><th scope="col"><span class="sr">'+t('Feature')+'</span></th>'+pkgs.map((p,i) => '<th scope="col" class="c'+i+(p.highlight ? ' hot' : '')+'">'+esc(p.name)+'<small>'+esc(sub(p))+'</small></th>').join('')+'</tr></thead><tbody>'+
     rows.map(r => '<tr><th scope="row"><span class="lbl"><span class="why-ico sm">'+icon(r.icon)+'</span>'+esc(r.label)+'</span></th>'+keys.map((k,i) => {
-      const v = String(r[k] ?? ''); const no = /^(not included|none)$/i.test(v); const yes = /^yes$/i.test(v);
+      const v = String(r[k] ?? ''); const lv = v.toLowerCase(); const no = ['not included', 'none', t('Not included').toLowerCase(), t('None').toLowerCase()].includes(lv); const yes = ['yes', t('Yes').toLowerCase()].includes(lv);
       return '<td class="c'+i+(no ? ' no' : '')+'">'+(no ? '<span class="x" aria-hidden="true">—</span> ' : '')+(yes ? '<span class="yes">'+icon('check')+'</span>' : '')+esc(v)+'</td>'; }).join('')+'</tr>').join('')+'</tbody>';
   const start = Math.max(0, pkgs.findIndex(p => p.highlight));
   table.dataset.active = start;
@@ -416,33 +418,33 @@ function renderWeb(wb, projects){
   const one = wb.onePage;
   const pick = name => { $('#wb-package').value = name; };
   if (one && one.name) {
-    html('#wb-one', '<div><span class="tag-soft">Just need one page?</span><h3>'+esc(one.name)+' <span>from '+esc(tsh(one.price))+'</span></h3><p>'+esc(one.text)+'</p></div>'+
-      '<div class="one-side"><span class="mini">'+icon('clock')+esc(one.days)+'</span><a class="pill" href="#wb-start" data-pick="'+esc(one.name)+'">Choose '+esc(one.name.toLowerCase())+'</a></div>');
+    html('#wb-one', '<div><span class="tag-soft">'+t('Just need one page?')+'</span><h3>'+esc(one.name)+' <span>'+t('from {price}', {price: esc(tsh(one.price))})+'</span></h3><p>'+esc(one.text)+'</p></div>'+
+      '<div class="one-side"><span class="mini">'+icon('clock')+esc(one.days)+'</span><a class="pill" href="#wb-start" data-pick="'+esc(one.name)+'">'+t('Choose {name}', {name: esc(one.name.toLowerCase())})+'</a></div>');
   }
   gridEl.innerHTML = pkgs.map(p =>
-    '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+
+    '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">'+t('Most popular')+'</span>' : '')+
     '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('code')+esc(p.type)+'</span></div>'+
-    '<p class="amount"><small class="pre">from</small>'+esc(tsh(p.price))+'</p><p class="sub">One-time build price</p>'+
+    '<p class="amount"><small class="pre">'+t('from')+'</small>'+esc(tsh(p.price))+'</p><p class="sub">'+t('One-time build price')+'</p>'+
     '<p class="tagline">'+esc(p.tagline)+'</p>'+
-    '<div class="kpis"><span>'+icon('post')+'<b>'+esc(String(p.pages).replace(/^Up to /i,''))+'</b>pages</span><span>'+icon('clock')+'<b>'+esc(p.days)+'</b>working days</span><span>'+icon('check')+'<b>'+esc(p.support)+'</b>days support</span></div>'+
+    '<div class="kpis"><span>'+icon('post')+'<b>'+esc(bare(p.pages))+'</b>'+t('pages')+'</span><span>'+icon('clock')+'<b>'+esc(p.days)+'</b>'+t('working days')+'</span><span>'+icon('check')+'<b>'+esc(p.support)+'</b>'+t('days support')+'</span></div>'+
     '<ul class="ticks">'+list(p.highlights).map(h => '<li>'+esc(typeof h === 'string' ? h : h.text)+'</li>').join('')+'</ul>'+
-    '<a class="pill" href="#wb-start" data-pick="'+esc(p.name)+'">Choose '+esc(p.name)+'</a></article>').join('');
+    '<a class="pill" href="#wb-start" data-pick="'+esc(p.name)+'">'+t('Choose {name}', {name: esc(p.name)})+'</a></article>').join('');
   $$('#wb-packages [data-pick]').forEach(a => a.onclick = () => pick(a.dataset.pick));
   const pn = $('#wb-price-note'); if (pn) pn.textContent = wb.priceNote || '';
 
   // Proof: a real website project from the portfolio
-  const proof = projects.find(p => /web/i.test(p.category || '') && p.kind === 'Client project' && p.image);
+  const proof = projects.find(p => /web/i.test(p.category || '') && ['Client project', t('Client project')].includes(p.kind) && p.image);
   if (proof) {
     $('#wb-proof').hidden = false;
     const card = $('#wb-proof-card');
     card.href = proof.link || '/work/';
     if (!proof.link) card.removeAttribute('target');
-    card.innerHTML = '<img src="'+esc(src(proof.image))+'" alt="'+esc(proof.alt || proof.title)+'" loading="lazy"><div><span class="tag-soft">Our work</span><h3>'+esc(proof.title)+'</h3>'+
-      (proof.result ? '<span class="result">'+esc(proof.result)+'</span>' : '')+'<p>'+esc(proof.description)+'</p><span class="text-link">'+esc(proof.linkLabel || 'See the project')+' ↗</span></div>';
+    card.innerHTML = '<img src="'+esc(src(proof.image))+'" alt="'+esc(proof.alt || proof.title)+'" loading="lazy"><div><span class="tag-soft">'+t('Our work')+'</span><h3>'+esc(proof.title)+'</h3>'+
+      (proof.result ? '<span class="result">'+esc(proof.result)+'</span>' : '')+'<p>'+esc(proof.description)+'</p><span class="text-link">'+esc(proof.linkLabel || t('See the project'))+' ↗</span></div>';
   }
 
   $('#wb-compare-note').textContent = wb.compareNote || '';
-  compareTable($('#wb-table'), $('#wb-tabs'), pkgs, list(wb.compare).filter(r => r.label), p => 'from ' + tsh(p.price));
+  compareTable($('#wb-table'), $('#wb-tabs'), pkgs, list(wb.compare).filter(r => r.label), p => t('from {price}', {price: tsh(p.price)}));
 
   html('#wb-includes', list(wb.includes).map(x => '<li class="reveal"><span class="why-ico">'+icon(x.icon)+'</span><strong>'+esc(x.title)+'</strong><span>'+esc(x.text)+'</span></li>').join(''));
   $('#wb-handover').textContent = wb.handover || '';
@@ -458,23 +460,23 @@ function renderWeb(wb, projects){
   html('#wb-pay-steps', pays.map((x,i) => '<li><b class="dot p'+i+'"></b><strong>'+esc(x.percent)+'%</strong> '+esc(x.label)+'</li>').join(''));
   $('#wb-pay-note').textContent = wb.paymentNote || '';
 
-  html('#wb-addons', '<thead><tr><th scope="col">Service</th><th scope="col">Unit</th><th scope="col">From</th></tr></thead><tbody>'+
+  html('#wb-addons', '<thead><tr><th scope="col">'+t('Service')+'</th><th scope="col">'+t('Unit')+'</th><th scope="col">'+t('From')+'</th></tr></thead><tbody>'+
     list(wb.addons).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
   html('#wb-notes', list(wb.notes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
 
   const form = $('#wb-form'), sel = $('#wb-package');
   const all = (one && one.name ? [{name: one.name, price: one.price}] : []).concat(pkgs);
-  sel.innerHTML = all.map(p => '<option value="'+esc(p.name)+'">'+esc(p.name)+(p.type ? ' · '+esc(p.type) : '')+' (from '+esc(tsh(p.price))+')</option>').join('') + '<option value="Not sure yet">Not sure yet</option>';
+  sel.innerHTML = all.map(p => '<option value="'+esc(p.name)+'">'+esc(p.name)+(p.type ? ' · '+esc(p.type) : '')+' ('+t('from {price}', {price: esc(tsh(p.price))})+')</option>').join('') + '<option value="Not sure yet">'+t('Not sure yet')+'</option>';
   const hot = pkgs.find(p => p.highlight); if (hot) sel.value = hot.name;
   form.querySelector('[type=date]').min = today();
   form.onsubmit = e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
-    const lines = ['Hi NEGO Technologies, I would like a quote for a website.', '',
-      'Business: ' + d.business.trim(), 'Type of business: ' + d.type.trim(), 'Package: ' + d.package];
-    if (d.pages.trim()) lines.push('Pages: ' + d.pages.trim());
-    if (d.launch) lines.push('Preferred launch date: ' + d.launch);
-    lines.push('Domain: ' + d.domain);
+    const lines = [t('Hi NEGO Technologies, I would like a quote for a website.'), '',
+      t('Business: {v}', {v: d.business.trim()}), t('Type of business: {v}', {v: d.type.trim()}), t('Package: {v}', {v: d.package})];
+    if (d.pages.trim()) lines.push(t('Pages: {v}', {v: d.pages.trim()}));
+    if (d.launch) lines.push(t('Preferred launch date: {v}', {v: d.launch}));
+    lines.push(t('Domain: {v}', {v: d.domain}));
     if (d.notes.trim()) lines.push('', d.notes.trim());
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);
@@ -493,13 +495,13 @@ function renderGD(gd){
   const logos = list(gd.logos).filter(p => p.name);
   $('#gd-logo-intro').textContent = gd.logoIntro || '';
   gridEl.innerHTML = logos.map(p =>
-    '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+
+    '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">'+t('Most popular')+'</span>' : '')+
     '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('palette')+'Logo</span></div>'+
     '<p class="amount">'+esc(tsh(p.price))+'</p><p class="sub">One-time fee</p>'+
     '<p class="tagline">'+esc(p.tagline)+'</p>'+
     '<ul class="ticks">'+list(p.highlights).map(h => '<li>'+esc(typeof h === 'string' ? h : h.text)+'</li>').join('')+'</ul>'+
     '<p class="gd-days">'+icon('calendar')+esc(p.days)+' working days</p>'+
-    '<a class="pill" href="#gd-start" data-pick="Logo · '+esc(p.name)+'">Choose '+esc(p.name)+'</a></article>').join('');
+    '<a class="pill" href="#gd-start" data-pick="Logo · '+esc(p.name)+'">'+t('Choose {name}', {name: esc(p.name)})+'</a></article>').join('');
   compareTable($('#gd-table'), $('#gd-tabs'), logos, list(gd.logoCompare).filter(r => r.label), p => tsh(p.price));
 
   $('#gd-print-intro').textContent = gd.printIntro || '';
@@ -601,7 +603,7 @@ function renderCT(ct){
       '<p class="tagline">'+esc(p.tagline)+'</p>'+
       '<div class="kpis"><span>'+icon('training')+'<b>'+got.length+'</b>topics</span><span>'+icon('user')+'<b>1:1</b>with a trainer</span></div>'+
       '<ul class="ticks">'+mods.map(m => inPkg(p, m) ? '<li>'+esc(m.name)+'</li>' : '<li class="off">'+esc(m.name)+'</li>').join('')+'</ul>'+
-      '<a class="pill" href="#ct-start" data-pick="'+esc(p.name)+'">Choose '+esc(p.name)+'</a></article>';
+      '<a class="pill" href="#ct-start" data-pick="'+esc(p.name)+'">'+t('Choose {name}', {name: esc(p.name)})+'</a></article>';
   }).join('');
   const rows = mods.map(m => { const r = {icon: m.icon, label: m.name}; pkgs.forEach(p => r[p.name.toLowerCase()] = inPkg(p, m) ? 'Yes' : 'Not included'); return r; });
   compareTable($('#ct-table'), $('#ct-tabs'), pkgs, rows, p => tsh(p.price));
@@ -637,29 +639,29 @@ function renderAI(ai){
   const vids = list(ai.videos).filter(p => p.name);
   $('#ai-video-intro').textContent = ai.videoIntro || '';
   gridEl.innerHTML = vids.map(p =>
-    '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+
-    '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('reel')+'1 video</span></div>'+
-    '<p class="amount"><small class="pre">from</small>'+esc(tsh(p.price))+'</p><p class="sub">Per video</p>'+
+    '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">'+t('Most popular')+'</span>' : '')+
+    '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('reel')+t('1 video')+'</span></div>'+
+    '<p class="amount"><small class="pre">'+t('from')+'</small>'+esc(tsh(p.price))+'</p><p class="sub">'+t('Per video')+'</p>'+
     '<p class="tagline">'+esc(p.tagline)+'</p>'+
-    '<div class="kpis"><span>'+icon('clock')+'<b>'+esc(String(p.length).replace(/^Up to /i,'').replace(/\s*sec\.?$/i,''))+'</b>seconds</span><span>'+icon('slides')+'<b>'+esc(String(p.scenes).replace(/^Up to /i,''))+'</b>scenes</span><span>'+icon('calendar')+'<b>'+esc(p.days)+'</b>working days</span></div>'+
+    '<div class="kpis"><span>'+icon('clock')+'<b>'+esc(bare(p.length))+'</b>'+t('seconds')+'</span><span>'+icon('slides')+'<b>'+esc(bare(p.scenes))+'</b>'+t('scenes')+'</span><span>'+icon('calendar')+'<b>'+esc(p.days)+'</b>'+t('working days')+'</span></div>'+
     '<ul class="ticks">'+list(p.highlights).map(h => '<li>'+esc(typeof h === 'string' ? h : h.text)+'</li>').join('')+'</ul>'+
-    '<a class="pill" href="#ai-start" data-pick="video|'+esc(p.name)+'">Choose '+esc(p.name)+'</a></article>').join('');
-  compareTable($('#ai-table'), $('#ai-tabs'), vids, list(ai.videoCompare).filter(r => r.label), p => 'from ' + tsh(p.price));
+    '<a class="pill" href="#ai-start" data-pick="video|'+esc(p.name)+'">'+t('Choose {name}', {name: esc(p.name)})+'</a></article>').join('');
+  compareTable($('#ai-table'), $('#ai-tabs'), vids, list(ai.videoCompare).filter(r => r.label), p => t('from {price}', {price: tsh(p.price)}));
 
   html('#ai-long', list(ai.longVideos).map(v => '<div class="long-row"><span><b>'+esc(v.length)+'</b><small>'+esc(v.scenes)+'</small></span><strong>'+esc(tsh(v.price))+'</strong></div>').join(''));
   $('#ai-long-note').textContent = ai.longNote || '';
   $('#ai-ex-title').textContent = ai.exampleTitle || '';
   html('#ai-ex-flow', list(ai.exampleSteps).map((x,i) => '<li><span>'+(i+1)+'</span>'+esc(typeof x === 'string' ? x : x.text)+'</li>').join(''));
-  $('#ai-ex-price').innerHTML = ai.examplePrice ? '<b>'+esc(tsh(ai.examplePrice))+'</b> Elite package' : '';
+  $('#ai-ex-price').innerHTML = ai.examplePrice ? '<b>'+esc(tsh(ai.examplePrice))+'</b> '+t('Elite package') : '';
   $('#ai-ex-text').textContent = ai.exampleText || '';
   $('#ai-formats').textContent = ai.formats || '';
 
   const cont = list(ai.content).filter(p => p.name);
   $('#ai-content-intro').textContent = ai.contentIntro || '';
-  compareTable($('#ai-ctable'), $('#ai-ctabs'), cont, list(ai.contentCompare).filter(r => r.label), p => 'from ' + tsh(p.price) + ' / month');
+  compareTable($('#ai-ctable'), $('#ai-ctabs'), cont, list(ai.contentCompare).filter(r => r.label), p => t('from {price} / month', {price: tsh(p.price)}));
   $('#ai-content-note').textContent = ai.contentNote || '';
 
-  html('#ai-addons', '<thead><tr><th scope="col">Service</th><th scope="col">Unit</th><th scope="col">From</th></tr></thead><tbody>'+
+  html('#ai-addons', '<thead><tr><th scope="col">'+t('Service')+'</th><th scope="col">'+t('Unit')+'</th><th scope="col">'+t('From')+'</th></tr></thead><tbody>'+
     list(ai.addons).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
   html('#ai-notes', list(ai.notes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
   html('#ai-steps', list(ai.steps).map((x,i) => '<li class="reveal"><span class="num">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></li>').join(''));
@@ -673,21 +675,21 @@ function renderAI(ai){
   $('#ai-training-intro').textContent = ai.trainingIntro || '';
   compareTable($('#ai-ttable'), $('#ai-ttabs'), lv, rows, p => { const l = levels.find(x => x.name === p.name); return l ? l.title : ''; });
   html('#ai-levels', levels.map((l,i) => '<article class="lvl reveal'+(i === 1 ? ' hot' : '')+'"><span class="tag-soft">'+esc(l.name)+'</span><h3>'+esc(l.title)+'</h3><p>'+esc(l.text)+'</p><p class="res">'+icon('check')+esc(l.result)+'</p>'+
-    '<a class="text-link" href="#ai-start" data-pick="training|'+esc(l.name)+'">Register for '+esc(l.name)+' →</a></article>').join(''));
+    '<a class="text-link" href="#ai-start" data-pick="training|'+esc(l.name)+'">'+t('Register for {name} →', {name: esc(l.name)})+'</a></article>').join(''));
   html('#ai-tnotes', list(ai.trainingNotes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
 
   // Form
   const form = $('#ai-form'), svc = $('#ai-service'), pkg = $('#ai-package'), cls = $('#ai-class');
   cls.innerHTML = fees.map(f => '<option>'+esc(f.label)+'</option>').join('');
   const options = {
-    video: vids.map(p => [p.name, p.name+' · '+p.length+' (from '+tsh(p.price)+')']).concat(list(ai.longVideos).map(v => ['Longer video '+v.length, 'Longer video · '+v.length+' (from '+tsh(v.price)+')'])),
-    content: cont.map(p => [p.name, p.name+' (from '+tsh(p.price)+' / month)']),
+    video: vids.map(p => [p.name, p.name+' · '+p.length+' ('+t('from {price}', {price: tsh(p.price)})+')']).concat(list(ai.longVideos).map(v => [t('Longer video')+' '+v.length, t('Longer video')+' · '+v.length+' ('+t('from {price}', {price: tsh(v.price)})+')'])),
+    content: cont.map(p => [p.name, p.name+' ('+t('from {price} / month', {price: tsh(p.price)})+')']),
     training: levels.map(l => [l.name, l.name+' · '+l.title]),
-    extra: list(ai.addons).map(a => [a.name, a.name+' (from '+tsh(a.price)+')'])
+    extra: list(ai.addons).map(a => [a.name, a.name+' ('+t('from {price}', {price: tsh(a.price)})+')'])
   };
   function sync(keep){
     const k = svc.value;
-    pkg.innerHTML = options[k].map(([v,t]) => '<option value="'+esc(v)+'">'+esc(t)+'</option>').join('') + '<option value="Not sure yet">Not sure yet</option>';
+    pkg.innerHTML = options[k].map(([v,t]) => '<option value="'+esc(v)+'">'+esc(t)+'</option>').join('') + '<option value="Not sure yet">'+t('Not sure yet')+'</option>';
     if (keep) pkg.value = keep; else if (k !== 'extra') pkg.selectedIndex = Math.min(1, options[k].length - 1);
     $$('[data-for]', form).forEach(l => l.hidden = !l.dataset.for.split(' ').includes(k));
   }
@@ -699,12 +701,12 @@ function renderAI(ai){
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form)), k = d.service;
     const label = svc.options[svc.selectedIndex].text;
-    const lines = ['Hi NEGO Technologies, I am interested in ' + label.toLowerCase() + '.', '',
-      'Name / business: ' + d.business.trim(), 'Package: ' + pkg.options[pkg.selectedIndex].text];
-    if (k === 'video') lines.push('Video size: ' + d.size);
-    if (k === 'video' || k === 'content') lines.push('Language: ' + d.lang);
-    if (k === 'training') lines.push('Class type: ' + d.class, 'Participants: ' + d.people);
-    if (d.date) lines.push('Preferred date: ' + d.date);
+    const lines = [t('Hi NEGO Technologies, I am interested in {v}.', {v: label.toLowerCase()}), '',
+      t('Name / business: {v}', {v: d.business.trim()}), t('Package: {v}', {v: pkg.options[pkg.selectedIndex].text})];
+    if (k === 'video') lines.push(t('Video size: {v}', {v: d.size}));
+    if (k === 'video' || k === 'content') lines.push(t('Language: {v}', {v: d.lang}));
+    if (k === 'training') lines.push(t('Class type: {v}', {v: d.class}), t('Participants: {v}', {v: d.people}));
+    if (d.date) lines.push(t('Preferred date: {v}', {v: d.date}));
     if (d.notes.trim()) lines.push('', d.notes.trim());
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);
@@ -716,7 +718,7 @@ function renderPhoto(ph){
   const corpGrid = $('#ph-corp-grid');
   if (!ph || !$('#ph-form')) return;
   const kpi = (ic, b, t) => '<span>'+icon(ic)+'<b>'+esc(b)+'</b>'+esc(t)+'</span>';
-  const card = (p, inner) => '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+inner+'</article>';
+  const card = (p, inner) => '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">'+t('Most popular')+'</span>' : '')+inner+'</article>';
   const notes = (sel, arr) => html(sel, list(arr).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
   const choose = (cat, name, cover) => { $('#ph-cat').value = cat; $('#ph-package').value = name; if (cover) $('#ph-cover').value = cover; syncCat(); };
 
@@ -732,7 +734,7 @@ function renderPhoto(ph){
         '<p class="tagline">'+esc(p.tagline)+'</p>'+
         '<div class="kpis">'+kpi('clock', String(p.hours).replace(/^Up to /i,''), 'hours')+(cover !== 'video' ? kpi('image', p.edited, 'edited photos') : kpi('reel', '1', 'highlight video'))+kpi('calendar', p.days, 'days to deliver')+'</div>'+
         '<ul class="ticks">'+items.map(i => '<li>'+esc(i.text)+'</li>').join('')+'</ul>'+
-        '<a class="pill" href="#ph-start" data-cat="corporate" data-pick="'+esc(p.name)+'">Choose '+esc(p.name)+'</a>');
+        '<a class="pill" href="#ph-start" data-cat="corporate" data-pick="'+esc(p.name)+'">'+t('Choose {name}', {name: esc(p.name)})+'</a>');
     }).join('');
     corpGrid.querySelectorAll('[data-pick]').forEach(a => a.onclick = () => choose('corporate', a.dataset.pick, cover));
     watchReveals();
@@ -771,7 +773,7 @@ function renderPhoto(ph){
 
   // Extras + cost example
   const ei = $('#ph-extras-intro'); if (ei) ei.textContent = ph.extrasIntro || '';
-  html('#ph-extras-table', '<thead><tr><th scope="col">Service</th><th scope="col">Unit</th><th scope="col">From</th></tr></thead><tbody>'+
+  html('#ph-extras-table', '<thead><tr><th scope="col">'+t('Service')+'</th><th scope="col">'+t('Unit')+'</th><th scope="col">'+t('From')+'</th></tr></thead><tbody>'+
     list(ph.extras).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
   const en = $('#ph-extras-note'); if (en) en.textContent = ph.extrasNote || '';
   const ex = ph.example;
@@ -814,14 +816,14 @@ function renderEvent(evs){
   const ev = evs[key] || {}, ov = evs[other] || {};
   const pkgs = list(ev.packages).filter(p => p.name);
   const kpi = (ic, b, t) => '<span>'+icon(ic)+'<b>'+esc(b)+'</b>'+esc(t)+'</span>';
-  html('#ev-grid', pkgs.map(p => '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+
+  html('#ev-grid', pkgs.map(p => '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">'+t('Most popular')+'</span>' : '')+
     '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('team')+'Photo + video</span></div>'+
-    '<p class="amount"><small class="pre">from</small>'+esc(tsh(p.price))+'</p><p class="sub">'+esc(ev.label)+', one event</p>'+
+    '<p class="amount"><small class="pre">'+t('from')+'</small>'+esc(tsh(p.price))+'</p><p class="sub">'+esc(ev.label)+', one event</p>'+
     '<div class="kpis">'+kpi('clock', p.hours, 'hours')+kpi('image', p.photos, 'photos')+kpi('reel', p.film, 'highlight film')+'</div>'+
     '<ul class="ticks">'+list(p.items).map(i => '<li>'+esc(typeof i === 'string' ? i : i.text)+'</li>').join('')+'</ul>'+
-    '<a class="pill" href="#ev-start" data-pick="'+esc(p.name)+'">Choose '+esc(p.name)+'</a></article>').join(''));
+    '<a class="pill" href="#ev-start" data-pick="'+esc(p.name)+'">'+t('Choose {name}', {name: esc(p.name)})+'</a></article>').join(''));
   $$('#ev-grid [data-pick]').forEach(a => a.onclick = () => { $('#ev-which').value = key; $('#ev-package').value = a.dataset.pick; syncDates(); });
-  compareTable($('#ev-table'), $('#ev-tabs'), pkgs, list(ev.compare).filter(r => r.label), p => 'from ' + tsh(p.price));
+  compareTable($('#ev-table'), $('#ev-tabs'), pkgs, list(ev.compare).filter(r => r.label), p => t('from {price}', {price: tsh(p.price)}));
   html('#ev-notes', list(ev.notes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
 
   // Print sizes drawn to scale (A2 = full height)
