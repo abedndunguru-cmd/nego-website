@@ -7,8 +7,14 @@ Text, photos, prices etc. are NOT here: they live in content/site.json and are e
 in the Pages CMS admin. This file only holds the page structure.
 """
 from pathlib import Path
+import hashlib
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def ver(rel):
+    """Short content hash so browsers fetch the new file after every update."""
+    return hashlib.sha1((ROOT / rel).read_bytes()).hexdigest()[:8]
 SITE = "https://negotechnologies.co.tz"
 
 NAV = [("/", "Home"), ("/services/", "Services"), ("/work/", "Work"),
@@ -47,7 +53,7 @@ def head(title, desc, path):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={ver("assets/style.css")}">
 <script>document.documentElement.classList.add('js')</script>
 """
 
@@ -142,7 +148,7 @@ FOOTER = f"""<div class="site-end">
   <div id="body"></div>
 </dialog>
 
-<script src="/assets/main.js" defer></script>
+<script src="/assets/main.js?v=MAINVER" defer></script>
 </body>
 </html>
 """
@@ -646,7 +652,7 @@ def build():
         if ph:
             body = body.replace("{PAGEHERO}", page_hero(*ph))
         body = body.replace("{HEADER}", header(active)).replace("{CTA}", CTA)
-        html += body + "\n" + FOOTER
+        html += body + "\n" + FOOTER.replace("MAINVER", ver("assets/main.js"))
         out = ROOT / file
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
