@@ -76,11 +76,16 @@
     {
       "name": "Photography & Videography",
       "description": "Photography, filming and video editing for corporate events, weddings, family sessions and training programmes.",
-      "button": "Book photography",
+      "button": "See packages and prices",
       "icon": "camera",
       "details": "",
       "image": "/uploads/wedding-photography.webp",
-      "points": []
+      "points": [
+        "Corporate events, conferences and launches",
+        "Weddings, send-offs and family celebrations",
+        "Portraits, graduation and family sessions"
+      ],
+      "link": "/photography/"
     },
     {
       "name": "Websites & IT Services",
@@ -142,6 +147,411 @@
       ]
     }
   ],
+  "photo": {
+    "title": "Photography and *videography*",
+    "text": "Corporate events, weddings, celebrations and portraits, photographed and filmed by one team in Dar es Salaam.",
+    "corporate": {
+      "title": "Corporate *events*",
+      "text": "Company meetings, conferences, trainings, product launches, award ceremonies and events for schools, institutions and organisations. Starting prices for a one-day event in Dar es Salaam.",
+      "packages": [
+        {
+          "name": "Standard",
+          "hours": "Up to 3",
+          "photos": 300000,
+          "video": 450000,
+          "both": 650000,
+          "edited": 80,
+          "days": 5,
+          "highlight": false,
+          "tagline": "For a short meeting or launch. We photograph the venue, sponsor logos, speakers, guests and a group photo, following the programme.",
+          "items": [
+            {
+              "kind": "photo",
+              "text": "80 edited photos"
+            },
+            {
+              "kind": "photo",
+              "text": "5 photos on the day"
+            },
+            {
+              "kind": "video",
+              "text": "1–2 minute highlight video"
+            },
+            {
+              "kind": "any",
+              "text": "Delivered in 5 working days"
+            }
+          ]
+        },
+        {
+          "name": "Elite",
+          "hours": "Up to 6",
+          "photos": 500000,
+          "video": 700000,
+          "both": 1000000,
+          "edited": 180,
+          "days": 7,
+          "highlight": true,
+          "tagline": "For a half-day workshop or training. We add participants’ feedback to the highlight video and prepare one vertical video for social media.",
+          "items": [
+            {
+              "kind": "photo",
+              "text": "180 edited photos"
+            },
+            {
+              "kind": "photo",
+              "text": "10 photos on the day"
+            },
+            {
+              "kind": "video",
+              "text": "3–5 minute highlight video"
+            },
+            {
+              "kind": "video",
+              "text": "1 vertical video (30–60 seconds)"
+            },
+            {
+              "kind": "video",
+              "text": "Up to 2 short interviews"
+            },
+            {
+              "kind": "any",
+              "text": "Delivered in 7 working days"
+            }
+          ]
+        },
+        {
+          "name": "Premium",
+          "hours": "Up to 10",
+          "photos": 800000,
+          "video": 1100000,
+          "both": 1800000,
+          "edited": 300,
+          "days": 10,
+          "highlight": false,
+          "tagline": "For a full-day conference. We follow the main hall, exhibitions and interviews according to the programme. Parallel sessions in different rooms need an extra team.",
+          "items": [
+            {
+              "kind": "photo",
+              "text": "300 edited photos"
+            },
+            {
+              "kind": "photo",
+              "text": "20 photos on the day"
+            },
+            {
+              "kind": "video",
+              "text": "5–8 minute highlight video"
+            },
+            {
+              "kind": "video",
+              "text": "2 vertical videos (30–60 seconds)"
+            },
+            {
+              "kind": "video",
+              "text": "Up to 4 short interviews"
+            },
+            {
+              "kind": "any",
+              "text": "Delivered in 10 working days"
+            }
+          ]
+        }
+      ],
+      "compare": [
+        {
+          "icon": "clock",
+          "label": "Event duration",
+          "standard": "Up to 3 hours",
+          "elite": "Up to 6 hours",
+          "premium": "Up to 10 hours"
+        },
+        {
+          "icon": "camera",
+          "label": "Photos only",
+          "standard": "TSh 300,000",
+          "elite": "TSh 500,000",
+          "premium": "TSh 800,000"
+        },
+        {
+          "icon": "reel",
+          "label": "Video only",
+          "standard": "TSh 450,000",
+          "elite": "TSh 700,000",
+          "premium": "TSh 1,100,000"
+        },
+        {
+          "icon": "team",
+          "label": "Photos and video",
+          "standard": "TSh 650,000",
+          "elite": "TSh 1,000,000",
+          "premium": "TSh 1,800,000"
+        },
+        {
+          "icon": "image",
+          "label": "Edited photos",
+          "standard": "80",
+          "elite": "180",
+          "premium": "300"
+        },
+        {
+          "icon": "meet",
+          "label": "Highlight video",
+          "standard": "1–2 minutes",
+          "elite": "3–5 minutes",
+          "premium": "5–8 minutes"
+        },
+        {
+          "icon": "story",
+          "label": "Vertical videos (30–60 s)",
+          "standard": "None",
+          "elite": "1",
+          "premium": "2"
+        },
+        {
+          "icon": "chat",
+          "label": "Short interviews",
+          "standard": "None",
+          "elite": "Up to 2",
+          "premium": "Up to 4"
+        },
+        {
+          "icon": "check",
+          "label": "Photos on the day",
+          "standard": "5",
+          "elite": "10",
+          "premium": "20"
+        },
+        {
+          "icon": "calendar",
+          "label": "Delivery",
+          "standard": "5 working days",
+          "elite": "7 working days",
+          "premium": "10 working days"
+        }
+      ],
+      "notes": [
+        "Choose one price line. Photos only gives you photos only. Video only includes the highlight video and the video items of your level. Photos and video includes a photographer and a videographer.",
+        "Interviews are included in the highlight video. Full speeches, interviews as separate videos and live streaming are ordered separately."
+      ]
+    },
+    "wedding": {
+      "title": "Weddings and *celebrations*",
+      "text": "For weddings, send-offs and family celebrations, choose enough time to cover every important moment of your day. Starting prices for a one-day event, photos and video.",
+      "packages": [
+        {
+          "name": "Standard",
+          "price": 950000,
+          "hours": 5,
+          "edited": 120,
+          "film": "2–3 min",
+          "highlight": false,
+          "items": [
+            "5 hours of coverage",
+            "120 edited photos",
+            "2–3 minute highlight film",
+            "Digital files in 10 working days"
+          ]
+        },
+        {
+          "name": "Elite",
+          "price": 1500000,
+          "hours": 8,
+          "edited": 220,
+          "film": "4–5 min",
+          "highlight": true,
+          "items": [
+            "8 hours of coverage",
+            "220 edited photos",
+            "4–5 minute highlight film",
+            "20–30 minute full edited film",
+            "Pre-wedding shoot: 1 hour, 10 photos",
+            "Printed A4 album, 20 pages",
+            "Digital files in 15 working days"
+          ]
+        },
+        {
+          "name": "Premium",
+          "price": 2500000,
+          "hours": 12,
+          "edited": 350,
+          "film": "6–8 min",
+          "highlight": false,
+          "items": [
+            "12 hours of coverage",
+            "350 edited photos",
+            "6–8 minute highlight film",
+            "40–60 minute full edited film",
+            "Pre-wedding shoot: 2 hours, 20 photos",
+            "Printed A3 album, 20 pages",
+            "Digital files in 20 working days"
+          ]
+        }
+      ],
+      "compare": [
+        {
+          "icon": "card",
+          "label": "Starting price",
+          "standard": "TSh 950,000",
+          "elite": "TSh 1,500,000",
+          "premium": "TSh 2,500,000"
+        },
+        {
+          "icon": "clock",
+          "label": "Event duration",
+          "standard": "5 hours",
+          "elite": "8 hours",
+          "premium": "12 hours"
+        },
+        {
+          "icon": "image",
+          "label": "Edited photos",
+          "standard": "120",
+          "elite": "220",
+          "premium": "350"
+        },
+        {
+          "icon": "reel",
+          "label": "Highlight film",
+          "standard": "2–3 minutes",
+          "elite": "4–5 minutes",
+          "premium": "6–8 minutes"
+        },
+        {
+          "icon": "meet",
+          "label": "Full edited film",
+          "standard": "None",
+          "elite": "20–30 minutes",
+          "premium": "40–60 minutes"
+        },
+        {
+          "icon": "camera",
+          "label": "Pre-wedding shoot",
+          "standard": "None",
+          "elite": "1 hour, 10 photos",
+          "premium": "2 hours, 20 photos"
+        },
+        {
+          "icon": "folder",
+          "label": "Printed album",
+          "standard": "None",
+          "elite": "A4, 20 pages",
+          "premium": "A3, 20 pages"
+        },
+        {
+          "icon": "calendar",
+          "label": "Digital files",
+          "standard": "10 working days",
+          "elite": "15 working days",
+          "premium": "20 working days"
+        }
+      ],
+      "notes": [
+        "The team includes a photographer and a videographer. Pre-wedding photos are in addition to the wedding-day photo count. Albums are printed within 10 working days after you approve the layout."
+      ]
+    },
+    "portrait": {
+      "title": "Portraits, graduation and *family*",
+      "text": "Personal photos, graduation portraits and family sessions at one location.",
+      "packages": [
+        {
+          "name": "Standard",
+          "price": 100000,
+          "duration": "30 minutes",
+          "people": "1",
+          "edited": 8,
+          "outfits": 1
+        },
+        {
+          "name": "Elite",
+          "price": 200000,
+          "duration": "1 hour",
+          "people": "Up to 4",
+          "edited": 15,
+          "outfits": 2
+        },
+        {
+          "name": "Premium",
+          "price": 350000,
+          "duration": "2 hours",
+          "people": "Up to 8",
+          "edited": 30,
+          "outfits": 3
+        }
+      ],
+      "notes": [
+        "Sessions are at one location. Photos are delivered within 5 working days. Studio hire, decor and make-up are paid separately. For a whole-school graduation, use the corporate event prices."
+      ]
+    },
+    "extrasIntro": "Add services based on your programme and how you will use the photos or video. We confirm all costs in writing before work begins.",
+    "extras": [
+      {
+        "name": "Extra time",
+        "unit": "1 hour per professional",
+        "price": 75000
+      },
+      {
+        "name": "Full speech",
+        "unit": "1 camera, up to 60 minutes, sound and basic editing",
+        "price": 250000
+      },
+      {
+        "name": "Interview as a separate video",
+        "unit": "1 video, up to 3 minutes",
+        "price": 150000
+      },
+      {
+        "name": "Same-day quick photos",
+        "unit": "10 extra photos",
+        "price": 75000
+      },
+      {
+        "name": "Same-day quick video",
+        "unit": "30–60 seconds, extra editor",
+        "price": 300000
+      },
+      {
+        "name": "Company or institution video",
+        "unit": "2–3 minutes, 1 location, up to 6 hours of filming, 2 interviews",
+        "price": 1500000
+      },
+      {
+        "name": "Extra revision",
+        "unit": "1 editing round",
+        "price": 75000
+      }
+    ],
+    "extrasNote": "Drone, live streaming, extra rooms, travel outside Dar es Salaam and accommodation are quoted based on your needs. For events over several days, send the programme for each day.",
+    "example": {
+      "title": "Example: a conference",
+      "base": {
+        "label": "Elite photos and video, 6 hours",
+        "price": 1000000
+      },
+      "add": {
+        "label": "Full 45-minute speech recording",
+        "price": 250000
+      },
+      "deposit": 50
+    },
+    "terms": [
+      {
+        "icon": "card",
+        "title": "Booking and payment",
+        "text": "A 50% deposit confirms your date once we agree the price. The balance is paid after you review a sample and before we hand over the final files."
+      },
+      {
+        "icon": "folder",
+        "title": "Delivery",
+        "text": "We send JPEG photos and Full HD MP4 videos through a private link valid for 30 days. Raw files are not included. Standard includes 1 revision round; Elite and Premium include 2. Send all feedback together within 3 working days."
+      },
+      {
+        "icon": "calendar",
+        "title": "Schedule",
+        "text": "Time is counted continuously from the agreed start time. Send the date, venue, programme, key moments and any privacy requirements before the event."
+      }
+    ]
+  },
   "social": {
     "title": "Social media *management*",
     "text": "Choose a package based on the platforms you use, the content you need and how much time you want us to spend talking with your customers.",

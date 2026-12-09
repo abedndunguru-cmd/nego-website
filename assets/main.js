@@ -246,6 +246,7 @@ function render(data){
 
   renderSocial(data.social);
   renderWeb(data.web, projects);
+  renderPhoto(data.photo);
   renderCarousel(projects, services);
   watchReveals();
 }
@@ -354,7 +355,7 @@ function compareTable(table, tabs, pkgs, rows, sub){
   const keys = pkgs.map(p => p.name.toLowerCase());
   table.innerHTML = '<thead><tr><th scope="col"><span class="sr">Feature</span></th>'+pkgs.map((p,i) => '<th scope="col" class="c'+i+(p.highlight ? ' hot' : '')+'">'+esc(p.name)+'<small>'+esc(sub(p))+'</small></th>').join('')+'</tr></thead><tbody>'+
     rows.map(r => '<tr><th scope="row"><span class="lbl"><span class="why-ico sm">'+icon(r.icon)+'</span>'+esc(r.label)+'</span></th>'+keys.map((k,i) => {
-      const v = String(r[k] ?? ''); const no = /^not included$/i.test(v); const yes = /^yes$/i.test(v);
+      const v = String(r[k] ?? ''); const no = /^(not included|none)$/i.test(v); const yes = /^yes$/i.test(v);
       return '<td class="c'+i+(no ? ' no' : '')+'">'+(no ? '<span class="x" aria-hidden="true">—</span> ' : '')+(yes ? '<span class="yes">'+icon('check')+'</span>' : '')+esc(v)+'</td>'; }).join('')+'</tr>').join('')+'</tbody>';
   const start = Math.max(0, pkgs.findIndex(p => p.highlight));
   table.dataset.active = start;
@@ -430,6 +431,96 @@ function renderWeb(wb, projects){
     if (d.pages.trim()) lines.push('Pages: ' + d.pages.trim());
     if (d.launch) lines.push('Preferred launch date: ' + d.launch);
     lines.push('Domain: ' + d.domain);
+    if (d.notes.trim()) lines.push('', d.notes.trim());
+    const url = wa(lines.join('\n'));
+    window.open(url, '_blank', 'noopener'); sent(url);
+  };
+}
+
+/* ---------- Photography and videography page ---------- */
+function renderPhoto(ph){
+  const corpGrid = $('#ph-corp-grid');
+  if (!corpGrid || !ph) return;
+  const kpi = (ic, b, t) => '<span>'+icon(ic)+'<b>'+esc(b)+'</b>'+esc(t)+'</span>';
+  const card = (p, inner) => '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+inner+'</article>';
+  const notes = (sel, arr) => html(sel, list(arr).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
+  const choose = (cat, name, cover) => { $('#ph-cat').value = cat; $('#ph-package').value = name; if (cover) $('#ph-cover').value = cover; syncCat(); };
+
+  // Corporate: price and items follow the coverage switch
+  const corp = ph.corporate || {}, cpk = list(corp.packages).filter(p => p.name);
+  const coverName = {photos: 'Photos only', video: 'Video only', both: 'Photos and video'};
+  let cover = 'both';
+  function corpCards(){
+    corpGrid.innerHTML = cpk.map(p => {
+      const items = list(p.items).filter(i => i.kind === 'any' || cover === 'both' || (cover === 'photos' ? i.kind === 'photo' : i.kind === 'video'));
+      return card(p, '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('clock')+esc(p.hours)+' hours</span></div>'+
+        '<p class="amount"><small class="pre">'+esc(coverName[cover])+', from</small>'+esc(tsh(p[cover]))+'</p><p class="sub">One-day event in Dar es Salaam</p>'+
+        '<p class="tagline">'+esc(p.tagline)+'</p>'+
+        '<div class="kpis">'+kpi('clock', String(p.hours).replace(/^Up to /i,''), 'hours')+(cover !== 'video' ? kpi('image', p.edited, 'edited photos') : kpi('reel', '1', 'highlight video'))+kpi('calendar', p.days, 'days to deliver')+'</div>'+
+        '<ul class="ticks">'+items.map(i => '<li>'+esc(i.text)+'</li>').join('')+'</ul>'+
+        '<a class="pill" href="#ph-start" data-cat="corporate" data-pick="'+esc(p.name)+'">Choose '+esc(p.name)+'</a>');
+    }).join('');
+    corpGrid.querySelectorAll('[data-pick]').forEach(a => a.onclick = () => choose('corporate', a.dataset.pick, cover));
+    watchReveals();
+  }
+  $$('[data-cover]').forEach(b => b.onclick = () => {
+    cover = b.dataset.cover; $$('[data-cover]').forEach(x => x.setAttribute('aria-pressed', x === b)); corpCards();
+    corpGrid.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  });
+  corpCards();
+  notes('#ph-corp-notes', corp.notes);
+  compareTable($('#ph-corp-table'), $('#ph-corp-tabs'), cpk, list(corp.compare).filter(r => r.label), p => (p.hours || '') + ' hours');
+
+  // Weddings
+  const wed = ph.wedding || {};
+  html('#ph-wed-grid', list(wed.packages).filter(p => p.name).map(p => card(p,
+    '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('team')+'Photo + video</span></div>'+
+    '<p class="amount"><small class="pre">from</small>'+esc(tsh(p.price))+'</p><p class="sub">One-day event</p>'+
+    '<div class="kpis">'+kpi('clock', p.hours, 'hours')+kpi('image', p.edited, 'edited photos')+kpi('reel', p.film, 'highlight film')+'</div>'+
+    '<ul class="ticks">'+list(p.items).map(i => '<li>'+esc(typeof i === 'string' ? i : i.text)+'</li>').join('')+'</ul>'+
+    '<a class="pill" href="#ph-start" data-pick="'+esc(p.name)+'">Choose '+esc(p.name)+'</a>')).join(''));
+  $$('#ph-wed-grid [data-pick]').forEach(a => a.onclick = () => choose('wedding', a.dataset.pick));
+  notes('#ph-wed-notes', wed.notes);
+
+  // Portraits
+  const por = ph.portrait || {};
+  html('#ph-por-grid', list(por.packages).filter(p => p.name).map(p =>
+    '<article class="por-card reveal"><h3>'+esc(p.name)+'</h3><p class="amount">'+esc(tsh(p.price))+'</p>'+
+    '<ul><li>'+icon('clock')+esc(p.duration)+'</li><li>'+icon('team')+esc(p.people)+(String(p.people) === '1' ? ' person' : ' people')+'</li><li>'+icon('image')+esc(p.edited)+' edited photos</li><li>'+icon('user')+esc(p.outfits)+' outfit'+(+p.outfits === 1 ? '' : 's')+'</li></ul>'+
+    '<a class="pill small" href="#ph-start" data-pick="'+esc(p.name)+'">Choose</a></article>').join(''));
+  $$('#ph-por-grid [data-pick]').forEach(a => a.onclick = () => choose('portrait', a.dataset.pick));
+  notes('#ph-por-notes', por.notes);
+
+  // Extras + cost example
+  $('#ph-extras-intro').textContent = ph.extrasIntro || '';
+  html('#ph-extras-table', '<thead><tr><th scope="col">Service</th><th scope="col">Unit</th><th scope="col">From</th></tr></thead><tbody>'+
+    list(ph.extras).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
+  $('#ph-extras-note').textContent = ph.extrasNote || '';
+  const ex = ph.example;
+  if (ex && ex.base) {
+    const total = (+ex.base.price || 0) + (+(ex.add || {}).price || 0), dep = Math.round(total * (+ex.deposit || 50) / 100);
+    html('#ph-example', '<p class="ex">'+esc(ex.title)+'</p>'+
+      '<div class="eq"><span><small>'+esc(ex.base.label)+'</small><b>'+esc(tsh(ex.base.price))+'</b></span><i>+</i>'+
+      (ex.add ? '<span><small>'+esc(ex.add.label)+'</small><b>'+esc(tsh(ex.add.price))+'</b></span><i>=</i>' : '')+
+      '<span class="tot"><small>Total from</small><b>'+esc(tsh(total))+'</b></span></div>'+
+      '<div class="pay-bar"><i class="p0" style="flex:1">Deposit '+esc(ex.deposit)+'%</i><i class="p1" style="flex:1">Balance</i></div>'+
+      '<div class="split"><span><b>'+esc(tsh(dep))+'</b> to confirm the date</span><span><b>'+esc(tsh(total - dep))+'</b> before final files</span></div>');
+  }
+  html('#ph-terms', list(ph.terms).map(t => '<li class="reveal"><span class="why-ico">'+icon(t.icon)+'</span><span><strong>'+esc(t.title)+'</strong><span>'+esc(t.text)+'</span></span></li>').join(''));
+
+  // Quote form
+  const form = $('#ph-form');
+  function syncCat(){ $('#ph-cover-label').hidden = $('#ph-cat').value !== 'corporate'; }
+  $('#ph-cat').onchange = syncCat; syncCat();
+  form.querySelector('[type=date]').min = today();
+  form.onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    const cat = {corporate: 'Corporate event', wedding: 'Wedding or celebration', portrait: 'Portrait, graduation or family'}[d.category];
+    const lines = ['Hi NEGO Technologies, I would like a quote for photography and video.', '', 'Event: ' + cat, 'Package: ' + d.package];
+    if (d.category === 'corporate') lines.push('Coverage: ' + coverName[d.coverage]);
+    if (d.date) lines.push('Date: ' + d.date);
+    if (d.venue.trim()) lines.push('Venue: ' + d.venue.trim());
     if (d.notes.trim()) lines.push('', d.notes.trim());
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);

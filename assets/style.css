@@ -627,3 +627,53 @@ nav a[aria-current=page]{background:rgba(145,199,255,.14);color:#fff;box-shadow:
 #wb-form label{grid-column:auto}
 #wb-form label.full{grid-column:1/-1}
 @media (max-width:760px){.one-side{flex-direction:column;align-items:stretch}.one-side .pill{white-space:nowrap}}
+
+/* =================== Photography page =================== */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.jump a{padding:9px 16px;border-radius:99px;border:1px solid rgba(162,200,255,.4);background:rgba(255,255,255,.05);font-weight:600;font-size:15px}
+.jump a:hover{background:rgba(255,255,255,.12);text-decoration:none}
+.sectionhead > div p{margin-top:10px}
+.billing.cover button{padding:10px 16px}
+.sm-notes.inline{margin-top:18px}
+.sm-notes.dark li{background:rgba(255,255,255,.06);border-color:rgba(248,199,119,.35);color:#e9dcc0}
+.more-table{margin-top:22px}
+.more-table summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--blue);padding:10px 0;list-style:none}
+.more-table summary::-webkit-details-marker{display:none}
+.more-table summary::after{content:"+";font-size:22px;line-height:1;transition:transform .25s}
+.more-table[open] summary::after{transform:rotate(45deg)}
+.more-table .sm-table-wrap{margin-top:10px}
+.ph-wedding-band{background:linear-gradient(165deg,#0a1f40,#15376a);color:#fff;margin:clamp(56px,7vw,100px) 0}
+.ph-wedding-band .block{padding:clamp(56px,7vw,96px) 0;margin:0 auto}
+.ph-wedding-band .sectionhead p{color:#c9daf1}
+.ph-wedding-band .sm-card:not(.hot){background:#fff;color:var(--ink)}
+.ph-wedding-band .sm-card.hot{background:linear-gradient(165deg,#1d4f95,#0c254c);border-color:var(--gold)}
+.portrait-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.por-card{background:#fff;border:1px solid #d3e1f3;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.por-card h3{font-size:20px;color:#102b51}
+.por-card .amount{font-size:28px;font-weight:800;letter-spacing:-.03em;color:#102b51}
+.por-card ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:8px;flex:1}
+.por-card li{display:flex;align-items:center;gap:10px;color:#26405f}
+.por-card li svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.por-card .pill{align-self:flex-start}
+.extra-intro{color:#475e7d;margin:-6px 0 14px}
+.example{background:#fff;border:1px solid #d3e1f3;border-radius:22px;padding:24px}
+.example .ex{font-weight:800;color:var(--blue);margin-bottom:14px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+.eq span{flex:1 1 130px;background:#f3f7fd;border:1px solid #dde8f6;border-radius:14px;padding:12px 14px}
+.eq small{display:block;font-size:13px;color:#5b7090}
+.eq b{font-size:18px;color:#102b51;white-space:nowrap}
+.eq i{font-style:normal;font-size:22px;font-weight:800;color:var(--muted)}
+.eq .tot{background:var(--navy);border-color:var(--navy)}
+.eq .tot small{color:#c9daf1}.eq .tot b{color:#fff}
+.split{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:#475e7d}
+.split b{color:#102b51;font-size:16px}
+#ph-form{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+#ph-form label{grid-column:auto}
+#ph-form label.full,#ph-form .pill{grid-column:1/-1}
+@media (max-width:760px){
+  #ph-form{grid-template-columns:1fr}
+  .billing.cover{width:100%}
+  .billing.cover button{flex:1;padding:10px 8px}
+}
+.eq .tot{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center}
+.eq .tot b{font-size:22px}
