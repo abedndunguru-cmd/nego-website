@@ -1,120 +1,98 @@
 {
+  "hero": {
+    "line": "Creative & IT studio · Tanzania",
+    "title": "We capture your moments and build your brand online.",
+    "text": "Photography, video, websites and digital marketing for businesses, schools and families across Tanzania.",
+    "primary": "Book on WhatsApp",
+    "secondary": "See our work"
+  },
+  "stats": [],
   "contact": {
     "whatsapp": "+255 717 460 096",
+    "email": "info@negotechnologies.co.tz",
+    "location": "",
+    "hours": "",
+    "payments": "",
     "instagram": "negixdesign"
   },
+  "services": [
+    { "name": "Photography & Videography", "description": "Photography, filming and video editing for corporate events, weddings, family sessions and training programmes.", "button": "Book photography", "icon": "camera" },
+    { "name": "Websites & IT Services", "description": "Portfolio sites, school and business websites, and practical IT consultations.", "button": "Discuss a website", "icon": "code" },
+    { "name": "Digital Marketing", "description": "Content planning, advertising creative and social media reviews.", "button": "Plan a campaign", "icon": "marketing" },
+    { "name": "Computer Training", "description": "Learn Word, Excel and PowerPoint through personal lessons and downloadable books.", "button": "Book a lesson", "icon": "training" }
+  ],
+  "books": [
+    { "title": "POWER OF IT", "price": 10000, "description": "", "cover": "", "file": "" },
+    { "title": "DIGITAL TRAINING", "price": 5000, "description": "", "cover": "", "file": "" },
+    { "title": "Excel for Small Businesses · Sample lesson", "price": 0, "description": "A free sample lesson with a daily sales exercise.", "cover": "", "file": "/uploads/excel-sample.pdf" }
+  ],
+  "showreel": {
+    "title": "Our showreel",
+    "text": "",
+    "video": "",
+    "youtube": "",
+    "poster": ""
+  },
+  "projects": [
+    { "title": "Ahava Secondary School", "category": "Website design", "kind": "Client project", "style": "photo",
+      "image": "/uploads/ahava-school.webp", "alt": "Ahava Secondary School students in uniform standing outside the school",
+      "description": "NEGO Technologies designed the website for Ahava Secondary School in Kibondo, Kigoma. The school placed third nationally in Tanzania’s 2025 Form Four examinations.",
+      "result": "Third nationally in the 2025 Form Four examinations",
+      "images": [],
+      "link": "https://ahavasecondaryschool.ac.tz/", "linkLabel": "Visit school website", "service": "Websites & IT Services", "featured": true },
+    { "title": "Wedding Ceremony", "category": "Wedding photography", "kind": "Client project", "style": "photo",
+      "image": "/uploads/wedding-photography.webp", "alt": "Smiling bride and groom holding their marriage certificates in church as guests celebrate",
+      "description": "Wedding photography by NEGO Technologies. The bride and groom stand together at the front of the church as a guest raises a hand in the foreground.",
+      "result": "", "images": [],
+      "link": "", "linkLabel": "", "service": "Photography & Videography", "featured": true },
+    { "title": "NOMA SANA SANA", "category": "Digital design", "kind": "Studio concept", "style": "photo",
+      "image": "/uploads/noma-sana-sana.webp", "alt": "NOMA SANA SANA digital artwork cover",
+      "description": "A digital artwork and cover design concept created in the NEGO studio.",
+      "result": "", "images": [],
+      "link": "", "linkLabel": "", "service": "Digital Marketing", "featured": true },
+    { "title": "Wedding film titles", "category": "Video editing", "kind": "Studio concept", "style": "wedding-title",
+      "image": "", "alt": "",
+      "description": "A title treatment for a wedding film, with a slow reveal and warm cinematic tones.",
+      "result": "", "images": [],
+      "link": "", "linkLabel": "", "service": "Photography & Videography", "featured": false },
+    { "title": "Kioo Design Studio", "category": "Web design", "kind": "Studio concept", "style": "web-mock",
+      "image": "", "alt": "",
+      "description": "A design studio homepage concept with oversized type and a two-colour palette.",
+      "result": "", "images": [],
+      "link": "", "linkLabel": "", "service": "Websites & IT Services", "featured": false }
+  ],
+  "gallery": {
+    "title": "Gallery",
+    "items": []
+  },
+  "packages": {
+    "title": "Packages",
+    "text": "Starting prices. Every project is confirmed with you on WhatsApp before we begin.",
+    "items": []
+  },
+  "process": {
+    "title": "How we work",
+    "steps": [
+      { "title": "Talk to us", "text": "Send a WhatsApp message or fill in a booking form with your date and what you need." },
+      { "title": "Plan and quote", "text": "We agree on the details, the timeline and the price before any work starts." },
+      { "title": "We create", "text": "Shooting, editing, designing or building, done with care by our team." },
+      { "title": "You receive", "text": "Your photos, video, website or campaign, ready to use and share." }
+    ]
+  },
+  "testimonials": [],
   "about": {
     "title": "About NEGO Technologies",
     "text": "We are an independent creative and IT studio in Tanzania. One team handles the camera, the code and the campaign, so your photos, video, website and social media all tell the same story.",
     "facts": [
-      {
-        "big": "4",
-        "text": "services under one roof: media, web, marketing and training"
-      },
-      {
-        "big": "3rd",
-        "text": "nationally: Ahava Secondary School, our website client, in the 2025 Form Four results"
-      },
-      {
-        "big": "TZ",
-        "text": "based in Tanzania, working on location or online"
-      }
+      { "big": "4", "text": "services under one roof: media, web, marketing and training" },
+      { "big": "3rd", "text": "nationally: Ahava Secondary School, our website client, in the 2025 Form Four results" },
+      { "big": "TZ", "text": "based in Tanzania, working on location or online" }
     ]
   },
-  "services": [
-    {
-      "name": "Photography & Videography",
-      "description": "Photography, filming and video editing for corporate events, weddings, family sessions and training programmes.",
-      "button": "Book photography",
-      "icon": "camera"
-    },
-    {
-      "name": "Websites & IT Services",
-      "description": "Portfolio sites, school and business websites, and practical IT consultations.",
-      "button": "Discuss a website",
-      "icon": "code"
-    },
-    {
-      "name": "Digital Marketing",
-      "description": "Content planning, advertising creative and social media reviews.",
-      "button": "Plan a campaign",
-      "icon": "marketing"
-    },
-    {
-      "name": "Computer Training",
-      "description": "Learn Word, Excel and PowerPoint through personal lessons and downloadable books.",
-      "button": "Book a lesson",
-      "icon": "training"
-    }
-  ],
-  "books": [
-    {
-      "title": "POWER OF IT",
-      "price": 10000
-    },
-    {
-      "title": "DIGITAL TRAINING",
-      "price": 5000
-    },
-    {
-      "title": "Excel for Small Businesses · Sample lesson",
-      "price": 0,
-      "file": "/uploads/excel-sample.pdf"
-    }
-  ],
-  "projects": [
-    {
-      "title": "Ahava Secondary School",
-      "category": "Website design",
-      "kind": "Client project",
-      "style": "photo",
-      "image": "/uploads/ahava-school.webp",
-      "alt": "Ahava Secondary School students in uniform standing outside the school",
-      "description": "NEGO Technologies designed the website for Ahava Secondary School in Kibondo, Kigoma. The school placed third nationally in Tanzania’s 2025 Form Four examinations.",
-      "link": "https://ahavasecondaryschool.ac.tz/",
-      "linkLabel": "Visit school website",
-      "service": "Websites & IT Services",
-      "featured": true
-    },
-    {
-      "title": "Wedding Ceremony",
-      "category": "Wedding photography",
-      "kind": "Client project",
-      "style": "photo",
-      "image": "/uploads/wedding-photography.webp",
-      "alt": "Smiling bride and groom holding their marriage certificates in church as guests celebrate",
-      "description": "Wedding photography by NEGO Technologies. The bride and groom stand together at the front of the church as a guest raises a hand in the foreground.",
-      "service": "Photography & Videography",
-      "featured": true
-    },
-    {
-      "title": "PHOTOGRAPHY",
-      "category": "Digital design",
-      "kind": "Studio concept",
-      "style": "photo",
-      "image": "/uploads/noma-sana-sana.webp",
-      "alt": "PHOTOGRAPH digital artwork cover",
-      "description": "A digital artwork and cover design concept created in the NEGO studio.",
-      "service": "Digital Marketing",
-      "featured": true
-    },
-    {
-      "title": "Wedding film titles",
-      "category": "Video editing",
-      "kind": "Studio concept",
-      "style": "wedding-title",
-      "description": "A title treatment for a wedding film, with a slow reveal and warm cinematic tones.",
-      "service": "Photography & Videography",
-      "featured": true
-    },
-    {
-      "title": "Kioo Design Studio",
-      "category": "Web design",
-      "kind": "Studio concept",
-      "style": "web-mock",
-      "description": "A design studio homepage concept with oversized type and a two-colour palette.",
-      "service": "Websites & IT Services",
-      "featured": true
-    }
+  "team": [],
+  "faq": [
+    { "q": "How do I book a service?", "a": "Tap the button under any service, fill in the short form, and WhatsApp opens with your request ready to send. We reply on WhatsApp to confirm the details." },
+    { "q": "How do I order a training book?", "a": "Tap “Order on WhatsApp” under the book. We reply with the payment details." },
+    { "q": "Do you work online?", "a": "Yes. We work on location in Tanzania, and online for websites, digital marketing and training." }
   ]
 }

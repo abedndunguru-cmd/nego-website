@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEGO Technologies | Creative &amp; IT Services in Tanzania</title>
-<meta name="description" content="NEGO Technologies is a creative and IT studio in Tanzania offering photography, videography, websites, digital marketing and computer training. Book on WhatsApp.">
+<title>NEGO Technologies | Photography, Video & Websites in Tanzania</title>
+<meta name="description" content="NEGO Technologies is a creative and IT studio in Tanzania: photography, videography, websites, digital marketing and computer training. Book on WhatsApp.">
 <link rel="canonical" href="https://negotechnologies.co.tz/">
 <meta name="theme-color" content="#0c254c">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
-<!-- Social sharing (WhatsApp, Facebook, Instagram, X) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEGO Technologies">
-<meta property="og:title" content="NEGO Technologies | Creative &amp; IT Studio">
-<meta property="og:description" content="Photography, videography, websites, digital marketing and computer training in Tanzania.">
+<meta property="og:title" content="NEGO Technologies | Creative & IT Studio, Tanzania">
+<meta property="og:description" content="Photography, video, websites, digital marketing and computer training in Tanzania.">
 <meta property="og:url" content="https://negotechnologies.co.tz/">
-<meta property="og:image" content="https://negotechnologies.co.tz/hero-earth.webp">
+<meta property="og:image" content="https://negotechnologies.co.tz/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_TZ">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -23,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
 
 <script type="application/ld+json">
 {
@@ -31,7 +33,9 @@
   "name": "NEGO Technologies",
   "description": "Creative and IT studio offering photography, videography, websites, digital marketing and computer training.",
   "url": "https://negotechnologies.co.tz/",
+  "image": "https://negotechnologies.co.tz/og-image.jpg",
   "telephone": "+255717460096",
+  "email": "info@negotechnologies.co.tz",
   "areaServed": "Tanzania",
   "address": {"@type": "PostalAddress", "addressCountry": "TZ"},
   "sameAs": ["https://www.instagram.com/negixdesign/"]
@@ -44,7 +48,8 @@
 <div class="mast" id="home">
   <header class="wrap nav">
     <a class="brand" href="#home">NEGO <span>Technologies</span><small>Creative &amp; IT Studio</small></a>
-    <nav aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><i></i><i></i><i></i></button>
+    <nav id="site-nav" aria-label="Main">
       <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
@@ -55,10 +60,18 @@
 
   <main class="wrap hero" id="main">
     <div class="earth-stage">
-      <h1 class="sr">NEGO Technologies — Creative &amp; IT Studio in Tanzania</h1>
       <video id="hero-earth" aria-hidden="true" muted playsinline loop preload="metadata" poster="hero-earth.webp">
         <source src="hero-earth.mp4" type="video/mp4">
       </video>
+      <div class="hero-copy">
+        <p class="hero-line" id="hero-line">Creative &amp; IT studio · Tanzania</p>
+        <h1 id="hero-title">We capture your moments and build your brand online.</h1>
+        <p class="hero-text" id="hero-text">Photography, video, websites and digital marketing for businesses, schools and families across Tanzania.</p>
+        <div class="hero-actions">
+          <a class="pill" id="hero-primary" href="https://wa.me/255717460096" target="_blank" rel="noopener">Book on WhatsApp</a>
+          <a class="ghost" id="hero-secondary" href="#work">See our work</a>
+        </div>
+      </div>
     </div>
 
     <aside id="featured" aria-label="Featured projects" aria-roledescription="carousel">
@@ -69,7 +82,7 @@
       </svg>
       <div class="slides"></div>
       <div class="slide-controls">
-        <span class="slide-count" aria-live="polite">1 / 5</span>
+        <span class="slide-count" aria-live="polite">1 / 1</span>
         <button type="button" aria-label="Previous project" data-step="-1">←</button>
         <button type="button" class="toggle">Pause</button>
         <button type="button" aria-label="Next project" data-step="1">→</button>
@@ -78,9 +91,12 @@
   </main>
 </div>
 
+<!-- STATS (hidden until added in admin) -->
+<section class="wrap stats" id="stats" hidden aria-label="NEGO in numbers"><ul id="stats-list"></ul></section>
+
 <!-- SERVICES -->
-<section id="services" class="wrap">
-  <div class="sectionhead">
+<section id="services" class="wrap block">
+  <div class="sectionhead reveal">
     <h2>Our services</h2>
     <p>Tap a service to send us a request on WhatsApp.</p>
   </div>
@@ -92,9 +108,17 @@
   </section>
 </section>
 
+<!-- SHOWREEL (hidden until a video is added) -->
+<section id="showreel" class="showreel" hidden>
+  <div class="wrap">
+    <div class="sectionhead light reveal"><h2 id="reel-title">Our showreel</h2><p id="reel-text"></p></div>
+    <div class="reel-frame reveal" id="reel-frame"></div>
+  </div>
+</section>
+
 <!-- PORTFOLIO -->
-<section id="work" class="wrap">
-  <div class="sectionhead">
+<section id="work" class="wrap block">
+  <div class="sectionhead reveal">
     <h2>Portfolio</h2>
     <div class="work-nav">
       <button type="button" aria-label="Previous portfolio project">←</button>
@@ -104,13 +128,48 @@
   <div class="work-track" aria-label="Portfolio projects"></div>
 </section>
 
-<!-- ABOUT -->
-<section id="about" class="wrap about">
-  <div>
-    <h2 id="about-title">About NEGO Technologies</h2>
-    <p class="about-lead" id="about-text"></p>
+<!-- GALLERY (hidden until photos are added) -->
+<section id="gallery" class="wrap block" hidden>
+  <div class="sectionhead reveal"><h2 id="gallery-title">Gallery</h2><div class="chips" id="gallery-filter" role="group" aria-label="Filter photos"></div></div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</section>
+
+<!-- PACKAGES (hidden until added) -->
+<section id="packages" class="wrap block" hidden>
+  <div class="sectionhead reveal"><h2 id="packages-title">Packages</h2><p id="packages-text"></p></div>
+  <div class="package-grid" id="package-grid"></div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="sectionhead light reveal"><h2 id="process-title">How we work</h2></div>
+    <ol class="steps" id="steps"></ol>
   </div>
-  <ul class="facts" id="facts"></ul>
+</section>
+
+<!-- TESTIMONIALS (hidden until added) -->
+<section id="testimonials" class="wrap block" hidden>
+  <div class="sectionhead reveal"><h2>What clients say</h2></div>
+  <div class="quote-grid" id="quote-grid"></div>
+</section>
+
+<!-- ABOUT + TEAM -->
+<section id="about" class="wrap block">
+  <div class="about reveal">
+    <div>
+      <h2 id="about-title">About NEGO Technologies</h2>
+      <p class="about-lead" id="about-text"></p>
+    </div>
+    <ul class="facts" id="facts"></ul>
+  </div>
+  <div class="team-grid" id="team-grid" hidden></div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="wrap block narrow">
+  <div class="sectionhead reveal"><h2>Questions</h2></div>
+  <div class="faq-list" id="faq-list"></div>
 </section>
 
 <!-- CONTACT + FOOTER -->
@@ -126,14 +185,13 @@
   <footer class="wrap">
     <a class="brand" href="#home">NEGO <span>Technologies</span></a>
     <span class="copy">© <span id="year">2026</span> NEGO Technologies · Tanzania</span>
-    <a class="instagram" id="ig-foot" href="https://www.instagram.com/negixdesign/" target="_blank" rel="noopener" aria-label="NEGO Technologies on Instagram, @negixdesign"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>@negixdesign</a>
+    <a class="instagram" id="ig-foot" href="https://www.instagram.com/negixdesign/" target="_blank" rel="noopener" aria-label="NEGO Technologies on Instagram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>@negixdesign</span></a>
     <a href="#home">Back to top ↑</a>
   </footer>
 </div>
 
-<!-- Floating WhatsApp button (mobile) -->
 <a class="wa-float" href="https://wa.me/255717460096" target="_blank" rel="noopener" aria-label="Chat with NEGO Technologies on WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>
 </a>
 
 <dialog id="modal" aria-labelledby="dialog-title">
