@@ -108,7 +108,8 @@
       "icon": "marketing",
       "details": "",
       "image": "/uploads/noma-sana-sana.webp",
-      "points": []
+      "points": [],
+      "link": "/digital-marketing/"
     },
     {
       "name": "Social Media Management",
@@ -1942,5 +1943,93 @@
       }
     ],
     "registerNote": "To register, send your name, the package and a time that suits you. WhatsApp opens with your request ready to send."
+  },
+  "dm": {
+    "eyebrow": "Practical training for business owners",
+    "title": "Digital marketing for your *business*",
+    "text": "People see your products online, but how many ask for the price and end up buying? In seven days you learn how to reach the right customers, help them decide and track the sales your ads bring in.",
+    "days": 7,
+    "price": 350000,
+    "howIntro": "Digital marketing means using channels like Instagram, Facebook and WhatsApp Business to attract customers, explain the value of what you sell and make buying easy. Every step has a goal and a way to measure its results.",
+    "how": [
+      {
+        "icon": "user",
+        "title": "Know your customer",
+        "text": "Pick one product or service. Describe who needs it, the problem they want to solve and why they should choose your business."
+      },
+      {
+        "icon": "image",
+        "title": "Give them a reason to contact you",
+        "text": "Create a photo or video that shows the product in use. State the price or offer and one simple way to order."
+      },
+      {
+        "icon": "chat",
+        "title": "Turn inquiries into orders",
+        "text": "Answer the customer's question, confirm what they need and show them how to pay or receive the product. Follow up politely on open inquiries."
+      },
+      {
+        "icon": "chart",
+        "title": "Measure the results",
+        "text": "Compare the ad cost, the number of inquiries and the paid orders. Use those numbers to decide which ad to improve or keep running."
+      }
+    ],
+    "exampleTitle": "Example: a cake business",
+    "exampleText": "You post a video of a birthday cake with the line: “Send the party date and number of guests on WhatsApp to get a price.”",
+    "exSpend": 40000,
+    "exInquiries": 20,
+    "exOrders": 4,
+    "exampleNote": "Compare that amount with the profit on each cake before ad costs to decide whether the campaign pays.",
+    "exampleDisclaimer": "This is a learning example. Results for your business depend on the product, price, market demand and how you serve your customers.",
+    "scheduleIntro": "We use your own product or service as the course example. Each day you finish one task that you will use to prepare your first campaign.",
+    "schedule": [
+      {
+        "icon": "target",
+        "lesson": "Your customer and sales goal",
+        "task": "Describe the customer you are targeting and set a goal for the orders you want within 30 days."
+      },
+      {
+        "icon": "social",
+        "lesson": "Instagram and Facebook",
+        "task": "Improve your profile description, business details and the way customers contact you."
+      },
+      {
+        "icon": "image",
+        "lesson": "Sales content",
+        "task": "Prepare an image ad, write a sales message and plan a short video of your product."
+      },
+      {
+        "icon": "wa",
+        "lesson": "WhatsApp Business",
+        "task": "Set up your catalogue and prepare replies to questions about price, availability and how to order."
+      },
+      {
+        "icon": "card",
+        "lesson": "Paid ads",
+        "task": "Create a draft Meta Ads campaign. Choose the goal, audience, budget and duration."
+      },
+      {
+        "icon": "chart",
+        "lesson": "Tracking sales",
+        "task": "Use a sheet of inquiries, orders and costs to work out what one order costs you."
+      },
+      {
+        "icon": "calendar",
+        "lesson": "Your 30-day plan",
+        "task": "Present your campaign, get feedback and complete your content calendar for the month."
+      }
+    ],
+    "benefits": [
+      {
+        "icon": "search",
+        "title": "Advice for your business",
+        "text": "We review one of your business pages and suggest three improvements you can start with. If you are just starting, we use a draft of your profile."
+      },
+      {
+        "icon": "folder",
+        "title": "Tools to use after the course",
+        "text": "You leave with a 30-day calendar, sample WhatsApp replies, a draft ad and a sheet to track inquiries and sales, and you know how to reuse them for other products."
+      }
+    ],
+    "feeNote": "The TSh 350,000 fee covers all seven days of training. You can do the ad exercise without publishing it. Your ad budget and account management after the course are separate costs."
   }
 }

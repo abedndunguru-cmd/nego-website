@@ -413,6 +413,51 @@ content:
               - { name: price, label: Price from (TSh), type: number }
           - { name: notes, label: Payment and other costs, type: text, list: true }
 
+      # ---------------- DIGITAL MARKETING COURSE PAGE ----------------
+      - name: dm
+        label: "Digital marketing course page"
+        type: object
+        fields:
+          - { name: eyebrow, label: Small line above heading, type: string }
+          - { name: title, label: Heading (put *word* for gold italic), type: string }
+          - { name: text, label: Intro text, type: text }
+          - { name: days, label: Course days, type: number }
+          - { name: price, label: Course fee (TSh), type: number }
+          - { name: howIntro, label: How it works intro, type: text }
+          - name: how
+            label: How it works steps
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: Icon, type: string }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: exampleTitle, label: Example title, type: string }
+          - { name: exampleText, label: Example text, type: text }
+          - { name: exSpend, label: Example ad spend (TSh), type: number }
+          - { name: exInquiries, label: Example inquiries, type: number }
+          - { name: exOrders, label: Example paid orders, type: number }
+          - { name: exampleNote, label: Example note, type: text }
+          - { name: exampleDisclaimer, label: Example disclaimer, type: text }
+          - { name: scheduleIntro, label: Schedule intro, type: text }
+          - name: schedule
+            label: Course days (in order)
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: Icon, type: string }
+              - { name: lesson, label: Lesson, type: string }
+              - { name: task, label: Task you finish, type: text }
+          - name: benefits
+            label: Why learn with NEGO
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: Icon, type: string }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: feeNote, label: Fee note, type: text }
+
       # ---------------- COMPUTER TRAINING PAGE ----------------
       - name: ct
         label: "Computer training page (prices)"

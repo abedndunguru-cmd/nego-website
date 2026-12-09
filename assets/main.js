@@ -262,6 +262,7 @@ function render(data){
   renderWeb(data.web, projects);
   renderAI(data.ai);
   renderCT(data.ct);
+  renderDM(data.dm);
   renderPhoto(data.photo);
   renderEvent(data.events);
   renderCarousel(projects, services);
@@ -448,6 +449,52 @@ function renderWeb(wb, projects){
     if (d.pages.trim()) lines.push('Pages: ' + d.pages.trim());
     if (d.launch) lines.push('Preferred launch date: ' + d.launch);
     lines.push('Domain: ' + d.domain);
+    if (d.notes.trim()) lines.push('', d.notes.trim());
+    const url = wa(lines.join('\n'));
+    window.open(url, '_blank', 'noopener'); sent(url);
+  };
+}
+
+/* ---------- Digital marketing course page ---------- */
+function renderDM(dm){
+  const how = $('#dm-how');
+  if (!how || !dm) return;
+  const fee = '<b>'+esc(dm.days)+' days</b><span>'+esc(tsh(dm.price))+' for the whole course</span>';
+  html('#dm-price', fee);
+  html('#dm-mini', fee);
+  $('#dm-how-intro').textContent = dm.howIntro || '';
+  html('#dm-how', list(dm.how).map((x,i) => '<li class="reveal"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="why-ico">'+icon(x.icon)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></li>').join(''));
+
+  // Example: numbers worked out from spend, inquiries and orders
+  const spend = +dm.exSpend || 0, inq = +dm.exInquiries || 0, ord = +dm.exOrders || 0;
+  const conv = inq ? Math.round(ord / inq * 100) : 0, cpo = ord ? Math.round(spend / ord) : 0;
+  $('#dm-ex-title').textContent = dm.exampleTitle || '';
+  $('#dm-ex-text').textContent = dm.exampleText || '';
+  $('#dm-ex-calc').innerHTML = esc(inq)+' people ask and '+esc(ord)+' pay for an order, so <b>'+conv+'%</b> of those who asked bought. With '+esc(tsh(spend))+' spent on the ad, the ad cost per order is <b>'+esc(tsh(cpo))+'</b>.';
+  $('#dm-ex-note').textContent = dm.exampleNote || '';
+  $('#dm-ex-disc').textContent = dm.exampleDisclaimer || '';
+  html('#dm-funnel',
+    '<div class="fn spend"><span>Ad spend</span><b>'+esc(tsh(spend))+'</b></div>'+
+    '<div class="fn f1" style="--w:100%"><span>Inquiries</span><b>'+esc(inq)+'</b></div>'+
+    '<div class="fn f2" style="--w:'+Math.max(28, inq ? ord / inq * 100 : 0)+'%"><span>Paid orders</span><b>'+esc(ord)+'</b></div>'+
+    '<div class="fn-res"><div><b>'+conv+'%</b><span>of inquiries bought</span></div><div><b>'+esc(tsh(cpo))+'</b><span>ad cost per order</span></div></div>');
+
+  $('#dm-sched-intro').textContent = dm.scheduleIntro || '';
+  html('#dm-days', list(dm.schedule).map((x,i) => '<li class="reveal"><div class="day"><small>Day</small><b>'+String(i+1).padStart(2,'0')+'</b></div><span class="why-ico">'+icon(x.icon)+'</span><div class="dtxt"><h3>'+esc(x.lesson)+'</h3><p>'+esc(x.task)+'</p></div></li>').join(''));
+  html('#dm-benefits', list(dm.benefits).map(x => '<li class="reveal"><span class="why-ico">'+icon(x.icon)+'</span><strong>'+esc(x.title)+'</strong><span>'+esc(x.text)+'</span></li>').join(''));
+  $('#dm-fee').textContent = dm.feeNote || '';
+
+  const form = $('#dm-form');
+  form.querySelector('[type=date]').min = today();
+  form.onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    const lines = ['Hi NEGO Technologies, I would like to register for the '+dm.days+'-day digital marketing course ('+tsh(dm.price)+').', '',
+      'Name: ' + d.name.trim()];
+    if (d.business.trim()) lines.push('Business: ' + d.business.trim());
+    lines.push('What I sell: ' + d.product.trim());
+    if (d.page.trim()) lines.push('Page: ' + d.page.trim());
+    if (d.start) lines.push('Preferred start date: ' + d.start);
     if (d.notes.trim()) lines.push('', d.notes.trim());
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);

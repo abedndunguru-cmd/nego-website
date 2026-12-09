@@ -870,3 +870,56 @@ nav > .has-menu{display:flex}
   .ai-link{flex-wrap:wrap}
 }
 @media (min-width:761px) and (max-width:1000px){ .mod-grid{grid-template-columns:1fr 1fr} }
+
+/* ---------- Digital marketing course page ---------- */
+.dm-price{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:10px 18px;border-radius:99px;background:rgba(245,193,94,.14);border:1px solid rgba(245,193,94,.4);color:#ffe3a6}
+.dm-price b{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.dm-price span{font-weight:700;color:#fff}
+.dm-how{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.dm-how li{position:relative;background:#fff;border:1px solid #d3e1f3;border-radius:22px;padding:24px}
+.dm-how li:not(:last-child)::after{content:"";position:absolute;right:-14px;top:46px;width:10px;height:10px;border-top:2px solid #9fbbe2;border-right:2px solid #9fbbe2;transform:rotate(45deg);z-index:1}
+.dm-how .num{position:absolute;top:20px;right:22px;font-family:var(--serif);font-style:italic;font-size:30px;color:var(--gold);line-height:1}
+.dm-how h3{margin:14px 0 8px;font-size:18px;color:#102b51}
+.dm-how p{color:#475e7d;font-size:15px}
+.dm-example{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;background:#fff;border:1px solid #d3e1f3;border-radius:26px;padding:clamp(24px,4vw,44px)}
+.dm-ex-copy h2{margin:12px 0 12px;font-size:clamp(26px,3vw,34px);color:#102b51}
+.dm-ex-copy p{color:#3c5576}
+.dm-ex-calc{margin-top:14px;font-size:17px;color:#102b51 !important}
+.dm-ex-calc b{color:var(--blue)}
+.dm-example .muted{color:#5b7090;font-size:15px;margin-top:12px}
+.dm-example .small{font-size:13px;font-style:italic}
+.dm-funnel{display:flex;flex-direction:column;align-items:center;gap:10px}
+.fn{display:flex;justify-content:space-between;align-items:center;width:var(--w,100%);min-width:200px;padding:16px 20px;border-radius:16px;color:#fff;font-weight:600}
+.fn b{font-size:24px}
+.fn.spend{width:100%;background:#f2f7fe;color:#102b51;border:1px dashed #9fbbe2}
+.fn.f1{background:linear-gradient(135deg,#2b62c6,#1c4ea8)}
+.fn.f2{background:linear-gradient(135deg,#0c254c,#163e78)}
+.fn-res{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:6px}
+.fn-res div{background:#fff8e8;border:1px solid #f3dfb2;border-radius:16px;padding:14px;text-align:center}
+.fn-res b{display:block;font-size:24px;color:#7a4b00}
+.fn-res span{font-size:13px;color:#5a4410}
+.dm-days{list-style:none;padding:0;display:grid;gap:12px}
+.dm-days li{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid #d3e1f3;border-radius:20px;padding:16px 22px}
+.dm-days .day{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border-radius:16px;background:linear-gradient(160deg,#0c254c,#163e78);color:#fff;line-height:1}
+.dm-days .day small{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#c9daf1}
+.dm-days .day b{font-size:22px;margin-top:3px;color:var(--gold)}
+.dm-days .dtxt{display:grid;grid-template-columns:minmax(180px,.8fr) 1.6fr;gap:6px 24px;align-items:center;flex:1}
+.dm-days h3{font-size:17px;color:#102b51}
+.dm-days p{color:#475e7d;font-size:15px}
+.inc-grid.two{grid-template-columns:1fr 1fr}
+.dm-fee{margin-top:22px;color:#c9daf1;font-size:15px;max-width:820px}
+.dm-mini{display:inline-flex;flex-direction:column;margin-top:18px;padding:14px 18px;border-radius:16px;background:#fff8e8;border:1px solid #f3dfb2;color:#5a4410}
+.dm-mini b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#7a4b00}
+.dm-mini span{font-size:20px;font-weight:800;color:#102b51}
+#dm-form label{grid-column:auto}
+#dm-form label.full{grid-column:1/-1}
+@media (max-width:1000px){ .dm-how{grid-template-columns:1fr 1fr} .dm-how li::after{display:none} }
+@media (max-width:760px){
+  .dm-how,.dm-example,.inc-grid.two{grid-template-columns:1fr}
+  .dm-days li{align-items:flex-start;padding:16px}
+  .dm-days li > .why-ico{display:none}
+  .dm-days .dtxt{grid-template-columns:1fr}
+  .dm-price{flex-direction:column;align-items:flex-start;gap:2px;border-radius:16px}
+}
+.fn-res b{white-space:nowrap}
+@media (max-width:760px){ .fn-res b{font-size:20px} }

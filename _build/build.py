@@ -77,7 +77,7 @@ SERVICE_MENU = [
         ("Portraits & family", "/photography/portraits/")]),
     ("Websites & IT Services", "/websites/", "code", []),
     ("Social Media Management", "/social-media/", "social", []),
-    ("Digital Marketing", "/services/#digital-marketing", "marketing", []),
+    ("Digital Marketing", "/digital-marketing/", "marketing", []),
     ("AI Content & Training", "/ai/", "ai", []),
     ("Computer Training", "/training/", "training", []),
 ]
@@ -164,6 +164,7 @@ FOOTER = f"""<div class="site-end">
         <li><a href="/photography/">Photo and video packages</a></li>
         <li><a href="/websites/">Website packages</a></li>
         <li><a href="/social-media/">Social media packages</a></li>
+        <li><a href="/digital-marketing/">Digital marketing course</a></li>
         <li><a href="/ai/">AI content and training</a></li>
         <li><a href="/training/">Training</a></li>
         <li><a href="/about/">About</a></li>
@@ -724,6 +725,73 @@ AI = """<div class="mast mast-page">
 """
 
 
+DM = """<div class="mast mast-page">
+{HEADER}
+  <section class="wrap page-hero">
+    <div class="page-glow" aria-hidden="true"></div>
+    <p class="hero-line" data-text="dm.eyebrow">Practical training for business owners</p>
+    <h1 data-rich="dm.title">Digital marketing for your <em>business</em></h1>
+    <p data-text="dm.text">People see your products online, but how many ask for the price and end up buying?</p>
+    <div class="dm-price" id="dm-price"></div>
+    <div class="hero-actions"><a class="pill" href="#dm-start">Register</a><a class="ghost" href="#dm-schedule">See the 7 days</a></div>
+  </section>
+</div>
+
+<main id="main">
+<section class="wrap block">
+  <div class="sectionhead reveal"><h2>How digital marketing <em>works</em></h2><p id="dm-how-intro"></p></div>
+  <ol class="dm-how" id="dm-how"></ol>
+</section>
+
+<section class="wrap block">
+  <div class="dm-example reveal">
+    <div class="dm-ex-copy">
+      <span class="tag-soft">Learning example</span>
+      <h2 id="dm-ex-title">Example</h2>
+      <p id="dm-ex-text"></p>
+      <p class="dm-ex-calc" id="dm-ex-calc"></p>
+      <p class="muted" id="dm-ex-note"></p>
+      <p class="muted small" id="dm-ex-disc"></p>
+    </div>
+    <div class="dm-funnel" id="dm-funnel" aria-label="Example results"></div>
+  </div>
+</section>
+
+<section class="wrap block" id="dm-schedule">
+  <div class="sectionhead reveal"><h2>The course, day by <em>day</em></h2><p id="dm-sched-intro"></p></div>
+  <ol class="dm-days" id="dm-days"></ol>
+</section>
+
+<section class="sm-includes">
+  <div class="wrap block">
+    <div class="sectionhead light reveal"><h2>Why learn with <em>NEGO</em></h2></div>
+    <ul class="inc-grid two" id="dm-benefits"></ul>
+    <p class="dm-fee reveal" id="dm-fee"></p>
+  </div>
+</section>
+
+<section class="wrap block" id="dm-start">
+  <div class="book-panel sm-start reveal">
+    <div>
+      <h2>Register for the <em>course</em></h2>
+      <p class="note">Send your details and WhatsApp opens with your registration ready to send. We confirm the dates with you.</p>
+      <p class="dm-mini" id="dm-mini"></p>
+    </div>
+    <form id="dm-form">
+      <label>Your name<input name="name" maxlength="120" required></label>
+      <label>Business name<input name="business" maxlength="120"></label>
+      <label>What you sell<input name="product" maxlength="160" placeholder="Cakes, clothes, cosmetics, a service…" required></label>
+      <label>Preferred start date<input name="start" type="date"></label>
+      <label class="full">Instagram or Facebook page (optional)<input name="page" maxlength="200" placeholder="@yourbusiness"></label>
+      <label class="full">Your sales goal or questions<textarea name="notes" maxlength="1000"></textarea></label>
+      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+    </form>
+  </div>
+</section>
+</main>
+"""
+
+
 PHOTO = """<div class="mast mast-page">
 {HEADER}
   <section class="wrap page-hero">
@@ -980,6 +1048,9 @@ PAGES = [
     ("/ai/", "ai/index.html", "AI content and AI training in Tanzania | NEGO Technologies",
      "AI videos, product images and monthly business content, plus AI content creation courses in Dar es Salaam and online, with Standard, Elite and Premium prices.",
      AI, None),
+    ("/digital-marketing/", "digital-marketing/index.html", "Digital marketing course for businesses in Tanzania | NEGO Technologies",
+     "A practical 7-day digital marketing course for business owners: Instagram, Facebook, WhatsApp Business, Meta Ads and sales tracking. TSh 350,000 for the whole course.",
+     DM, None),
     ("/training/", "training/index.html", "Private computer training in Dar es Salaam | NEGO Technologies",
      "Private computer lessons with your own trainer: Microsoft Word, Excel, PowerPoint, computer basics, installing software and fixing common problems. Full Package and Office Applications prices.",
      TRAINING, None),
@@ -995,7 +1066,7 @@ PAGES = [
 def build():
     urls = []
     for path, file, title, desc, body, ph in PAGES:
-        active = "/services/" if path in ("/social-media/", "/websites/", "/ai/") or path.startswith("/photography/") else path
+        active = "/services/" if path in ("/social-media/", "/websites/", "/ai/", "/digital-marketing/") or path.startswith("/photography/") else path
         html = head(title, desc, path) + (schema() if path == "/" else "") + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
         if ph:
             body = body.replace("{PAGEHERO}", page_hero(*ph))
