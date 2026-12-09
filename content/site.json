@@ -1487,21 +1487,6 @@
       "linkLabel": "",
       "service": "Photography & Videography",
       "featured": false
-    },
-    {
-      "title": "Kioo Design Studio",
-      "category": "Web design",
-      "kind": "Studio concept",
-      "style": "web-mock",
-      "image": "",
-      "alt": "",
-      "description": "A design studio homepage concept with oversized type and a two-colour palette.",
-      "result": "",
-      "images": [],
-      "link": "",
-      "linkLabel": "",
-      "service": "Websites & IT Services",
-      "featured": false
     }
   ],
   "gallery": {
