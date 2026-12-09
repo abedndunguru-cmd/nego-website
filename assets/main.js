@@ -719,22 +719,22 @@ function renderAI(ai){
 function renderPhoto(ph){
   const corpGrid = $('#ph-corp-grid');
   if (!ph || !$('#ph-form')) return;
-  const kpi = (ic, b, t) => '<span>'+icon(ic)+'<b>'+esc(b)+'</b>'+esc(t)+'</span>';
+  const kpi = (ic, b, lab) => '<span>'+icon(ic)+'<b>'+esc(b)+'</b>'+esc(lab)+'</span>';
   const card = (p, inner) => '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">'+t('Most popular')+'</span>' : '')+inner+'</article>';
   const notes = (sel, arr) => html(sel, list(arr).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
   const choose = (cat, name, cover) => { $('#ph-cat').value = cat; $('#ph-package').value = name; if (cover) $('#ph-cover').value = cover; syncCat(); };
 
   // Corporate: price and items follow the coverage switch
   const corp = ph.corporate || {}, cpk = list(corp.packages).filter(p => p.name);
-  const coverName = {photos: 'Photos only', video: 'Video only', both: 'Photos and video'};
+  const coverName = {photos: t('Photos only'), video: t('Video only'), both: t('Photos and video')};
   let cover = 'both';
   function corpCards(){
     corpGrid.innerHTML = cpk.map(p => {
       const items = list(p.items).filter(i => i.kind === 'any' || cover === 'both' || (cover === 'photos' ? i.kind === 'photo' : i.kind === 'video'));
-      return card(p, '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('clock')+esc(p.hours)+' hours</span></div>'+
-        '<p class="amount"><small class="pre">'+esc(coverName[cover])+', from</small>'+esc(tsh(p[cover]))+'</p><p class="sub">One-day event in Dar es Salaam</p>'+
+      return card(p, '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('clock')+t('Up to {n} hours', {n: esc(bare(p.hours))})+'</span></div>'+
+        '<p class="amount"><small class="pre">'+t('{cover}, from', {cover: esc(coverName[cover])})+'</small>'+esc(tsh(p[cover]))+'</p><p class="sub">'+t('One-day event in Dar es Salaam')+'</p>'+
         '<p class="tagline">'+esc(p.tagline)+'</p>'+
-        '<div class="kpis">'+kpi('clock', String(p.hours).replace(/^Up to /i,''), 'hours')+(cover !== 'video' ? kpi('image', p.edited, 'edited photos') : kpi('reel', '1', 'highlight video'))+kpi('calendar', p.days, 'days to deliver')+'</div>'+
+        '<div class="kpis">'+kpi('clock', bare(p.hours), t('hours'))+(cover !== 'video' ? kpi('image', p.edited, t('edited photos')) : kpi('reel', '1', t('highlight video')))+kpi('calendar', p.days, t('days to deliver'))+'</div>'+
         '<ul class="ticks">'+items.map(i => '<li>'+esc(i.text)+'</li>').join('')+'</ul>'+
         '<a class="pill" href="#ph-start" data-cat="corporate" data-pick="'+esc(p.name)+'">'+t('Choose {name}', {name: esc(p.name)})+'</a>');
     }).join('');
@@ -748,28 +748,28 @@ function renderPhoto(ph){
   });
   corpCards();
   notes('#ph-corp-notes', corp.notes);
-  compareTable($('#ph-corp-table'), $('#ph-corp-tabs'), cpk, list(corp.compare).filter(r => r.label), p => (p.hours || '') + ' hours');
+  compareTable($('#ph-corp-table'), $('#ph-corp-tabs'), cpk, list(corp.compare).filter(r => r.label), p => t('Up to {n} hours', {n: bare(p.hours)}));
   }
 
   // Hub: one card per type of event
   const evs = DATA.events || {}, por0 = ph.portrait || {};
   const minOf = arr => { const v = arr.map(Number).filter(n => n > 0); return v.length ? Math.min(...v) : 0; };
   const hub = [
-    {name: 'Corporate events', href: '/photography/corporate/', img: corp.image || '/uploads/ahava-school.webp', from: minOf(cpk.map(p => p.photos)), sub: 'Conferences, trainings, launches', ic: 'team'},
-    {name: (evs.wedding || {}).label || 'Weddings', href: '/photography/weddings/', img: (evs.wedding || {}).image, from: minOf(list((evs.wedding || {}).packages).map(p => p.price)), sub: 'Photos, film, prints and albums', ic: 'camera'},
-    {name: (evs.sendoff || {}).label || 'Send-off', href: '/photography/send-off/', img: (evs.sendoff || {}).image, from: minOf(list((evs.sendoff || {}).packages).map(p => p.price)), sub: 'Photos, film, prints and albums', ic: 'camera'},
-    {name: 'Portraits & family', href: '/photography/portraits/', img: por0.image, from: minOf(list(por0.packages).map(p => p.price)), sub: 'Personal, graduation and family', ic: 'user'}];
+    {name: t('Corporate events'), href: '/photography/corporate/', img: corp.image || '/uploads/ahava-school.webp', from: minOf(cpk.map(p => p.photos)), sub: t('Conferences, trainings, launches'), ic: 'team'},
+    {name: (evs.wedding || {}).label || 'Weddings', href: '/photography/weddings/', img: (evs.wedding || {}).image, from: minOf(list((evs.wedding || {}).packages).map(p => p.price)), sub: t('Photos, film, prints and albums'), ic: 'camera'},
+    {name: (evs.sendoff || {}).label || 'Send-off', href: '/photography/send-off/', img: (evs.sendoff || {}).image, from: minOf(list((evs.sendoff || {}).packages).map(p => p.price)), sub: t('Photos, film, prints and albums'), ic: 'camera'},
+    {name: t('Portraits & family'), href: '/photography/portraits/', img: por0.image, from: minOf(list(por0.packages).map(p => p.price)), sub: t('Personal, graduation and family'), ic: 'user'}];
   const bundle = (evs.bundle || {}).discount;
   html('#ph-hub-grid', hub.map(h => '<a class="event-link hub reveal'+(h.img ? '' : ' noimg')+'" href="'+h.href+'">'+(h.img ? '<img src="'+esc(src(h.img))+'" alt="" loading="lazy">' : '<span class="hub-ico">'+icon(h.ic)+'</span>')+
-    '<span class="ev-shade"></span><span class="ev-copy"><small>'+esc(h.sub)+'</small><strong>'+esc(h.name)+'</strong>'+(h.from ? '<span>from '+esc(tsh(h.from))+'</span>' : '')+'<b class="text-link">See packages →</b></span></a>').join('') +
-    (bundle ? '<p class="bundle-chip reveal">'+icon('star')+'Wedding and send-off together: save '+esc(bundle)+'%</p>' : ''));
+    '<span class="ev-shade"></span><span class="ev-copy"><small>'+esc(h.sub)+'</small><strong>'+esc(h.name)+'</strong>'+(h.from ? '<span>'+t('from {price}', {price: esc(tsh(h.from))})+'</span>' : '')+'<b class="text-link">'+t('See packages →')+'</b></span></a>').join('') +
+    (bundle ? '<p class="bundle-chip reveal">'+icon('star')+t('Wedding and send-off together: save {n}%', {n: esc(bundle)})+'</p>' : ''));
 
   // Portraits
   const por = ph.portrait || {};
   html('#ph-por-grid', list(por.packages).filter(p => p.name).map(p =>
     '<article class="por-card reveal"><h3>'+esc(p.name)+'</h3><p class="amount">'+esc(tsh(p.price))+'</p>'+
-    '<ul><li>'+icon('clock')+esc(p.duration)+'</li><li>'+icon('team')+esc(p.people)+(String(p.people) === '1' ? ' person' : ' people')+'</li><li>'+icon('image')+esc(p.edited)+' edited photos</li><li>'+icon('user')+esc(p.outfits)+' outfit'+(+p.outfits === 1 ? '' : 's')+'</li></ul>'+
-    '<a class="pill small" href="#ph-start" data-pick="'+esc(p.name)+'">Choose</a></article>').join(''));
+    '<ul><li>'+icon('clock')+esc(p.duration)+'</li><li>'+icon('team')+t(String(p.people) === '1' ? '{n} person' : '{n} people', {n: esc(p.people)})+'</li><li>'+icon('image')+t('{n} edited photos', {n: esc(p.edited)})+'</li><li>'+icon('user')+t(+p.outfits === 1 ? '{n} outfit' : '{n} outfits', {n: esc(p.outfits)})+'</li></ul>'+
+    '<a class="pill small" href="#ph-start" data-pick="'+esc(p.name)+'">'+t('Choose')+'</a></article>').join(''));
   $$('#ph-por-grid [data-pick]').forEach(a => a.onclick = () => choose('portrait', a.dataset.pick));
   notes('#ph-por-notes', por.notes);
 
@@ -784,11 +784,11 @@ function renderPhoto(ph){
     html('#ph-example', '<p class="ex">'+esc(ex.title)+'</p>'+
       '<div class="eq"><span><small>'+esc(ex.base.label)+'</small><b>'+esc(tsh(ex.base.price))+'</b></span><i>+</i>'+
       (ex.add ? '<span><small>'+esc(ex.add.label)+'</small><b>'+esc(tsh(ex.add.price))+'</b></span><i>=</i>' : '')+
-      '<span class="tot"><small>Total from</small><b>'+esc(tsh(total))+'</b></span></div>'+
-      '<div class="pay-bar"><i class="p0" style="flex:1">Deposit '+esc(ex.deposit)+'%</i><i class="p1" style="flex:1">Balance</i></div>'+
-      '<div class="split"><span><b>'+esc(tsh(dep))+'</b> to confirm the date</span><span><b>'+esc(tsh(total - dep))+'</b> before final files</span></div>');
+      '<span class="tot"><small>'+t('Total from')+'</small><b>'+esc(tsh(total))+'</b></span></div>'+
+      '<div class="pay-bar"><i class="p0" style="flex:1">'+t('Deposit {n}%', {n: esc(ex.deposit)})+'</i><i class="p1" style="flex:1">'+t('Balance')+'</i></div>'+
+      '<div class="split"><span><b>'+esc(tsh(dep))+'</b> '+t('to confirm the date')+'</span><span><b>'+esc(tsh(total - dep))+'</b> '+t('before final files')+'</span></div>');
   }
-  html('#ph-terms', list(ph.terms).map(t => '<li class="reveal"><span class="why-ico">'+icon(t.icon)+'</span><span><strong>'+esc(t.title)+'</strong><span>'+esc(t.text)+'</span></span></li>').join(''));
+  html('#ph-terms', list(ph.terms).map(x => '<li class="reveal"><span class="why-ico">'+icon(x.icon)+'</span><span><strong>'+esc(x.title)+'</strong><span>'+esc(x.text)+'</span></span></li>').join(''));
 
   // Quote form
   const form = $('#ph-form');
@@ -799,11 +799,11 @@ function renderPhoto(ph){
   form.onsubmit = e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
-    const cat = {corporate: 'Corporate event', wedding: 'Wedding or celebration', portrait: 'Portrait, graduation or family'}[d.category];
-    const lines = ['Hi NEGO Technologies, I would like a quote for photography and video.', '', 'Event: ' + cat, 'Package: ' + d.package];
-    if (d.category === 'corporate') lines.push('Coverage: ' + coverName[d.coverage]);
-    if (d.date) lines.push('Date: ' + d.date);
-    if (d.venue.trim()) lines.push('Venue: ' + d.venue.trim());
+    const cat = {corporate: t('Corporate event'), wedding: t('Wedding or celebration'), portrait: t('Portrait, graduation or family')}[d.category];
+    const lines = [t('Hi NEGO Technologies, I would like a quote for photography and video.'), '', t('Event: {v}', {v: cat}), t('Package: {v}', {v: d.package})];
+    if (d.category === 'corporate') lines.push(t('Coverage: {v}', {v: coverName[d.coverage]}));
+    if (d.date) lines.push(t('Date: {v}', {v: d.date}));
+    if (d.venue.trim()) lines.push(t('Venue: {v}', {v: d.venue.trim()}));
     if (d.notes.trim()) lines.push('', d.notes.trim());
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);
@@ -817,11 +817,11 @@ function renderEvent(evs){
   const key = main.dataset.event, other = main.dataset.other;
   const ev = evs[key] || {}, ov = evs[other] || {};
   const pkgs = list(ev.packages).filter(p => p.name);
-  const kpi = (ic, b, t) => '<span>'+icon(ic)+'<b>'+esc(b)+'</b>'+esc(t)+'</span>';
+  const kpi = (ic, b, lab) => '<span>'+icon(ic)+'<b>'+esc(b)+'</b>'+esc(lab)+'</span>';
   html('#ev-grid', pkgs.map(p => '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">'+t('Most popular')+'</span>' : '')+
-    '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('team')+'Photo + video</span></div>'+
-    '<p class="amount"><small class="pre">'+t('from')+'</small>'+esc(tsh(p.price))+'</p><p class="sub">'+esc(ev.label)+', one event</p>'+
-    '<div class="kpis">'+kpi('clock', p.hours, 'hours')+kpi('image', p.photos, 'photos')+kpi('reel', p.film, 'highlight film')+'</div>'+
+    '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('team')+t('Photo + video')+'</span></div>'+
+    '<p class="amount"><small class="pre">'+t('from')+'</small>'+esc(tsh(p.price))+'</p><p class="sub">'+t('{label}, one event', {label: esc(ev.label)})+'</p>'+
+    '<div class="kpis">'+kpi('clock', p.hours, t('hours'))+kpi('image', p.photos, t('photos'))+kpi('reel', p.film, t('highlight film'))+'</div>'+
     '<ul class="ticks">'+list(p.items).map(i => '<li>'+esc(typeof i === 'string' ? i : i.text)+'</li>').join('')+'</ul>'+
     '<a class="pill" href="#ev-start" data-pick="'+esc(p.name)+'">'+t('Choose {name}', {name: esc(p.name)})+'</a></article>').join(''));
   $$('#ev-grid [data-pick]').forEach(a => a.onclick = () => { $('#ev-which').value = key; $('#ev-package').value = a.dataset.pick; syncDates(); });
@@ -839,21 +839,21 @@ function renderEvent(evs){
   html('#ev-bundle-grid', wp.map(w => { const so = sp.find(x => x.name === w.name); if (!so) return '';
     const total = (+w.price) + (+so.price), off = Math.round(total * disc / 100), price = total - off;
     return '<article class="bundle reveal'+(w.highlight ? ' hot' : '')+'"><h3>'+esc(w.name)+'</h3>'+
-      '<div class="b-row"><span>Wedding</span><b>'+esc(tsh(w.price))+'</b></div><div class="b-row"><span>Send-off</span><b>'+esc(tsh(so.price))+'</b></div>'+
-      '<div class="b-row strike"><span>Total</span><b>'+esc(tsh(total))+'</b></div><div class="b-row save"><span>'+disc+'% off</span><b>− '+esc(tsh(off))+'</b></div>'+
-      '<div class="b-total"><span>Both events</span><b>'+esc(tsh(price))+'</b></div>'+
-      '<p class="b-dep">'+dep+'% deposit: '+esc(tsh(Math.round(price * dep / 100)))+'</p>'+
-      '<a class="pill" href="#ev-start" data-both="'+esc(w.name)+'">Book both</a></article>'; }).join(''));
+      '<div class="b-row"><span>'+t('Wedding')+'</span><b>'+esc(tsh(w.price))+'</b></div><div class="b-row"><span>'+t('Send-off')+'</span><b>'+esc(tsh(so.price))+'</b></div>'+
+      '<div class="b-row strike"><span>'+t('Total')+'</span><b>'+esc(tsh(total))+'</b></div><div class="b-row save"><span>'+t('{n}% off', {n: disc})+'</span><b>− '+esc(tsh(off))+'</b></div>'+
+      '<div class="b-total"><span>'+t('Both events')+'</span><b>'+esc(tsh(price))+'</b></div>'+
+      '<p class="b-dep">'+t('{n}% deposit: {price}', {n: dep, price: esc(tsh(Math.round(price * dep / 100)))})+'</p>'+
+      '<a class="pill" href="#ev-start" data-both="'+esc(w.name)+'">'+t('Book both')+'</a></article>'; }).join(''));
   $$('[data-both]').forEach(a => a.onclick = () => { $('#ev-which').value = 'both'; $('#ev-package').value = a.dataset.both; syncDates(); });
-  html('#ev-terms', list(evs.terms).map(t => '<li class="reveal"><span class="why-ico">'+icon(t.icon)+'</span><span><strong>'+esc(t.title)+'</strong><span>'+esc(t.text)+'</span></span></li>').join(''));
+  html('#ev-terms', list(evs.terms).map(x => '<li class="reveal"><span class="why-ico">'+icon(x.icon)+'</span><span><strong>'+esc(x.title)+'</strong><span>'+esc(x.text)+'</span></span></li>').join(''));
 
   // Form
   const form = $('#ev-form'), which = $('#ev-which');
   which.value = key;
-  const label = {wedding: 'Wedding', sendoff: 'Send-off', both: 'Wedding and send-off'};
+  const label = {wedding: t('Wedding'), sendoff: t('Send-off'), both: t('Wedding and send-off')};
   function syncDates(){
     const v = which.value;
-    $('#ev-date1').firstChild.textContent = (v === 'sendoff' ? 'Send-off' : 'Wedding') + ' date';
+    $('#ev-date1').firstChild.textContent = v === 'sendoff' ? t('Send-off date') : t('Wedding date');
     $('#ev-date2').hidden = v !== 'both';
   }
   which.onchange = syncDates; syncDates();
@@ -861,10 +861,10 @@ function renderEvent(evs){
   form.onsubmit = e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
-    const lines = ['Hi NEGO Technologies, I would like to check your availability.', '', 'Event: ' + label[d.event], 'Package: ' + d.package, 'Names: ' + d.names.trim()];
-    if (d.date1) lines.push((d.event === 'sendoff' ? 'Send-off' : 'Wedding') + ' date: ' + d.date1);
-    if (d.event === 'both' && d.date2) lines.push('Send-off date: ' + d.date2);
-    if (d.venues.trim()) lines.push('Venues: ' + d.venues.trim());
+    const lines = [t('Hi NEGO Technologies, I would like to check your availability.'), '', t('Event: {v}', {v: label[d.event]}), t('Package: {v}', {v: d.package}), t('Names: {v}', {v: d.names.trim()})];
+    if (d.date1) lines.push((d.event === 'sendoff' ? t('Send-off date') : t('Wedding date')) + ': ' + d.date1);
+    if (d.event === 'both' && d.date2) lines.push(t('Send-off date') + ': ' + d.date2);
+    if (d.venues.trim()) lines.push(t('Venues: {v}', {v: d.venues.trim()}));
     if (d.notes.trim()) lines.push('', d.notes.trim());
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);

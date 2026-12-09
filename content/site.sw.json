@@ -1339,5 +1339,513 @@
       }
     ],
     "feeNote": "Ada ya TSh 350,000 inahusu siku zote saba za mafunzo. Unaweza kufanya zoezi la tangazo bila kulichapisha. Bajeti ya matangazo na usimamizi wa akaunti baada ya kozi ni gharama tofauti."
+  },
+  "photo": {
+    "title": "Picha na *video*",
+    "text": "Matukio ya makampuni, harusi, sherehe na picha binafsi, zinapigwa na kurekodiwa na timu moja Dar es Salaam.",
+    "corporate": {
+      "title": "Matukio ya *makampuni*",
+      "text": "Mikutano ya kampuni, makongamano, mafunzo, uzinduzi wa bidhaa, hafla za tuzo na matukio ya shule, taasisi na mashirika. Bei za kuanzia kwa tukio la siku moja Dar es Salaam.",
+      "packages": [
+        {
+          "tagline": "Kwa mkutano mfupi au uzinduzi. Tunapiga picha za ukumbi, logo za wadhamini, wazungumzaji, wageni na picha ya pamoja, kufuata ratiba.",
+          "items": [
+            {
+              "text": "Picha 80 zilizoeditiwa"
+            },
+            {
+              "text": "Picha 5 siku hiyohiyo"
+            },
+            {
+              "text": "Video fupi ya dakika 1–2"
+            },
+            {
+              "text": "Tunakabidhi ndani ya siku 5 za kazi"
+            }
+          ]
+        },
+        {
+          "tagline": "Kwa warsha au mafunzo ya nusu siku. Tunaongeza maoni ya washiriki kwenye video fupi na kuandaa video moja ya wima kwa mitandao ya kijamii.",
+          "items": [
+            {
+              "text": "Picha 180 zilizoeditiwa"
+            },
+            {
+              "text": "Picha 10 siku hiyohiyo"
+            },
+            {
+              "text": "Video fupi ya dakika 3–5"
+            },
+            {
+              "text": "Video 1 ya wima (sekunde 30–60)"
+            },
+            {
+              "text": "Hadi mahojiano mafupi 2"
+            },
+            {
+              "text": "Tunakabidhi ndani ya siku 7 za kazi"
+            }
+          ]
+        },
+        {
+          "tagline": "Kwa kongamano la siku nzima. Tunafuatilia ukumbi mkuu, maonyesho na mahojiano kulingana na ratiba. Vikao sambamba kwenye kumbi tofauti vinahitaji timu ya ziada.",
+          "items": [
+            {
+              "text": "Picha 300 zilizoeditiwa"
+            },
+            {
+              "text": "Picha 20 siku hiyohiyo"
+            },
+            {
+              "text": "Video fupi ya dakika 5–8"
+            },
+            {
+              "text": "Video 2 za wima (sekunde 30–60)"
+            },
+            {
+              "text": "Hadi mahojiano mafupi 4"
+            },
+            {
+              "text": "Tunakabidhi ndani ya siku 10 za kazi"
+            }
+          ]
+        }
+      ],
+      "compare": [
+        {
+          "icon": "clock",
+          "label": "Muda wa tukio",
+          "standard": "Hadi saa 3",
+          "elite": "Hadi saa 6",
+          "premium": "Hadi saa 10"
+        },
+        {
+          "icon": "camera",
+          "label": "Picha tu"
+        },
+        {
+          "icon": "reel",
+          "label": "Video tu"
+        },
+        {
+          "icon": "team",
+          "label": "Picha na video"
+        },
+        {
+          "icon": "image",
+          "label": "Picha zilizoeditiwa"
+        },
+        {
+          "icon": "meet",
+          "label": "Video fupi (highlight)",
+          "standard": "Dakika 1–2",
+          "elite": "Dakika 3–5",
+          "premium": "Dakika 5–8"
+        },
+        {
+          "icon": "story",
+          "label": "Video za wima (sek 30–60)",
+          "standard": "Hakuna"
+        },
+        {
+          "icon": "chat",
+          "label": "Mahojiano mafupi",
+          "standard": "Hakuna",
+          "elite": "Hadi 2",
+          "premium": "Hadi 4"
+        },
+        {
+          "icon": "check",
+          "label": "Picha siku hiyohiyo"
+        },
+        {
+          "icon": "calendar",
+          "label": "Kukabidhi",
+          "standard": "Siku 5 za kazi",
+          "elite": "Siku 7 za kazi",
+          "premium": "Siku 10 za kazi"
+        }
+      ],
+      "notes": [
+        "Chagua mstari mmoja wa bei. Picha tu inakupa picha peke yake. Video tu inajumuisha video fupi na vipengele vya video vya kiwango chako. Picha na video inajumuisha mpiga picha na mpiga video.",
+        "Mahojiano yanawekwa ndani ya video fupi. Hotuba nzima, mahojiano kama video tofauti na matangazo mubashara vinaagizwa peke yake."
+      ],
+      "alt": "Picha ya timu ya The Eagles Auditors, iliyopigwa na NEGO Technologies"
+    },
+    "wedding": {
+      "title": "Harusi na *send-off*",
+      "text": "Vifurushi viwili tofauti kwa siku ya harusi na send-off yako, kila kimoja na picha, filamu, prints na albamu. Weka oda ya vyote viwili pamoja upate punguzo la 5%."
+    },
+    "portrait": {
+      "title": "Picha binafsi, mahafali na *familia*",
+      "text": "Picha za mtu binafsi, picha za mahafali na vikao vya familia sehemu moja.",
+      "packages": [
+        {
+          "duration": "Dakika 30"
+        },
+        {
+          "duration": "Saa 1",
+          "people": "Hadi 4"
+        },
+        {
+          "duration": "Saa 2",
+          "people": "Hadi 8"
+        }
+      ],
+      "notes": [
+        "Vikao vinafanyika sehemu moja. Picha zinakabidhiwa ndani ya siku 5 za kazi. Kukodi studio, mapambo na make-up vinalipiwa peke yake. Kwa mahafali ya shule nzima, tumia bei za matukio ya makampuni."
+      ],
+      "alt": "Kikao cha picha za wapenzi kilichopigwa na NEGO Technologies"
+    },
+    "extrasIntro": "Ongeza huduma kulingana na ratiba yako na jinsi utakavyotumia picha au video. Tunathibitisha gharama zote kwa maandishi kabla ya kazi kuanza.",
+    "extras": [
+      {
+        "name": "Muda wa ziada",
+        "unit": "Saa 1 kwa kila mtaalamu"
+      },
+      {
+        "name": "Hotuba nzima",
+        "unit": "Kamera 1, hadi dakika 60, sauti na kuedit kwa msingi"
+      },
+      {
+        "name": "Mahojiano kama video tofauti",
+        "unit": "Video 1, hadi dakika 3"
+      },
+      {
+        "name": "Picha za haraka siku hiyohiyo",
+        "unit": "Picha 10 za ziada"
+      },
+      {
+        "name": "Video ya haraka siku hiyohiyo",
+        "unit": "Sekunde 30–60, editor wa ziada"
+      },
+      {
+        "name": "Video ya kampuni au taasisi",
+        "unit": "Dakika 2–3, sehemu 1, hadi saa 6 za kurekodi, mahojiano 2"
+      },
+      {
+        "name": "Marekebisho ya ziada",
+        "unit": "Raundi 1 ya kuedit"
+      }
+    ],
+    "extrasNote": "Drone, matangazo mubashara, kumbi za ziada, safari nje ya Dar es Salaam na malazi vinapewa bei kulingana na mahitaji yako. Kwa matukio ya siku kadhaa, tuma ratiba ya kila siku.",
+    "example": {
+      "title": "Mfano: kongamano",
+      "base": {
+        "label": "Elite picha na video, saa 6"
+      },
+      "add": {
+        "label": "Kurekodi hotuba nzima ya dakika 45"
+      }
+    },
+    "terms": [
+      {
+        "icon": "card",
+        "title": "Oda na malipo",
+        "text": "Amana ya 50% inathibitisha tarehe yako tukishakubaliana bei. Kiasi kilichobaki kinalipwa baada ya kuona sampuli na kabla hatujakabidhi mafaili ya mwisho."
+      },
+      {
+        "icon": "folder",
+        "title": "Kukabidhi",
+        "text": "Tunatuma picha za JPEG na video za Full HD MP4 kupitia link binafsi inayofanya kazi kwa siku 30. Mafaili ghafi hayajajumuishwa. Standard ina raundi 1 ya marekebisho; Elite na Premium zina 2. Tuma maoni yote pamoja ndani ya siku 3 za kazi."
+      },
+      {
+        "icon": "calendar",
+        "title": "Ratiba",
+        "text": "Muda unahesabiwa mfululizo kuanzia saa tuliyokubaliana. Tuma tarehe, ukumbi, ratiba, matukio muhimu na mahitaji yoyote ya faragha kabla ya tukio."
+      }
+    ]
+  },
+  "events": {
+    "wedding": {
+      "label": "Harusi",
+      "title": "Harusi yako, *imepigwa picha* na kurekodiwa",
+      "text": "Chagua saa za kutosha kwa maandalizi, ibada, picha za familia na sherehe. Tunapanga ratiba ya matukio muhimu pamoja nawe, kulingana na muda wa kifurushi chako.",
+      "packages": [
+        {
+          "film": "Dakika 2–3",
+          "items": [
+            "Picha 120 za kidijitali, 15 zenye retouch ya kina",
+            "Print 1 ya A3 kwenye fremu",
+            "Albamu 1 ya picha 50",
+            "Filamu kamili ya dakika 30–45",
+            "Reel 1 (sekunde 30–60)",
+            "Picha 5 ndani ya saa 24",
+            "Link binafsi ya kupakua",
+            "Tunakabidhi ndani ya siku 10 za kazi"
+          ]
+        },
+        {
+          "film": "Dakika 4–5",
+          "items": [
+            "Picha 220 za kidijitali, 30 zenye retouch ya kina",
+            "Prints 2 za A3 kwenye fremu",
+            "Photobook 1 ya A4, kurasa 20",
+            "Filamu kamili ya dakika 60–90",
+            "Reels 2 (sekunde 30–60)",
+            "Picha kabla ya harusi: saa 1, picha 10",
+            "Picha 10 ndani ya saa 24",
+            "Link na USB 1",
+            "Tunakabidhi ndani ya siku 15 za kazi"
+          ]
+        },
+        {
+          "film": "Dakika 6–8",
+          "items": [
+            "Picha 350 za kidijitali, 50 zenye retouch ya kina",
+            "Prints 4 kwenye fremu: mbili A2 na mbili A3",
+            "Photobook 1 ya A3, kurasa 30",
+            "Filamu kamili ya dakika 90–120",
+            "Reels 3 (sekunde 30–60)",
+            "Picha kabla ya harusi: saa 2, picha 20",
+            "Picha 20 ndani ya saa 24",
+            "Link na USB 2",
+            "Tunakabidhi ndani ya siku 20 za kazi"
+          ]
+        }
+      ],
+      "compare": [
+        {
+          "icon": "card",
+          "label": "Bei"
+        },
+        {
+          "icon": "clock",
+          "label": "Muda wa kazi",
+          "standard": "Hadi saa 5",
+          "elite": "Hadi saa 8",
+          "premium": "Hadi saa 12"
+        },
+        {
+          "icon": "image",
+          "label": "Picha za kidijitali"
+        },
+        {
+          "icon": "star",
+          "label": "Retouch ya kina",
+          "standard": "Picha 15",
+          "elite": "Picha 30",
+          "premium": "Picha 50"
+        },
+        {
+          "icon": "folder",
+          "label": "Prints kwenye fremu",
+          "standard": "1 A3",
+          "elite": "2 A3",
+          "premium": "4 (mbili A2, mbili A3)"
+        },
+        {
+          "icon": "post",
+          "label": "Albamu ya picha",
+          "standard": "Albamu 1, picha 50",
+          "elite": "Photobook 1 ya A4, kurasa 20",
+          "premium": "Photobook 1 ya A3, kurasa 30"
+        },
+        {
+          "icon": "meet",
+          "label": "Filamu kamili",
+          "standard": "Dakika 30–45",
+          "elite": "Dakika 60–90",
+          "premium": "Dakika 90–120"
+        },
+        {
+          "icon": "reel",
+          "label": "Filamu fupi (highlight)",
+          "standard": "Dakika 2–3",
+          "elite": "Dakika 4–5",
+          "premium": "Dakika 6–8"
+        },
+        {
+          "icon": "story",
+          "label": "Reels (sek 30–60)"
+        },
+        {
+          "icon": "camera",
+          "label": "Picha kabla ya harusi",
+          "standard": "Hakuna",
+          "elite": "Saa 1, picha 10",
+          "premium": "Saa 2, picha 20"
+        },
+        {
+          "icon": "check",
+          "label": "Picha ndani ya saa 24"
+        },
+        {
+          "icon": "device",
+          "label": "Kukabidhi mafaili",
+          "standard": "Link binafsi",
+          "elite": "Link na USB 1",
+          "premium": "Link na USB 2"
+        },
+        {
+          "icon": "calendar",
+          "label": "Muda wa kukabidhi",
+          "standard": "Siku 10 za kazi",
+          "elite": "Siku 15 za kazi",
+          "premium": "Siku 20 za kazi"
+        }
+      ],
+      "notes": [
+        "Tunarekebisha mwanga na rangi ya kila picha tunayokabidhi. Picha zenye retouch ya kina ni sehemu ya jumla hiyo. Kwa prints na albamu, unachagua picha unazozipenda kabla ya kuprint.",
+        "Picha za kabla ya harusi ni nyongeza juu ya jumla. Picha za ndani ya saa 24 ni sehemu ya jumla ya siku ya harusi. Filamu kamili inaundwa na matukio yaliyochaguliwa na kuhaririwa. Ukihitaji ibada nzima au hotuba nzima irekodiwe, tuambie kabla ya tukio.",
+        "Bei za kuanzia kwa tukio moja Dar es Salaam. Kila kifurushi kina angalau mpiga picha mmoja na mpiga video mmoja."
+      ]
+    },
+    "sendoff": {
+      "label": "Send-off",
+      "title": "Send-off yako, *imenaswa* kwa uzuri",
+      "text": "Tunapanga muda wa picha za bibi harusi, familia na marafiki, na matukio ya ukumbini: kuingia, nasaha, zawadi na kuwaaga wazazi.",
+      "packages": [
+        {
+          "film": "Dakika 1–2",
+          "items": [
+            "Picha 100 za kidijitali, 10 zenye retouch ya kina",
+            "Print 1 ya A4 kwenye fremu",
+            "Albamu ya kidijitali",
+            "Filamu kamili ya dakika 30–45",
+            "Reel 1 (sekunde 30–60)",
+            "Picha 5 ndani ya saa 24",
+            "Link binafsi ya kupakua",
+            "Tunakabidhi ndani ya siku 7 za kazi"
+          ]
+        },
+        {
+          "film": "Dakika 3–4",
+          "items": [
+            "Picha 160 za kidijitali, 20 zenye retouch ya kina",
+            "Print 1 ya A2 kwenye fremu",
+            "Photobook 1 ya A4, kurasa 20",
+            "Filamu kamili ya dakika 45–60",
+            "Reels 2 (sekunde 30–60)",
+            "Picha 10 ndani ya saa 24",
+            "Link na USB 1",
+            "Tunakabidhi ndani ya siku 10 za kazi"
+          ]
+        },
+        {
+          "film": "Dakika 4–5",
+          "items": [
+            "Picha 250 za kidijitali, 35 zenye retouch ya kina",
+            "Prints 3 kwenye fremu: moja A2 na mbili A3",
+            "Photobook 1 ya A3, kurasa 20",
+            "Filamu kamili ya dakika 60–90",
+            "Reels 3 (sekunde 30–60)",
+            "Picha 15 ndani ya saa 24",
+            "Link na USB 2",
+            "Tunakabidhi ndani ya siku 15 za kazi"
+          ]
+        }
+      ],
+      "compare": [
+        {
+          "icon": "card",
+          "label": "Bei"
+        },
+        {
+          "icon": "clock",
+          "label": "Muda wa kazi",
+          "standard": "Hadi saa 4",
+          "elite": "Hadi saa 6",
+          "premium": "Hadi saa 8"
+        },
+        {
+          "icon": "image",
+          "label": "Picha za kidijitali"
+        },
+        {
+          "icon": "star",
+          "label": "Retouch ya kina",
+          "standard": "Picha 10",
+          "elite": "Picha 20",
+          "premium": "Picha 35"
+        },
+        {
+          "icon": "folder",
+          "label": "Prints kwenye fremu",
+          "standard": "1 A4",
+          "elite": "1 A2",
+          "premium": "3 (moja A2, mbili A3)"
+        },
+        {
+          "icon": "post",
+          "label": "Albamu ya picha",
+          "standard": "Ya kidijitali tu",
+          "elite": "Photobook 1 ya A4, kurasa 20",
+          "premium": "Photobook 1 ya A3, kurasa 20"
+        },
+        {
+          "icon": "meet",
+          "label": "Filamu kamili",
+          "standard": "Dakika 30–45",
+          "elite": "Dakika 45–60",
+          "premium": "Dakika 60–90"
+        },
+        {
+          "icon": "reel",
+          "label": "Filamu fupi (highlight)",
+          "standard": "Dakika 1–2",
+          "elite": "Dakika 3–4",
+          "premium": "Dakika 4–5"
+        },
+        {
+          "icon": "story",
+          "label": "Reels (sek 30–60)"
+        },
+        {
+          "icon": "check",
+          "label": "Picha ndani ya saa 24"
+        },
+        {
+          "icon": "device",
+          "label": "Kukabidhi mafaili",
+          "standard": "Link binafsi",
+          "elite": "Link na USB 1",
+          "premium": "Link na USB 2"
+        },
+        {
+          "icon": "calendar",
+          "label": "Muda wa kukabidhi",
+          "standard": "Siku 7 za kazi",
+          "elite": "Siku 10 za kazi",
+          "premium": "Siku 15 za kazi"
+        }
+      ],
+      "notes": [
+        "Tunarekebisha mwanga na rangi ya kila picha tunayokabidhi. Picha zenye retouch ya kina ni sehemu ya jumla hiyo. Kwa prints na albamu, unachagua picha unazozipenda kabla ya kuprint.",
+        "Picha zinazotumwa ndani ya saa 24 ni sehemu ya jumla. Filamu kamili ni toleo lililohaririwa la tukio. Tuambie mapema kama unataka nasaha au hotuba ya mzazi irekodiwe nzima.",
+        "Bei za kuanzia kwa tukio moja Dar es Salaam. Kila kifurushi kina angalau mpiga picha mmoja na mpiga video mmoja."
+      ]
+    },
+    "bundle": {
+      "title": "Harusi na send-off *pamoja*",
+      "text": "Weka oda ya matukio yote mawili kwa kiwango kimoja upate punguzo la 5% kwenye bei za msingi. Kila siku inabaki na muda wake, picha, video na bidhaa kama zilivyoorodheshwa kwa kila tukio."
+    },
+    "prints": {
+      "title": "Ukubwa wa *prints*",
+      "text": "Kwa mfano, Elite kwa sherehe zote mbili inakupa prints tatu kwenye fremu: mbili A3 za harusi na moja A2 ya send-off, pamoja na photobooks mbili za A4."
+    },
+    "terms": [
+      {
+        "icon": "card",
+        "title": "Malipo",
+        "text": "Tunashikilia tarehe yako tukipokea amana ya 50% ya bei tuliyokubaliana. Kiasi kilichobaki kinalipwa baada ya kuona sampuli na kabla hatujakabidhi kazi ya mwisho. Kwa matukio mawili, kiasi kilichobaki kinagawanywa kwa kila tukio kulingana na bei yake baada ya punguzo."
+      },
+      {
+        "icon": "clock",
+        "title": "Muda na usafiri",
+        "text": "Saa za kazi zinahesabiwa mfululizo, ikiwemo kuhama kati ya maeneo. Muda wa ziada unaanzia TSh 150,000 kwa saa kwa timu ya watu wawili. Tunakubaliana gharama kabla ya kuongeza muda."
+      },
+      {
+        "icon": "folder",
+        "title": "Mafaili na kuprint",
+        "text": "Picha ni JPEG na video ni Full HD MP4. Link binafsi inapatikana kwa siku 30. Standard ina raundi 1 ya marekebisho ya video; Elite na Premium zina 2. Albamu na prints zinakuwa tayari ndani ya siku 10 za kazi baada ya kukubali picha na mpangilio."
+      },
+      {
+        "icon": "star",
+        "title": "Huduma za ziada",
+        "text": "Drone, skrini ukumbini, matangazo mubashara, studio, safari nje ya Dar es Salaam na malazi vinapewa bei peke yake. Mafaili ghafi hayajajumuishwa."
+      }
+    ],
+    "cta": "Tuma tarehe, kumbi, ratiba na kifurushi chako tuthibitishe kama timu inapatikana."
   }
 }

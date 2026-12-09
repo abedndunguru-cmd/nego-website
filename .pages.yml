@@ -1138,10 +1138,6 @@ content:
         label: Location
         type: string
         description: e.g. Dar es Salaam, Tanzania. Leave empty to hide
-      - name: hours
-        label: Working hours
-        type: string
-        description: e.g. Mon–Sat, 8:00–18:00. Leave empty to hide
       - name: payments
         label: Payment methods
         type: string
@@ -1194,6 +1190,414 @@ content:
             label: Design palette
           - value: studio
             label: Briefcase
+    - name: photo
+      label: Photography and videography page (prices)
+      type: object
+      fields:
+      - name: title
+        label: Page title
+        type: string
+      - name: text
+        label: Text under the title
+        type: text
+      - name: corporate
+        label: Corporate events
+        type: object
+        fields:
+        - name: image
+          label: Picha (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: title
+          label: Heading
+          type: string
+        - name: text
+          label: Text
+          type: text
+        - name: packages
+          label: Packages
+          type: object
+          list: true
+          fields:
+          - name: name
+            label: Package name
+            type: string
+          - name: tagline
+            label: Who it is for
+            type: text
+          - name: items
+            label: What is included
+            description: 'Type: photo items show for photos, video items for video, any shows always'
+            type: object
+            list: true
+            fields:
+            - name: text
+              label: Item
+              type: string
+        - name: compare
+          label: Comparison table rows
+          type: object
+          list: true
+          fields:
+          - name: label
+            label: Row name
+            type: string
+          - name: icon
+            label: Icon (usibadilishe, inaunganisha tafsiri)
+            type: select
+            options: &id003
+              values:
+              - clock
+              - camera
+              - reel
+              - team
+              - image
+              - meet
+              - story
+              - chat
+              - check
+              - calendar
+              - card
+              - folder
+              - user
+              - star
+              - pin
+          - name: standard
+            label: Standard
+            type: string
+          - name: elite
+            label: Elite
+            type: string
+          - name: premium
+            label: Premium
+            type: string
+        - name: notes
+          label: Notes
+          type: text
+          list: true
+      - name: wedding
+        label: Weddings and send-offs (overview on this page)
+        type: object
+        fields:
+        - name: title
+          label: Heading
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: portrait
+        label: Portraits, graduation and family
+        type: object
+        fields:
+        - name: image
+          label: Picha (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: title
+          label: Heading
+          type: string
+        - name: text
+          label: Text
+          type: text
+        - name: packages
+          label: Packages
+          type: object
+          list: true
+          fields:
+          - name: name
+            label: Package name
+            type: string
+          - name: duration
+            label: Duration
+            type: string
+          - name: people
+            label: Number of people
+            type: string
+        - name: notes
+          label: Notes
+          type: text
+          list: true
+      - name: extrasIntro
+        label: Text above extra services
+        type: text
+      - name: extras
+        label: Extra services
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Service
+          type: string
+        - name: unit
+          label: Unit
+          type: string
+      - name: extrasNote
+        label: Note under extra services
+        type: text
+      - name: example
+        label: Cost example
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: base
+          label: Package
+          type: object
+          fields:
+          - name: label
+            label: Label
+            type: string
+        - name: add
+          label: Added service
+          type: object
+          fields:
+          - name: label
+            label: Label
+            type: string
+      - name: terms
+        label: Booking and delivery
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: select
+          options: &id004
+            values:
+            - clock
+            - camera
+            - reel
+            - team
+            - image
+            - meet
+            - story
+            - chat
+            - check
+            - calendar
+            - card
+            - folder
+            - user
+            - star
+            - pin
+    - name: events
+      label: Wedding and send-off pages (prices)
+      type: object
+      fields:
+      - name: wedding
+        label: Wedding page
+        type: object
+        fields:
+        - name: label
+          label: Name
+          type: string
+        - name: title
+          label: Page title
+          type: string
+          description: Put *stars* around one word for gold italic
+        - name: text
+          label: Text under the title
+          type: text
+        - name: image
+          label: Picha (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: packages
+          label: Packages
+          type: object
+          list: true
+          fields:
+          - name: name
+            label: Package name
+            type: string
+            description: Keep Standard, Elite and Premium so the wedding + send-off bundle can match them
+          - name: film
+            label: Highlight film length
+            type: string
+          - name: items
+            label: What is included
+            type: string
+            list: true
+        - name: compare
+          label: Comparison table rows
+          type: object
+          list: true
+          fields:
+          - name: label
+            label: Row name
+            type: string
+          - name: icon
+            label: Icon (usibadilishe, inaunganisha tafsiri)
+            type: select
+            options: &id005
+              values:
+              - card
+              - clock
+              - image
+              - star
+              - folder
+              - post
+              - meet
+              - reel
+              - story
+              - camera
+              - check
+              - device
+              - calendar
+              - team
+          - name: standard
+            label: Standard
+            type: string
+          - name: elite
+            label: Elite
+            type: string
+          - name: premium
+            label: Premium
+            type: string
+        - name: notes
+          label: What you will receive
+          type: text
+          list: true
+      - name: sendoff
+        label: Send-off page
+        type: object
+        fields:
+        - name: label
+          label: Name
+          type: string
+        - name: title
+          label: Page title
+          type: string
+          description: Put *stars* around one word for gold italic
+        - name: text
+          label: Text under the title
+          type: text
+        - name: image
+          label: Picha (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: packages
+          label: Packages
+          type: object
+          list: true
+          fields:
+          - name: name
+            label: Package name
+            type: string
+            description: Keep Standard, Elite and Premium so the wedding + send-off bundle can match them
+          - name: film
+            label: Highlight film length
+            type: string
+          - name: items
+            label: What is included
+            type: string
+            list: true
+        - name: compare
+          label: Comparison table rows
+          type: object
+          list: true
+          fields:
+          - name: label
+            label: Row name
+            type: string
+          - name: icon
+            label: Icon (usibadilishe, inaunganisha tafsiri)
+            type: select
+            options: &id006
+              values:
+              - card
+              - clock
+              - image
+              - star
+              - folder
+              - post
+              - meet
+              - reel
+              - story
+              - camera
+              - check
+              - device
+              - calendar
+              - team
+          - name: standard
+            label: Standard
+            type: string
+          - name: elite
+            label: Elite
+            type: string
+          - name: premium
+            label: Premium
+            type: string
+        - name: notes
+          label: What you will receive
+          type: text
+          list: true
+      - name: bundle
+        label: Wedding and send-off together
+        type: object
+        fields:
+        - name: title
+          label: Heading
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: prints
+        label: Mounted print sizes
+        type: object
+        fields:
+        - name: title
+          label: Heading
+          type: string
+        - name: sizes
+          label: Sizes
+          type: object
+          list: true
+          fields:
+          - name: name
+            label: Size (A4, A3 or A2)
+            type: string
+          - name: size
+            label: Dimensions
+            type: string
+        - name: text
+          label: Example text
+          type: text
+      - name: terms
+        label: Booking and delivery
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: select
+          options: &id007
+            values:
+            - card
+            - clock
+            - image
+            - star
+            - folder
+            - post
+            - meet
+            - reel
+            - story
+            - camera
+            - check
+            - device
+            - calendar
+            - team
+      - name: cta
+        label: Text next to the booking form
+        type: text
     - name: social
       label: Social media management page (packages and prices)
       type: object
@@ -1243,7 +1647,7 @@ content:
         - name: icon
           label: Icon (usibadilishe, inaunganisha tafsiri)
           type: select
-          options: &id003
+          options: &id008
             values:
             - social
             - post
@@ -1305,7 +1709,7 @@ content:
         - name: icon
           label: Icon (usibadilishe, inaunganisha tafsiri)
           type: select
-          options: &id004
+          options: &id009
             values:
             - social
             - post
@@ -1885,7 +2289,7 @@ content:
         - name: icon
           label: Icon (usibadilishe, inaunganisha tafsiri)
           type: select
-          options: &id005
+          options: &id010
             values:
             - code
             - post
@@ -1936,7 +2340,7 @@ content:
         - name: icon
           label: Icon (usibadilishe, inaunganisha tafsiri)
           type: select
-          options: &id006
+          options: &id011
             values:
             - code
             - post
@@ -2033,13 +2437,6 @@ content:
         label: Category
         type: string
         description: e.g. Wedding photography
-      - name: kind
-        label: Project type
-        type: select
-        options: &id007
-          values:
-          - Client project
-          - Studio concept
       - name: image
         label: Picha (usibadilishe, inaunganisha tafsiri)
         type: string
@@ -2271,10 +2668,6 @@ content:
         label: Location
         type: string
         description: e.g. Dar es Salaam, Tanzania. Leave empty to hide
-      - name: hours
-        label: Working hours
-        type: string
-        description: e.g. Mon–Sat, 8:00–18:00. Leave empty to hide
       - name: payments
         label: Payment methods
         type: string
@@ -2310,6 +2703,337 @@ content:
         label: Icon (usibadilishe, inaunganisha tafsiri)
         type: select
         options: *id002
+    - name: photo
+      label: Photography and videography page (prices)
+      type: object
+      fields:
+      - name: title
+        label: Page title
+        type: string
+      - name: text
+        label: Text under the title
+        type: text
+      - name: corporate
+        label: Corporate events
+        type: object
+        fields:
+        - name: image
+          label: Picha (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: title
+          label: Heading
+          type: string
+        - name: text
+          label: Text
+          type: text
+        - name: packages
+          label: Packages
+          type: object
+          list: true
+          fields:
+          - name: name
+            label: Package name
+            type: string
+          - name: tagline
+            label: Who it is for
+            type: text
+          - name: items
+            label: What is included
+            description: 'Type: photo items show for photos, video items for video, any shows always'
+            type: object
+            list: true
+            fields:
+            - name: text
+              label: Item
+              type: string
+        - name: compare
+          label: Comparison table rows
+          type: object
+          list: true
+          fields:
+          - name: label
+            label: Row name
+            type: string
+          - name: icon
+            label: Icon (usibadilishe, inaunganisha tafsiri)
+            type: select
+            options: *id003
+          - name: standard
+            label: Standard
+            type: string
+          - name: elite
+            label: Elite
+            type: string
+          - name: premium
+            label: Premium
+            type: string
+        - name: notes
+          label: Notes
+          type: text
+          list: true
+      - name: wedding
+        label: Weddings and send-offs (overview on this page)
+        type: object
+        fields:
+        - name: title
+          label: Heading
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: portrait
+        label: Portraits, graduation and family
+        type: object
+        fields:
+        - name: image
+          label: Picha (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: title
+          label: Heading
+          type: string
+        - name: text
+          label: Text
+          type: text
+        - name: packages
+          label: Packages
+          type: object
+          list: true
+          fields:
+          - name: name
+            label: Package name
+            type: string
+          - name: duration
+            label: Duration
+            type: string
+          - name: people
+            label: Number of people
+            type: string
+        - name: notes
+          label: Notes
+          type: text
+          list: true
+      - name: extrasIntro
+        label: Text above extra services
+        type: text
+      - name: extras
+        label: Extra services
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Service
+          type: string
+        - name: unit
+          label: Unit
+          type: string
+      - name: extrasNote
+        label: Note under extra services
+        type: text
+      - name: example
+        label: Cost example
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: base
+          label: Package
+          type: object
+          fields:
+          - name: label
+            label: Label
+            type: string
+        - name: add
+          label: Added service
+          type: object
+          fields:
+          - name: label
+            label: Label
+            type: string
+      - name: terms
+        label: Booking and delivery
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: select
+          options: *id004
+    - name: events
+      label: Wedding and send-off pages (prices)
+      type: object
+      fields:
+      - name: wedding
+        label: Wedding page
+        type: object
+        fields:
+        - name: label
+          label: Name
+          type: string
+        - name: title
+          label: Page title
+          type: string
+          description: Put *stars* around one word for gold italic
+        - name: text
+          label: Text under the title
+          type: text
+        - name: image
+          label: Picha (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: packages
+          label: Packages
+          type: object
+          list: true
+          fields:
+          - name: name
+            label: Package name
+            type: string
+            description: Keep Standard, Elite and Premium so the wedding + send-off bundle can match them
+          - name: film
+            label: Highlight film length
+            type: string
+          - name: items
+            label: What is included
+            type: string
+            list: true
+        - name: compare
+          label: Comparison table rows
+          type: object
+          list: true
+          fields:
+          - name: label
+            label: Row name
+            type: string
+          - name: icon
+            label: Icon (usibadilishe, inaunganisha tafsiri)
+            type: select
+            options: *id005
+          - name: standard
+            label: Standard
+            type: string
+          - name: elite
+            label: Elite
+            type: string
+          - name: premium
+            label: Premium
+            type: string
+        - name: notes
+          label: What you will receive
+          type: text
+          list: true
+      - name: sendoff
+        label: Send-off page
+        type: object
+        fields:
+        - name: label
+          label: Name
+          type: string
+        - name: title
+          label: Page title
+          type: string
+          description: Put *stars* around one word for gold italic
+        - name: text
+          label: Text under the title
+          type: text
+        - name: image
+          label: Picha (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: packages
+          label: Packages
+          type: object
+          list: true
+          fields:
+          - name: name
+            label: Package name
+            type: string
+            description: Keep Standard, Elite and Premium so the wedding + send-off bundle can match them
+          - name: film
+            label: Highlight film length
+            type: string
+          - name: items
+            label: What is included
+            type: string
+            list: true
+        - name: compare
+          label: Comparison table rows
+          type: object
+          list: true
+          fields:
+          - name: label
+            label: Row name
+            type: string
+          - name: icon
+            label: Icon (usibadilishe, inaunganisha tafsiri)
+            type: select
+            options: *id006
+          - name: standard
+            label: Standard
+            type: string
+          - name: elite
+            label: Elite
+            type: string
+          - name: premium
+            label: Premium
+            type: string
+        - name: notes
+          label: What you will receive
+          type: text
+          list: true
+      - name: bundle
+        label: Wedding and send-off together
+        type: object
+        fields:
+        - name: title
+          label: Heading
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: prints
+        label: Mounted print sizes
+        type: object
+        fields:
+        - name: title
+          label: Heading
+          type: string
+        - name: sizes
+          label: Sizes
+          type: object
+          list: true
+          fields:
+          - name: name
+            label: Size (A4, A3 or A2)
+            type: string
+          - name: size
+            label: Dimensions
+            type: string
+        - name: text
+          label: Example text
+          type: text
+      - name: terms
+        label: Booking and delivery
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: select
+          options: *id007
+      - name: cta
+        label: Text next to the booking form
+        type: text
     - name: social
       label: Social media management page (packages and prices)
       type: object
@@ -2359,7 +3083,7 @@ content:
         - name: icon
           label: Icon (usibadilishe, inaunganisha tafsiri)
           type: select
-          options: *id003
+          options: *id008
         - name: standard
           label: Standard
           type: string
@@ -2395,7 +3119,7 @@ content:
         - name: icon
           label: Icon (usibadilishe, inaunganisha tafsiri)
           type: select
-          options: *id004
+          options: *id009
       - name: stepsIntro
         label: Text above the steps
         type: text
@@ -2949,7 +3673,7 @@ content:
         - name: icon
           label: Icon (usibadilishe, inaunganisha tafsiri)
           type: select
-          options: *id005
+          options: *id010
         - name: standard
           label: Standard
           type: string
@@ -2976,7 +3700,7 @@ content:
         - name: icon
           label: Icon (usibadilishe, inaunganisha tafsiri)
           type: select
-          options: *id006
+          options: *id011
       - name: handover
         label: What you receive
         type: text
@@ -3049,10 +3773,6 @@ content:
         label: Category
         type: string
         description: e.g. Wedding photography
-      - name: kind
-        label: Project type
-        type: select
-        options: *id007
       - name: image
         label: Picha (usibadilishe, inaunganisha tafsiri)
         type: string

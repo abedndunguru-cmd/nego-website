@@ -1339,5 +1339,513 @@
       }
     ],
     "feeNote": "Le tarif de 350 000 TSh couvre les sept jours de formation. Vous pouvez faire l’exercice publicitaire sans le publier. Le budget publicitaire et la gestion des comptes après la formation sont des coûts séparés."
+  },
+  "photo": {
+    "title": "Photographie et *vidéographie*",
+    "text": "Événements d’entreprise, mariages, fêtes et portraits, photographiés et filmés par une seule équipe à Dar es Salaam.",
+    "corporate": {
+      "title": "Événements *d’entreprise*",
+      "text": "Réunions, conférences, formations, lancements de produits, remises de prix et événements d’écoles, d’institutions et d’organisations. Prix de départ pour un événement d’une journée à Dar es Salaam.",
+      "packages": [
+        {
+          "tagline": "Pour une courte réunion ou un lancement. Nous photographions le lieu, les logos des sponsors, les intervenants, les invités et une photo de groupe, selon le programme.",
+          "items": [
+            {
+              "text": "80 photos retouchées"
+            },
+            {
+              "text": "5 photos le jour même"
+            },
+            {
+              "text": "Vidéo résumé de 1 à 2 minutes"
+            },
+            {
+              "text": "Livraison sous 5 jours ouvrés"
+            }
+          ]
+        },
+        {
+          "tagline": "Pour un atelier ou une formation d’une demi-journée. Nous ajoutons les témoignages des participants à la vidéo résumé et préparons une vidéo verticale pour les réseaux sociaux.",
+          "items": [
+            {
+              "text": "180 photos retouchées"
+            },
+            {
+              "text": "10 photos le jour même"
+            },
+            {
+              "text": "Vidéo résumé de 3 à 5 minutes"
+            },
+            {
+              "text": "1 vidéo verticale (30 à 60 secondes)"
+            },
+            {
+              "text": "Jusqu’à 2 courtes interviews"
+            },
+            {
+              "text": "Livraison sous 7 jours ouvrés"
+            }
+          ]
+        },
+        {
+          "tagline": "Pour une conférence d’une journée entière. Nous suivons la salle principale, les expositions et les interviews selon le programme. Les sessions parallèles dans d’autres salles nécessitent une équipe supplémentaire.",
+          "items": [
+            {
+              "text": "300 photos retouchées"
+            },
+            {
+              "text": "20 photos le jour même"
+            },
+            {
+              "text": "Vidéo résumé de 5 à 8 minutes"
+            },
+            {
+              "text": "2 vidéos verticales (30 à 60 secondes)"
+            },
+            {
+              "text": "Jusqu’à 4 courtes interviews"
+            },
+            {
+              "text": "Livraison sous 10 jours ouvrés"
+            }
+          ]
+        }
+      ],
+      "compare": [
+        {
+          "icon": "clock",
+          "label": "Durée de l’événement",
+          "standard": "Jusqu’à 3 heures",
+          "elite": "Jusqu’à 6 heures",
+          "premium": "Jusqu’à 10 heures"
+        },
+        {
+          "icon": "camera",
+          "label": "Photos uniquement"
+        },
+        {
+          "icon": "reel",
+          "label": "Vidéo uniquement"
+        },
+        {
+          "icon": "team",
+          "label": "Photos et vidéo"
+        },
+        {
+          "icon": "image",
+          "label": "Photos retouchées"
+        },
+        {
+          "icon": "meet",
+          "label": "Vidéo résumé",
+          "standard": "1 à 2 minutes",
+          "elite": "3 à 5 minutes",
+          "premium": "5 à 8 minutes"
+        },
+        {
+          "icon": "story",
+          "label": "Vidéos verticales (30–60 s)",
+          "standard": "Aucun"
+        },
+        {
+          "icon": "chat",
+          "label": "Courtes interviews",
+          "standard": "Aucun",
+          "elite": "Jusqu’à 2",
+          "premium": "Jusqu’à 4"
+        },
+        {
+          "icon": "check",
+          "label": "Photos le jour même"
+        },
+        {
+          "icon": "calendar",
+          "label": "Livraison",
+          "standard": "5 jours ouvrés",
+          "elite": "7 jours ouvrés",
+          "premium": "10 jours ouvrés"
+        }
+      ],
+      "notes": [
+        "Choisissez une ligne de prix. Photos uniquement vous donne seulement les photos. Vidéo uniquement comprend la vidéo résumé et les éléments vidéo de votre niveau. Photos et vidéo comprend un photographe et un vidéaste.",
+        "Les interviews sont intégrées à la vidéo résumé. Les discours complets, les interviews en vidéos séparées et la diffusion en direct sont commandés séparément."
+      ],
+      "alt": "Portrait d’équipe chez The Eagles Auditors, photographié par NEGO Technologies"
+    },
+    "wedding": {
+      "title": "Mariages et *send-off*",
+      "text": "Deux formules distinctes pour votre jour de mariage et votre send-off, chacune avec photos, film, tirages et albums. Réservez les deux ensemble et économisez 5 %."
+    },
+    "portrait": {
+      "title": "Portraits, diplômes et *famille*",
+      "text": "Photos personnelles, portraits de remise de diplôme et séances en famille, en un seul lieu.",
+      "packages": [
+        {
+          "duration": "30 minutes"
+        },
+        {
+          "duration": "1 heure",
+          "people": "Jusqu’à 4"
+        },
+        {
+          "duration": "2 heures",
+          "people": "Jusqu’à 8"
+        }
+      ],
+      "notes": [
+        "Les séances ont lieu en un seul endroit. Les photos sont livrées sous 5 jours ouvrés. La location de studio, la décoration et le maquillage sont payés à part. Pour la remise de diplômes de toute une école, utilisez les prix des événements d’entreprise."
+      ],
+      "alt": "Séance photo de couple réalisée par NEGO Technologies"
+    },
+    "extrasIntro": "Ajoutez des services selon votre programme et l’usage que vous ferez des photos ou de la vidéo. Nous confirmons tous les coûts par écrit avant de commencer.",
+    "extras": [
+      {
+        "name": "Temps supplémentaire",
+        "unit": "1 heure par professionnel"
+      },
+      {
+        "name": "Discours complet",
+        "unit": "1 caméra, jusqu’à 60 minutes, son et montage simple"
+      },
+      {
+        "name": "Interview en vidéo séparée",
+        "unit": "1 vidéo, jusqu’à 3 minutes"
+      },
+      {
+        "name": "Photos rapides le jour même",
+        "unit": "10 photos supplémentaires"
+      },
+      {
+        "name": "Vidéo rapide le jour même",
+        "unit": "30 à 60 secondes, monteur supplémentaire"
+      },
+      {
+        "name": "Vidéo d’entreprise ou d’institution",
+        "unit": "2 à 3 minutes, 1 lieu, jusqu’à 6 heures de tournage, 2 interviews"
+      },
+      {
+        "name": "Modification supplémentaire",
+        "unit": "1 série de montage"
+      }
+    ],
+    "extrasNote": "Drone, diffusion en direct, salles supplémentaires, déplacements hors de Dar es Salaam et hébergement sont chiffrés selon vos besoins. Pour les événements sur plusieurs jours, envoyez le programme de chaque jour.",
+    "example": {
+      "title": "Exemple : une conférence",
+      "base": {
+        "label": "Elite photos et vidéo, 6 heures"
+      },
+      "add": {
+        "label": "Enregistrement d’un discours complet de 45 minutes"
+      }
+    },
+    "terms": [
+      {
+        "icon": "card",
+        "title": "Réservation et paiement",
+        "text": "Un acompte de 50 % confirme votre date une fois le prix convenu. Le solde est payé après avoir vu un aperçu et avant la remise des fichiers finaux."
+      },
+      {
+        "icon": "folder",
+        "title": "Livraison",
+        "text": "Nous envoyons les photos en JPEG et les vidéos en MP4 Full HD via un lien privé valable 30 jours. Les fichiers bruts ne sont pas inclus. Standard comprend 1 série de modifications ; Elite et Premium en comprennent 2. Envoyez tous vos retours ensemble sous 3 jours ouvrés."
+      },
+      {
+        "icon": "calendar",
+        "title": "Horaires",
+        "text": "Le temps est compté en continu à partir de l’heure de début convenue. Envoyez la date, le lieu, le programme, les moments clés et vos exigences de confidentialité avant l’événement."
+      }
+    ]
+  },
+  "events": {
+    "wedding": {
+      "label": "Mariages",
+      "title": "Votre mariage, *photographié* et filmé",
+      "text": "Prévoyez assez d’heures pour les préparatifs, la cérémonie, les photos de famille et la réception. Nous planifions avec vous les moments clés selon la durée de votre formule.",
+      "packages": [
+        {
+          "film": "2–3 min",
+          "items": [
+            "120 photos numériques, dont 15 avec retouche détaillée",
+            "1 tirage A3 monté",
+            "1 album de 50 photos",
+            "Film complet de 30 à 45 minutes",
+            "1 Reel (30 à 60 secondes)",
+            "5 photos sous 24 heures",
+            "Lien de téléchargement privé",
+            "Livraison sous 10 jours ouvrés"
+          ]
+        },
+        {
+          "film": "4–5 min",
+          "items": [
+            "220 photos numériques, dont 30 avec retouche détaillée",
+            "2 tirages A3 montés",
+            "1 livre photo A4 de 20 pages",
+            "Film complet de 60 à 90 minutes",
+            "2 Reels (30 à 60 secondes)",
+            "Séance avant le mariage : 1 heure, 10 photos",
+            "10 photos sous 24 heures",
+            "Lien et 1 clé USB",
+            "Livraison sous 15 jours ouvrés"
+          ]
+        },
+        {
+          "film": "6–8 min",
+          "items": [
+            "350 photos numériques, dont 50 avec retouche détaillée",
+            "4 tirages montés : deux A2 et deux A3",
+            "1 livre photo A3 de 30 pages",
+            "Film complet de 90 à 120 minutes",
+            "3 Reels (30 à 60 secondes)",
+            "Séance avant le mariage : 2 heures, 20 photos",
+            "20 photos sous 24 heures",
+            "Lien et 2 clés USB",
+            "Livraison sous 20 jours ouvrés"
+          ]
+        }
+      ],
+      "compare": [
+        {
+          "icon": "card",
+          "label": "Prix"
+        },
+        {
+          "icon": "clock",
+          "label": "Temps de travail",
+          "standard": "Jusqu’à 5 heures",
+          "elite": "Jusqu’à 8 heures",
+          "premium": "Jusqu’à 12 heures"
+        },
+        {
+          "icon": "image",
+          "label": "Photos numériques"
+        },
+        {
+          "icon": "star",
+          "label": "Retouche détaillée",
+          "standard": "15 photos",
+          "elite": "30 photos",
+          "premium": "50 photos"
+        },
+        {
+          "icon": "folder",
+          "label": "Tirages montés",
+          "standard": "1 A3",
+          "elite": "2 A3",
+          "premium": "4 (deux A2, deux A3)"
+        },
+        {
+          "icon": "post",
+          "label": "Album photo",
+          "standard": "1 album, 50 photos",
+          "elite": "1 livre photo A4, 20 pages",
+          "premium": "1 livre photo A3, 30 pages"
+        },
+        {
+          "icon": "meet",
+          "label": "Film complet",
+          "standard": "30 à 45 minutes",
+          "elite": "60 à 90 minutes",
+          "premium": "90 à 120 minutes"
+        },
+        {
+          "icon": "reel",
+          "label": "Film résumé",
+          "standard": "2 à 3 minutes",
+          "elite": "4 à 5 minutes",
+          "premium": "6 à 8 minutes"
+        },
+        {
+          "icon": "story",
+          "label": "Reels (30–60 s)"
+        },
+        {
+          "icon": "camera",
+          "label": "Séance avant le mariage",
+          "standard": "Aucun",
+          "elite": "1 heure, 10 photos",
+          "premium": "2 heures, 20 photos"
+        },
+        {
+          "icon": "check",
+          "label": "Photos sous 24 heures"
+        },
+        {
+          "icon": "device",
+          "label": "Remise des fichiers",
+          "standard": "Lien privé",
+          "elite": "Lien et 1 clé USB",
+          "premium": "Lien et 2 clés USB"
+        },
+        {
+          "icon": "calendar",
+          "label": "Délai de livraison",
+          "standard": "10 jours ouvrés",
+          "elite": "15 jours ouvrés",
+          "premium": "20 jours ouvrés"
+        }
+      ],
+      "notes": [
+        "Nous corrigeons la lumière et les couleurs de chaque photo livrée. Les photos avec retouche détaillée font partie de ce total. Pour les tirages et albums, vous choisissez vos photos préférées avant l’impression.",
+        "Les photos d’avant-mariage s’ajoutent au total. Les photos sous 24 heures font partie du total du jour J. Le film complet est composé de moments choisis et montés. Si vous souhaitez la cérémonie entière ou un discours complet, dites-le-nous avant l’événement.",
+        "Prix de départ pour un événement à Dar es Salaam. Chaque formule comprend au moins un photographe et un vidéaste."
+      ]
+    },
+    "sendoff": {
+      "label": "Send-off",
+      "title": "Votre send-off, *magnifiquement* capturé",
+      "text": "Nous prévoyons du temps pour les photos de la mariée, de la famille et des amis, et pour les moments dans la salle : l’entrée, les conseils, les cadeaux et les adieux aux parents.",
+      "packages": [
+        {
+          "film": "1–2 min",
+          "items": [
+            "100 photos numériques, dont 10 avec retouche détaillée",
+            "1 tirage A4 monté",
+            "Album numérique",
+            "Film complet de 30 à 45 minutes",
+            "1 Reel (30 à 60 secondes)",
+            "5 photos sous 24 heures",
+            "Lien de téléchargement privé",
+            "Livraison sous 7 jours ouvrés"
+          ]
+        },
+        {
+          "film": "3–4 min",
+          "items": [
+            "160 photos numériques, dont 20 avec retouche détaillée",
+            "1 tirage A2 monté",
+            "1 livre photo A4 de 20 pages",
+            "Film complet de 45 à 60 minutes",
+            "2 Reels (30 à 60 secondes)",
+            "10 photos sous 24 heures",
+            "Lien et 1 clé USB",
+            "Livraison sous 10 jours ouvrés"
+          ]
+        },
+        {
+          "film": "4–5 min",
+          "items": [
+            "250 photos numériques, dont 35 avec retouche détaillée",
+            "3 tirages montés : un A2 et deux A3",
+            "1 livre photo A3 de 20 pages",
+            "Film complet de 60 à 90 minutes",
+            "3 Reels (30 à 60 secondes)",
+            "15 photos sous 24 heures",
+            "Lien et 2 clés USB",
+            "Livraison sous 15 jours ouvrés"
+          ]
+        }
+      ],
+      "compare": [
+        {
+          "icon": "card",
+          "label": "Prix"
+        },
+        {
+          "icon": "clock",
+          "label": "Temps de travail",
+          "standard": "Jusqu’à 4 heures",
+          "elite": "Jusqu’à 6 heures",
+          "premium": "Jusqu’à 8 heures"
+        },
+        {
+          "icon": "image",
+          "label": "Photos numériques"
+        },
+        {
+          "icon": "star",
+          "label": "Retouche détaillée",
+          "standard": "10 photos",
+          "elite": "20 photos",
+          "premium": "35 photos"
+        },
+        {
+          "icon": "folder",
+          "label": "Tirages montés",
+          "standard": "1 A4",
+          "elite": "1 A2",
+          "premium": "3 (un A2, deux A3)"
+        },
+        {
+          "icon": "post",
+          "label": "Album photo",
+          "standard": "Numérique uniquement",
+          "elite": "1 livre photo A4, 20 pages",
+          "premium": "1 livre photo A3, 20 pages"
+        },
+        {
+          "icon": "meet",
+          "label": "Film complet",
+          "standard": "30 à 45 minutes",
+          "elite": "45 à 60 minutes",
+          "premium": "60 à 90 minutes"
+        },
+        {
+          "icon": "reel",
+          "label": "Film résumé",
+          "standard": "1 à 2 minutes",
+          "elite": "3 à 4 minutes",
+          "premium": "4 à 5 minutes"
+        },
+        {
+          "icon": "story",
+          "label": "Reels (30–60 s)"
+        },
+        {
+          "icon": "check",
+          "label": "Photos sous 24 heures"
+        },
+        {
+          "icon": "device",
+          "label": "Remise des fichiers",
+          "standard": "Lien privé",
+          "elite": "Lien et 1 clé USB",
+          "premium": "Lien et 2 clés USB"
+        },
+        {
+          "icon": "calendar",
+          "label": "Délai de livraison",
+          "standard": "7 jours ouvrés",
+          "elite": "10 jours ouvrés",
+          "premium": "15 jours ouvrés"
+        }
+      ],
+      "notes": [
+        "Nous corrigeons la lumière et les couleurs de chaque photo livrée. Les photos avec retouche détaillée font partie de ce total. Pour les tirages et albums, vous choisissez vos photos préférées avant l’impression.",
+        "Les photos envoyées sous 24 heures font partie du total. Le film complet est une version montée de l’événement. Prévenez-nous tôt si vous voulez que les conseils ou le discours d’un parent soient enregistrés en entier.",
+        "Prix de départ pour un événement à Dar es Salaam. Chaque formule comprend au moins un photographe et un vidéaste."
+      ]
+    },
+    "bundle": {
+      "title": "Mariage et send-off *ensemble*",
+      "text": "Réservez les deux événements au même niveau et bénéficiez de 5 % de remise sur les prix de base. Chaque journée garde sa durée, ses photos, sa vidéo et ses produits tels que décrits."
+    },
+    "prints": {
+      "title": "Formats des *tirages*",
+      "text": "Par exemple, Elite pour les deux célébrations vous donne trois tirages montés au total : deux A3 pour le mariage et un A2 pour le send-off, plus deux livres photo A4."
+    },
+    "terms": [
+      {
+        "icon": "card",
+        "title": "Paiement",
+        "text": "Nous bloquons votre date dès réception d’un acompte de 50 % du prix convenu. Le solde est payé après avoir vu un aperçu et avant la remise du travail final. Pour deux événements, le solde est réparti selon le prix de chacun après remise."
+      },
+      {
+        "icon": "clock",
+        "title": "Temps et déplacements",
+        "text": "Les heures de travail sont continues, déplacements entre lieux compris. Le temps supplémentaire commence à 150 000 TSh de l’heure pour une équipe de deux. Nous convenons du coût avant d’ajouter du temps."
+      },
+      {
+        "icon": "folder",
+        "title": "Fichiers et impression",
+        "text": "Les photos sont en JPEG et les vidéos en MP4 Full HD. Le lien privé est disponible 30 jours. Standard comprend 1 série de modifications vidéo ; Elite et Premium en comprennent 2. Albums et tirages sont prêts sous 10 jours ouvrés après validation des photos et de la mise en page."
+      },
+      {
+        "icon": "star",
+        "title": "Services supplémentaires",
+        "text": "Drone, écrans dans la salle, diffusion en direct, studio, déplacements hors de Dar es Salaam et hébergement sont chiffrés à part. Les fichiers bruts ne sont pas inclus."
+      }
+    ],
+    "cta": "Envoyez votre date, vos lieux, votre programme et votre formule pour vérifier la disponibilité de l’équipe."
   }
 }
