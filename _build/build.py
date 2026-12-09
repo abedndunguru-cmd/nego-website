@@ -112,6 +112,7 @@ FOOTER = f"""<div class="site-end">
       <ul class="foot-links">
         <li><a href="/services/">Services</a></li>
         <li><a href="/work/">Work</a></li>
+        <li><a href="/websites/">Website packages</a></li>
         <li><a href="/social-media/">Social media packages</a></li>
         <li><a href="/training/">Training</a></li>
         <li><a href="/about/">About</a></li>
@@ -432,6 +433,93 @@ SOCIAL = """<div class="mast mast-page">
 </main>
 """
 
+
+WEB = """<div class="mast mast-page">
+{HEADER}
+  <section class="wrap page-hero">
+    <div class="page-glow" aria-hidden="true"></div>
+    <p class="hero-line">Website design and development</p>
+    <h1 data-rich="web.title">Website design and <em>development</em></h1>
+    <p data-text="web.text">Choose a website based on what you want visitors to do when they arrive: read about your services, ask for a price or order products online.</p>
+    <div class="hero-actions"><a class="pill" href="#wb-packages">See packages</a><a class="ghost" href="#wb-start">Ask for a quote</a></div>
+  </section>
+</div>
+
+<main id="main">
+<section class="wrap block" id="wb-packages">
+  <div class="sectionhead reveal"><h2>Packages and <em>prices</em></h2><p>One-time prices for building your website.</p></div>
+  <div class="one-page reveal" id="wb-one"></div>
+  <div class="sm-grid" id="wb-grid"></div>
+  <p class="sm-note strong" id="wb-price-note"></p>
+</section>
+
+<section class="wrap block" id="wb-proof" hidden>
+  <a class="proof reveal" id="wb-proof-card" target="_blank" rel="noopener"></a>
+</section>
+
+<section class="wrap block" id="wb-compare-wrap">
+  <div class="sectionhead reveal"><h2>Compare <em>everything</em></h2><p id="wb-compare-note"></p></div>
+  <div class="sm-tabs" role="tablist" aria-label="Choose a package to view" id="wb-tabs"></div>
+  <div class="sm-table-wrap reveal"><table class="sm-table" id="wb-table" data-active="1"></table></div>
+</section>
+
+<section class="sm-includes">
+  <div class="wrap block">
+    <div class="sectionhead light reveal"><h2 data-rich="web.includesTitle">Every website <em>includes</em></h2></div>
+    <ul class="inc-grid" id="wb-includes"></ul>
+    <div class="handover reveal"><p id="wb-handover"></p><p id="wb-handover2"></p></div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="sectionhead reveal"><h2>Costs and <em>payment</em></h2><p id="wb-cost-intro"></p></div>
+  <div class="cost-grid">
+    <div class="cost-card reveal">
+      <h3>First-year estimate</h3>
+      <div class="year-bars" id="wb-year"></div>
+      <p class="muted" id="wb-year-note"></p>
+    </div>
+    <div class="cost-card reveal">
+      <h3>Payment in three steps</h3>
+      <div class="pay-bar" id="wb-pay"></div>
+      <ol class="pay-steps" id="wb-pay-steps"></ol>
+      <p class="muted" id="wb-pay-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block sm-extra">
+  <div class="reveal">
+    <h2>Extra <em>services</em></h2>
+    <table class="addon-table" id="wb-addons"></table>
+  </div>
+  <div class="reveal">
+    <h2>Good to <em>know</em></h2>
+    <ul class="sm-notes" id="wb-notes"></ul>
+  </div>
+</section>
+
+<section class="wrap block" id="wb-start">
+  <div class="book-panel sm-start reveal">
+    <div>
+      <h2>Ask for a <em>quote</em></h2>
+      <p class="note">Tell us your type of business, the pages you need and when you want to launch. WhatsApp opens with your request ready to send, and we reply with a quote for your approval.</p>
+    </div>
+    <form id="wb-form">
+      <label>Business name<input name="business" maxlength="120" required></label>
+      <label>Type of business<input name="type" maxlength="120" placeholder="School, hotel, shop, clinic…" required></label>
+      <label>Package<select name="package" id="wb-package"></select></label>
+      <label>Pages you need<input name="pages" maxlength="200" placeholder="Home, About, Services, Contact"></label>
+      <label>Preferred launch date<input name="launch" type="date"></label>
+      <label>Do you have a domain already?<select name="domain"><option>Not yet</option><option>Yes, I have a domain</option><option>Yes, domain and hosting</option></select></label>
+      <label class="full">Anything else<textarea name="notes" maxlength="1200"></textarea></label>
+      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+    </form>
+  </div>
+</section>
+</main>
+"""
+
 PAGES = [
     # path, file, title, description, body, (page-hero defaults)
     ("/", "index.html", "NEGO Technologies | Photography, Video & Websites in Tanzania",
@@ -443,6 +531,9 @@ PAGES = [
     ("/work/", "work/index.html", "Work and portfolio | NEGO Technologies",
      "Selected projects by NEGO Technologies: school and business websites, wedding photography, video and design.",
      WORK, ("work", "Our <em>work</em>", "Real projects for real clients across Tanzania.")),
+    ("/websites/", "websites/index.html", "Website design packages and prices | NEGO Technologies",
+     "Website design in Tanzania: one-page sites, business profile, CMS and online shop packages with prices, delivery times and support.",
+     WEB, None),
     ("/social-media/", "social-media/index.html", "Social media management packages | NEGO Technologies",
      "Social media management in Tanzania: Standard, Elite and Premium packages for Instagram, Facebook, TikTok and LinkedIn, with monthly and yearly prices.",
      SOCIAL, None),
@@ -461,7 +552,7 @@ PAGES = [
 def build():
     urls = []
     for path, file, title, desc, body, ph in PAGES:
-        active = "/services/" if path == "/social-media/" else path
+        active = "/services/" if path in ("/social-media/", "/websites/") else path
         html = head(title, desc, path) + (schema() if path == "/" else "") + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
         if ph:
             body = body.replace("{PAGEHERO}", page_hero(*ph))

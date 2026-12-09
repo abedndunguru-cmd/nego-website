@@ -85,11 +85,16 @@
     {
       "name": "Websites & IT Services",
       "description": "Portfolio sites, school and business websites, and practical IT consultations.",
-      "button": "Discuss a website",
+      "button": "See packages and prices",
       "icon": "code",
       "details": "",
       "image": "/uploads/ahava-school.webp",
-      "points": []
+      "points": [
+        "Business profile, CMS and online shop websites",
+        "Works on phones, tablets and computers",
+        "One-page websites from TSh 250,000"
+      ],
+      "link": "/websites/"
     },
     {
       "name": "Digital Marketing",
@@ -398,6 +403,295 @@
       "Payment is made before the service starts, for the month or year you choose.",
       "Meta Ads management covers setting up the campaign, choosing the audience and tracking results. You pay the advertising budget directly to Meta.",
       "Each recording session is at one location in Dar es Salaam. Travel outside the city, studio, actors, influencers, live broadcasts and event photography are priced separately, with your approval."
+    ]
+  },
+  "web": {
+    "title": "Website design and *development*",
+    "text": "Choose a website based on what you want visitors to do when they arrive: read about your services, ask for a price or order products online.",
+    "onePage": {
+      "name": "One page",
+      "price": 250000,
+      "text": "For a campaign, event or single service. A page with up to 5 sections, photos and a WhatsApp or call button. Includes 1 revision round and 14 days of support after launch.",
+      "days": "3–5 working days"
+    },
+    "packages": [
+      {
+        "name": "Standard",
+        "type": "Business profile",
+        "price": 450000,
+        "pages": "Up to 5",
+        "days": "5–7",
+        "support": 30,
+        "highlight": false,
+        "tagline": "For a small company or professional who wants to show their services and receive enquiries. Example five pages: Home, About, Services, Our work and Contact.",
+        "highlights": [
+          "Template in your brand colours",
+          "1 form and WhatsApp",
+          "Map and social media links",
+          "Up to 10 photos",
+          "Found on Google: titles and descriptions",
+          "30-minute training",
+          "1 revision round"
+        ]
+      },
+      {
+        "name": "Elite",
+        "type": "Website with CMS",
+        "price": 850000,
+        "pages": "Up to 10",
+        "days": "10–15",
+        "support": 60,
+        "highlight": true,
+        "tagline": "For a school, institution, hotel or company that shares news and projects regularly. With a content management system (CMS), your team can change information, photos and news without writing code.",
+        "highlights": [
+          "Custom design",
+          "2 forms and WhatsApp",
+          "Edit pages and news yourself (CMS)",
+          "25 photos and 3 news posts",
+          "Google Analytics and a sitemap for Google",
+          "1-hour training",
+          "2 revision rounds"
+        ]
+      },
+      {
+        "name": "Premium",
+        "type": "Online shop",
+        "price": 1800000,
+        "pages": "Up to 12",
+        "days": "15–25",
+        "support": 90,
+        "highlight": false,
+        "tagline": "For sellers who want to show products, receive orders and track stock. We upload your first 30 products and connect one approved payment method.",
+        "highlights": [
+          "Shop and product design",
+          "Catalogue and cart with your first 30 products",
+          "1 online payment provider",
+          "Edit pages, products and orders (CMS)",
+          "2 forms and order notifications",
+          "Google Analytics with orders",
+          "2-hour training and 3 revision rounds"
+        ]
+      }
+    ],
+    "priceNote": "These are one-time prices for building the website. Domain and hosting are paid separately: see the first-year estimate below.",
+    "compareNote": "All websites work on phones, tablets and computers. We follow your brand colours and logo, and test every link before launch.",
+    "compare": [
+      {
+        "icon": "code",
+        "label": "Type of website",
+        "standard": "Business profile",
+        "elite": "Website with CMS",
+        "premium": "Online shop"
+      },
+      {
+        "icon": "post",
+        "label": "Information pages",
+        "standard": "Up to 5",
+        "elite": "Up to 10",
+        "premium": "Up to 12"
+      },
+      {
+        "icon": "clock",
+        "label": "Delivery time",
+        "standard": "5–7 working days",
+        "elite": "10–15 working days",
+        "premium": "15–25 working days"
+      },
+      {
+        "icon": "check",
+        "label": "Support after launch",
+        "standard": "30 days",
+        "elite": "60 days",
+        "premium": "90 days"
+      },
+      {
+        "icon": "palette",
+        "label": "Page design",
+        "standard": "Template in your colours",
+        "elite": "Custom design",
+        "premium": "Shop and product design"
+      },
+      {
+        "icon": "chat",
+        "label": "Contact",
+        "standard": "1 form and WhatsApp",
+        "elite": "2 forms and WhatsApp",
+        "premium": "2 forms and order notifications"
+      },
+      {
+        "icon": "pin",
+        "label": "Map and social media",
+        "standard": "Yes",
+        "elite": "Yes",
+        "premium": "Yes"
+      },
+      {
+        "icon": "pen",
+        "label": "Edit content with CMS",
+        "standard": "Not included",
+        "elite": "Pages and news",
+        "premium": "Pages, products and orders"
+      },
+      {
+        "icon": "image",
+        "label": "Photos and news",
+        "standard": "Up to 10 photos",
+        "elite": "25 photos and 3 news posts",
+        "premium": "25 photos and 5 news posts"
+      },
+      {
+        "icon": "search",
+        "label": "Found on Google (SEO)",
+        "standard": "Titles and descriptions",
+        "elite": "Plus a sitemap",
+        "premium": "Plus product data"
+      },
+      {
+        "icon": "chart",
+        "label": "Visitor statistics",
+        "standard": "Not included",
+        "elite": "Google Analytics",
+        "premium": "Google Analytics and orders"
+      },
+      {
+        "icon": "cart",
+        "label": "Catalogue and cart",
+        "standard": "Not included",
+        "elite": "Not included",
+        "premium": "First 30 products"
+      },
+      {
+        "icon": "card",
+        "label": "Online payments",
+        "standard": "Not included",
+        "elite": "Not included",
+        "premium": "1 provider"
+      },
+      {
+        "icon": "training",
+        "label": "Training",
+        "standard": "30 minutes",
+        "elite": "1 hour",
+        "premium": "2 hours"
+      },
+      {
+        "icon": "refresh",
+        "label": "Revision rounds",
+        "standard": "1",
+        "elite": "2",
+        "premium": "3"
+      }
+    ],
+    "includesTitle": "Every website *includes*",
+    "includes": [
+      {
+        "icon": "device",
+        "title": "Works on every screen",
+        "text": "Phones, tablets and computers."
+      },
+      {
+        "icon": "palette",
+        "title": "Your brand",
+        "text": "Built around your colours and logo."
+      },
+      {
+        "icon": "pin",
+        "title": "Map and social links",
+        "text": "Customers find and follow you easily."
+      },
+      {
+        "icon": "check",
+        "title": "Tested before launch",
+        "text": "We check every link before you go live."
+      },
+      {
+        "icon": "user",
+        "title": "Domain in your name",
+        "text": "Your domain is registered to you."
+      },
+      {
+        "icon": "folder",
+        "title": "Everything handed over",
+        "text": "Website files and account access are yours."
+      }
+    ],
+    "handover": "When payment is complete, we hand over the website files, a database copy where relevant, and the access details for your accounts. The domain is registered in your name. Licences for outside services follow those providers’ terms.",
+    "handover2": "The price covers one language. You provide the logo, text, photos and product details. Product pages in Premium do not count against the 12 information pages.",
+    "costIntro": "The final price depends on the pages, extra work and outside services you choose. We send you a quote for approval before we start.",
+    "firstYearNote": "These totals include building, domain and hosting only. If you already have a domain and hosting that meet the requirements, you can use them.",
+    "firstYear": [
+      {
+        "name": "One page",
+        "total": 430000
+      },
+      {
+        "name": "Standard",
+        "total": 630000
+      },
+      {
+        "name": "Elite",
+        "total": 1030000
+      },
+      {
+        "name": "Premium",
+        "total": 2100000
+      }
+    ],
+    "payments": [
+      {
+        "percent": 50,
+        "label": "to start"
+      },
+      {
+        "percent": 30,
+        "label": "when you approve the draft"
+      },
+      {
+        "percent": 20,
+        "label": "before launch"
+      }
+    ],
+    "paymentNote": "This schedule covers the build fee. Domain and hosting are paid in advance. Working days count from when we receive the first payment and all your content.",
+    "addons": [
+      {
+        "name": "Domain and hosting (standard)",
+        "unit": "Per year, with SSL",
+        "price": 180000
+      },
+      {
+        "name": "Domain and hosting (shop)",
+        "unit": "Per year, with SSL",
+        "price": 300000
+      },
+      {
+        "name": "Optional maintenance",
+        "unit": "Per month, up to 2 hours",
+        "price": 80000
+      },
+      {
+        "name": "Extra page",
+        "unit": "Per information page",
+        "price": 60000
+      },
+      {
+        "name": "Upload more products",
+        "unit": "Per 10 products",
+        "price": 50000
+      },
+      {
+        "name": "Content writing",
+        "unit": "Per 300-word page",
+        "price": 50000
+      },
+      {
+        "name": "Booking system",
+        "unit": "Calendar and booking requests",
+        "price": 350000
+      }
+    ],
+    "notes": [
+      "After launch: we fix errors in the agreed work within the support period. Optional maintenance covers updates, backups and small changes. In the second year you renew only the domain, hosting and services you chose.",
+      "Special work: transaction fees, licences, translation, photos and video are paid separately. Student systems, plot-buyer accounts or instalment payments need a separate quote. Payment integration depends on the provider’s approval."
     ]
   },
   "books": [

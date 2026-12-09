@@ -49,6 +49,9 @@ const ICONS = {
   pen: '<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>',
   palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.6 0-1.3-1-1.6-1-2.6 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
   check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>',
+  cart: '<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',
+  device: '<rect x="2" y="4" width="14" height="11" rx="1.5"/><path d="M6 19h6M9 15v4"/><rect x="16" y="8" width="6" height="12" rx="1.5"/>',
+  folder: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
   wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2Z"/>'
 };
 const icon = n => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || ICONS.studio) + '</svg>';
@@ -242,6 +245,7 @@ function render(data){
   }
 
   renderSocial(data.social);
+  renderWeb(data.web, projects);
   renderCarousel(projects, services);
   watchReveals();
 }
@@ -340,6 +344,93 @@ function renderSocial(sm){
       'Package: ' + p.name + ' (' + (yearly ? tsh(p.yearly) + ' per year' : tsh(p.monthly) + ' per month') + ')',
       'Platforms: ' + plats.join(', ')];
     if (fd.get('start')) lines.push('Preferred start date: ' + fd.get('start'));
+    const url = wa(lines.join('\n'));
+    window.open(url, '_blank', 'noopener'); sent(url);
+  };
+}
+
+/* ---------- Shared: comparison table with mobile tabs ---------- */
+function compareTable(table, tabs, pkgs, rows, sub){
+  const keys = pkgs.map(p => p.name.toLowerCase());
+  table.innerHTML = '<thead><tr><th scope="col"><span class="sr">Feature</span></th>'+pkgs.map((p,i) => '<th scope="col" class="c'+i+(p.highlight ? ' hot' : '')+'">'+esc(p.name)+'<small>'+esc(sub(p))+'</small></th>').join('')+'</tr></thead><tbody>'+
+    rows.map(r => '<tr><th scope="row"><span class="lbl"><span class="why-ico sm">'+icon(r.icon)+'</span>'+esc(r.label)+'</span></th>'+keys.map((k,i) => {
+      const v = String(r[k] ?? ''); const no = /^not included$/i.test(v); const yes = /^yes$/i.test(v);
+      return '<td class="c'+i+(no ? ' no' : '')+'">'+(no ? '<span class="x" aria-hidden="true">—</span> ' : '')+(yes ? '<span class="yes">'+icon('check')+'</span>' : '')+esc(v)+'</td>'; }).join('')+'</tr>').join('')+'</tbody>';
+  const start = Math.max(0, pkgs.findIndex(p => p.highlight));
+  table.dataset.active = start;
+  tabs.innerHTML = pkgs.map((p,i) => '<button type="button" role="tab" aria-selected="'+(i===start)+'" data-i="'+i+'">'+esc(p.name)+'</button>').join('');
+  tabs.querySelectorAll('button').forEach(b => b.onclick = () => { table.dataset.active = b.dataset.i; tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b)); });
+  return start;
+}
+
+/* ---------- Websites packages page ---------- */
+function renderWeb(wb, projects){
+  const gridEl = $('#wb-grid');
+  if (!gridEl || !wb) return;
+  const pkgs = list(wb.packages).filter(p => p.name);
+  const one = wb.onePage;
+  const pick = name => { $('#wb-package').value = name; };
+  if (one && one.name) {
+    html('#wb-one', '<div><span class="tag-soft">Just need one page?</span><h3>'+esc(one.name)+' <span>from '+esc(tsh(one.price))+'</span></h3><p>'+esc(one.text)+'</p></div>'+
+      '<div class="one-side"><span class="mini">'+icon('clock')+esc(one.days)+'</span><a class="pill" href="#wb-start" data-pick="'+esc(one.name)+'">Choose '+esc(one.name.toLowerCase())+'</a></div>');
+  }
+  gridEl.innerHTML = pkgs.map(p =>
+    '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+
+    '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('code')+esc(p.type)+'</span></div>'+
+    '<p class="amount"><small class="pre">from</small>'+esc(tsh(p.price))+'</p><p class="sub">One-time build price</p>'+
+    '<p class="tagline">'+esc(p.tagline)+'</p>'+
+    '<div class="kpis"><span>'+icon('post')+'<b>'+esc(String(p.pages).replace(/^Up to /i,''))+'</b>pages</span><span>'+icon('clock')+'<b>'+esc(p.days)+'</b>working days</span><span>'+icon('check')+'<b>'+esc(p.support)+'</b>days support</span></div>'+
+    '<ul class="ticks">'+list(p.highlights).map(h => '<li>'+esc(typeof h === 'string' ? h : h.text)+'</li>').join('')+'</ul>'+
+    '<a class="pill" href="#wb-start" data-pick="'+esc(p.name)+'">Choose '+esc(p.name)+'</a></article>').join('');
+  $$('#wb-packages [data-pick]').forEach(a => a.onclick = () => pick(a.dataset.pick));
+  const pn = $('#wb-price-note'); if (pn) pn.textContent = wb.priceNote || '';
+
+  // Proof: a real website project from the portfolio
+  const proof = projects.find(p => /web/i.test(p.category || '') && p.kind === 'Client project' && p.image);
+  if (proof) {
+    $('#wb-proof').hidden = false;
+    const card = $('#wb-proof-card');
+    card.href = proof.link || '/work/';
+    if (!proof.link) card.removeAttribute('target');
+    card.innerHTML = '<img src="'+esc(src(proof.image))+'" alt="'+esc(proof.alt || proof.title)+'" loading="lazy"><div><span class="tag-soft">Our work</span><h3>'+esc(proof.title)+'</h3>'+
+      (proof.result ? '<span class="result">'+esc(proof.result)+'</span>' : '')+'<p>'+esc(proof.description)+'</p><span class="text-link">'+esc(proof.linkLabel || 'See the project')+' ↗</span></div>';
+  }
+
+  $('#wb-compare-note').textContent = wb.compareNote || '';
+  compareTable($('#wb-table'), $('#wb-tabs'), pkgs, list(wb.compare).filter(r => r.label), p => 'from ' + tsh(p.price));
+
+  html('#wb-includes', list(wb.includes).map(x => '<li class="reveal"><span class="why-ico">'+icon(x.icon)+'</span><strong>'+esc(x.title)+'</strong><span>'+esc(x.text)+'</span></li>').join(''));
+  $('#wb-handover').textContent = wb.handover || '';
+  $('#wb-handover2').textContent = wb.handover2 || '';
+  $('#wb-cost-intro').textContent = wb.costIntro || '';
+
+  const years = list(wb.firstYear).filter(y => y.name);
+  const max = Math.max(1, ...years.map(y => +y.total || 0));
+  html('#wb-year', years.map(y => '<div class="ybar"><span class="yname">'+esc(y.name)+'</span><span class="ytrack"><i style="width:'+Math.max(6, Math.round((+y.total||0)/max*100))+'%"></i></span><b>'+esc(tsh(y.total))+'</b></div>').join(''));
+  $('#wb-year-note').textContent = wb.firstYearNote || '';
+  const pays = list(wb.payments).filter(x => x.percent);
+  html('#wb-pay', pays.map((x,i) => '<i class="p'+i+'" style="flex:'+(+x.percent)+'">'+esc(x.percent)+'%</i>').join(''));
+  html('#wb-pay-steps', pays.map((x,i) => '<li><b class="dot p'+i+'"></b><strong>'+esc(x.percent)+'%</strong> '+esc(x.label)+'</li>').join(''));
+  $('#wb-pay-note').textContent = wb.paymentNote || '';
+
+  html('#wb-addons', '<thead><tr><th scope="col">Service</th><th scope="col">Unit</th><th scope="col">From</th></tr></thead><tbody>'+
+    list(wb.addons).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
+  html('#wb-notes', list(wb.notes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
+
+  const form = $('#wb-form'), sel = $('#wb-package');
+  const all = (one && one.name ? [{name: one.name, price: one.price}] : []).concat(pkgs);
+  sel.innerHTML = all.map(p => '<option value="'+esc(p.name)+'">'+esc(p.name)+(p.type ? ' · '+esc(p.type) : '')+' (from '+esc(tsh(p.price))+')</option>').join('') + '<option value="Not sure yet">Not sure yet</option>';
+  const hot = pkgs.find(p => p.highlight); if (hot) sel.value = hot.name;
+  form.querySelector('[type=date]').min = today();
+  form.onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    const lines = ['Hi NEGO Technologies, I would like a quote for a website.', '',
+      'Business: ' + d.business.trim(), 'Type of business: ' + d.type.trim(), 'Package: ' + d.package];
+    if (d.pages.trim()) lines.push('Pages: ' + d.pages.trim());
+    if (d.launch) lines.push('Preferred launch date: ' + d.launch);
+    lines.push('Domain: ' + d.domain);
+    if (d.notes.trim()) lines.push('', d.notes.trim());
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);
   };

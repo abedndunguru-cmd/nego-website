@@ -561,3 +561,69 @@ nav a[aria-current=page]{background:rgba(145,199,255,.14);color:#fff;box-shadow:
 }
 .sectionhead.light h2 em{color:var(--gold)}
 .inc-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+
+/* =================== Websites page =================== */
+.one-page{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px 28px;margin-bottom:22px;padding:22px 26px;border-radius:20px;background:#fff;border:1px dashed #9fbbe2}
+.one-page h3{font-size:22px;color:#102b51;margin-top:6px;letter-spacing:-.02em}
+.one-page h3 span{font-size:16px;font-weight:700;color:var(--blue);margin-left:6px}
+.one-page p{color:#475e7d;font-size:15px;max-width:70ch;margin-top:4px}
+.one-side{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tag-soft{display:inline-block;font-size:12px;font-weight:800;color:#7a4b00;background:#fff1cf;border-radius:99px;padding:4px 10px}
+.mini{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#26405f;font-size:14px}
+.mini svg{width:18px;height:18px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sm-card .amount small.pre{display:block;margin:0 0 2px;font-size:13px;color:var(--muted)}
+.sm-card.hot .amount small.pre{color:#c9daf1}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpis span{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:14px;background:#f3f7fd;border:1px solid #dde8f6;font-size:12px;color:#5b7090}
+.kpis b{font-size:18px;color:#102b51;white-space:nowrap}
+.kpis svg{width:18px;height:18px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sm-card.hot .kpis span{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#c9daf1}
+.sm-card.hot .kpis b{color:#fff}
+.sm-card.hot .kpis svg{stroke:#9fd0ff}
+.plat{max-width:60%;text-align:right}
+.yes{display:inline-grid;vertical-align:-4px;margin-right:6px;color:#2f9e5b}
+.yes svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* proof card */
+.proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:center;background:#fff;border:1px solid #d3e1f3;border-radius:24px;overflow:hidden;transition:box-shadow .25s}
+.proof:hover{box-shadow:var(--shadow);text-decoration:none}
+.proof img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.proof div{padding:28px 28px 28px 0}
+.proof h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;color:#102b51;margin:8px 0 6px}
+.proof p{color:#475e7d;margin:10px 0 14px}
+
+/* handover */
+.handover{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.handover p{padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(143,184,242,.22);color:#c9daf1;font-size:15px}
+
+/* costs */
+.cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cost-card{background:#fff;border:1px solid #d3e1f3;border-radius:22px;padding:clamp(22px,3vw,32px)}
+.cost-card h3{font-size:20px;color:#102b51;margin-bottom:18px}
+.cost-card .muted{color:#5b7090;font-size:14px;margin-top:16px}
+.ybar{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:12px;padding:8px 0}
+.yname{font-weight:700;color:#26405f;font-size:15px}
+.ytrack{height:14px;border-radius:99px;background:#eef3fa;overflow:hidden}
+.ytrack i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3f7de0,#235ac3)}
+.ybar b{white-space:nowrap;color:#102b51;font-size:15px}
+.pay-bar{display:flex;gap:4px;height:46px;border-radius:14px;overflow:hidden}
+.pay-bar i{display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:16px}
+.p0{background:#235ac3}.p1{background:#22b8a5}.p2{background:#f2a33a}
+.pay-steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.pay-steps li{color:#26405f}
+.pay-steps .dot{width:12px;height:12px}
+
+#wb-form{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+#wb-form .full,#wb-form .pill{grid-column:1/-1}
+@media (max-width:900px){
+  .proof,.cost-grid,.handover{grid-template-columns:1fr}
+  .proof div{padding:0 24px 26px}
+}
+@media (max-width:760px){
+  #wb-form{grid-template-columns:1fr}
+  .one-side{width:100%}
+  .one-side .pill{flex:1;justify-content:center}
+}
+#wb-form label{grid-column:auto}
+#wb-form label.full{grid-column:1/-1}
+@media (max-width:760px){.one-side{flex-direction:column;align-items:stretch}.one-side .pill{white-space:nowrap}}

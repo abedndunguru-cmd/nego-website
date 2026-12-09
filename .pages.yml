@@ -212,6 +212,94 @@ content:
               - { name: price, label: Price from (TSh), type: number }
           - { name: notes, label: Payment and other costs, type: text, list: true }
 
+      # ---------------- WEBSITES PACKAGES PAGE ----------------
+      - name: web
+        label: "Website packages page (prices)"
+        type: object
+        fields:
+          - { name: title, label: Page title, type: string, description: "Put *stars* around one word for gold italic" }
+          - { name: text, label: Text under the title, type: text }
+          - name: onePage
+            label: One-page website (starter option)
+            type: object
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: price, label: Price from (TSh), type: number }
+              - { name: days, label: Delivery time, type: string }
+              - { name: text, label: Description, type: text }
+          - name: packages
+            label: Packages
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Package name, type: string, required: true }
+              - { name: type, label: Type of website, type: string }
+              - { name: price, label: Price from (TSh), type: number }
+              - { name: pages, label: Information pages, type: string, description: "e.g. Up to 5" }
+              - { name: days, label: Working days, type: string, description: "e.g. 5–7" }
+              - { name: support, label: Days of support after launch, type: number }
+              - { name: tagline, label: Who it is for, type: text }
+              - { name: highlights, label: Main points on the card, type: string, list: true }
+              - { name: highlight, label: Mark as "Most popular", type: boolean }
+          - { name: priceNote, label: Note under the packages, type: text }
+          - { name: compareNote, label: Text above the comparison table, type: text }
+          - name: compare
+            label: Comparison table rows
+            description: "Write Not included or Yes to show a dash or a tick"
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Row name, type: string, required: true }
+              - name: icon
+                label: Icon
+                type: select
+                options:
+                  values: [code, post, clock, check, palette, chat, pin, pen, image, search, chart, cart, card, training, refresh, device, user, folder, social, camera, star, team, ai]
+              - { name: standard, label: Standard, type: string }
+              - { name: elite, label: Elite, type: string }
+              - { name: premium, label: Premium, type: string }
+          - { name: includesTitle, label: "'Every website includes' heading", type: string }
+          - name: includes
+            label: Every website includes
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: string }
+              - name: icon
+                label: Icon
+                type: select
+                options:
+                  values: [code, post, clock, check, palette, chat, pin, pen, image, search, chart, cart, card, training, refresh, device, user, folder, social, camera, star, team, ai]
+          - { name: handover, label: What you receive, type: text }
+          - { name: handover2, label: What you provide, type: text }
+          - { name: costIntro, label: Text above costs, type: text }
+          - name: firstYear
+            label: First-year estimate
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Option, type: string }
+              - { name: total, label: Total (TSh), type: number }
+          - { name: firstYearNote, label: First-year note, type: text }
+          - name: payments
+            label: Payment steps
+            type: object
+            list: true
+            fields:
+              - { name: percent, label: Percent, type: number }
+              - { name: label, label: When, type: string }
+          - { name: paymentNote, label: Payment note, type: text }
+          - name: addons
+            label: Extra services
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Service, type: string }
+              - { name: unit, label: Unit, type: string }
+              - { name: price, label: Price from (TSh), type: number }
+          - { name: notes, label: Good to know, type: text, list: true }
+
       - name: books
         label: "Training books"
         type: object
