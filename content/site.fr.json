@@ -1,0 +1,71 @@
+{
+  "hero": {
+    "line": "Services informatiques et numériques · Tanzanie",
+    "title": "La technologie qui fait *avancer* votre entreprise.",
+    "text": "NEGO Technologies est une entreprise de services informatiques et numériques en Tanzanie. Sites web, contenu IA, réseaux sociaux, marketing digital, photo, vidéo et design, tout au même endroit, de l’idée à la réalité.",
+    "primary": "Réserver sur WhatsApp",
+    "secondary": "Voir nos réalisations"
+  },
+  "home": { "servicesTitle": "Ce que nous *faisons*", "workTitle": "Nos *réalisations*" },
+  "pages": {
+    "services": { "title": "Nos *services*", "text": "Sites web et informatique, contenu IA, réseaux sociaux, formation informatique, marketing digital, photographie et graphisme. Tout ce dont votre entreprise a besoin, avec une seule équipe." },
+    "work": { "title": "Nos *réalisations*", "text": "De vrais projets pour de vrais clients partout en Tanzanie." },
+    "about": { "title": "À *propos*", "text": "Une entreprise indépendante de services informatiques et numériques en Tanzanie." },
+    "contact": { "title": "Parlons-*en*", "text": "Réservez un service ou posez une question. Nous répondons sur WhatsApp." }
+  },
+  "contact": { "location": "Dar es Salaam, Tanzanie" },
+  "intro": {
+    "kicker": "À propos",
+    "title": "Une seule équipe pour tous vos besoins *numériques*.",
+    "text": "NEGO Technologies est une entreprise de services informatiques et numériques en Tanzanie. Des sites web et de l’IA aux réseaux sociaux, à la formation, à la photo, à la vidéo et au design, nous transformons vos idées en résultats.",
+    "alt": "Le fondateur et directeur général de NEGO Technologies à son bureau",
+    "badge": "Fondateur et CEO",
+    "button": "En savoir plus"
+  },
+  "why": [
+    { "icon": "team", "title": "Une équipe, toutes les compétences", "text": "Sites web, contenu IA, réseaux sociaux, formation et design par la même équipe, pour une image de marque cohérente partout." },
+    { "icon": "star", "title": "De vrais projets clients", "text": "Du site web de l’Ahava Secondary School à un camion de livraison entièrement habillé, notre portfolio présente de vrais projets pour de vrais clients." },
+    { "icon": "chat", "title": "Facile à joindre", "text": "Réservez, posez vos questions et suivez votre projet sur WhatsApp, comme vous communiquez déjà au quotidien." },
+    { "icon": "pin", "title": "Sur place et en ligne", "text": "Basés en Tanzanie, nous travaillons sur place ou en ligne." }
+  ],
+  "services": [
+    { "icon": "code", "name": "Sites web et services informatiques", "description": "Sites vitrines, sites d’écoles et d’entreprises, portfolios et conseil informatique pratique.", "button": "Voir les formules et les prix", "points": ["Sites vitrines, sites avec CMS et boutiques en ligne", "Adaptés aux téléphones, tablettes et ordinateurs", "Site d’une page à partir de 250 000 TSh"] },
+    { "icon": "ai", "name": "Contenu IA et formation", "description": "Nous créons des vidéos, images, sites web, applications et autres contenus numériques avec l’IA, et nous apprenons à utiliser les outils d’IA dans un langage simple.", "button": "Parler d’un projet IA", "points": ["Vidéos et images IA pour votre marque", "Sites web, applications et contenus créés avec l’IA", "Cours d’IA simples pour particuliers, équipes et entreprises"] },
+    { "icon": "social", "name": "Gestion des réseaux sociaux", "description": "Nous planifions, concevons et publions vos posts, répondons à vos clients et vous envoyons un rapport chaque mois. Trois formules : Standard, Elite et Premium.", "button": "Voir les formules et les prix", "details": "Choisissez une formule selon les plateformes que vous utilisez, le contenu dont vous avez besoin et le temps que nous consacrons à vos clients.", "points": ["Instagram, Facebook, TikTok et LinkedIn", "Posts, carrousels, Reels et Stories", "Abonnement mensuel ou annuel, 10 % de remise à l’année"] },
+    { "icon": "training", "name": "Formation informatique", "description": "Cours particuliers avec votre propre formateur : Word, Excel, PowerPoint, bases de l’informatique, installation de logiciels et résolution des problèmes courants.", "button": "Réserver un cours" },
+    { "icon": "marketing", "name": "Marketing digital", "description": "Une formation pratique de 7 jours pour apprendre aux entrepreneurs à toucher les bons clients sur Instagram, Facebook et WhatsApp Business, et à transformer les demandes en commandes payées.", "button": "Voir la formation", "points": ["Instagram, Facebook et WhatsApp Business", "Meta Ads et suivi du coût de chaque commande", "7 jours, 350 000 TSh pour toute la formation"] },
+    { "icon": "camera", "name": "Photographie et vidéographie", "description": "Photographie, tournage et montage vidéo pour événements d’entreprise, mariages, séances en famille et programmes de formation.", "button": "Voir les formules et les prix", "points": ["Événements d’entreprise, conférences et lancements", "Mariages, send-off et fêtes de famille", "Portraits, remises de diplômes et séances en famille"] },
+    { "icon": "palette", "name": "Graphisme", "description": "Logos, affiches, flyers, brochures et habillage de véhicules qui donnent à votre entreprise une image professionnelle et facile à reconnaître.", "button": "Voir les prix du design", "points": ["Logos et kits de marque", "Affiches, flyers et brochures", "Habillage de voitures, fourgons et camions"] }
+  ],
+  "process": {
+    "title": "Notre méthode",
+    "steps": [
+      { "title": "Contactez-nous", "text": "Envoyez un message WhatsApp ou remplissez le formulaire avec votre date et votre besoin." },
+      { "title": "Plan et devis", "text": "Nous convenons des détails, du délai et du prix avant de commencer." },
+      { "title": "Nous créons", "text": "Prise de vue, montage, design ou développement, réalisés avec soin par notre équipe." },
+      { "title": "Vous recevez", "text": "Votre site, votre contenu, votre campagne ou votre nouvelle compétence, prêts à être utilisés et partagés." }
+    ]
+  },
+  "faq": [
+    { "q": "Comment réserver un service ?", "a": "Appuyez sur le bouton sous un service, remplissez le court formulaire, et WhatsApp s’ouvre avec votre demande prête à envoyer. Nous répondons sur WhatsApp pour confirmer les détails." },
+    { "q": "Comment commander un livre de formation ?", "a": "Appuyez sur « Commander sur WhatsApp » sous le livre. Nous vous envoyons les informations de paiement." },
+    { "q": "Travaillez-vous en ligne ?", "a": "Oui. Nous travaillons sur place en Tanzanie, et en ligne pour les sites web, le marketing digital et la formation." }
+  ],
+  "cta": { "title": "Prêt à *lancer* votre projet ?", "text": "Dites-nous ce dont vous avez besoin. Nous répondons sur WhatsApp." },
+  "footer": { "text": "Services informatiques et numériques en Tanzanie : sites web, contenu IA, réseaux sociaux, formation informatique, marketing digital, photographie et graphisme." },
+  "about": {
+    "title": "À propos de NEGO Technologies",
+    "text": "Nous sommes une entreprise indépendante de services informatiques et numériques en Tanzanie. Une seule équipe gère votre technologie, votre contenu et vos compétences, pour que votre marque raconte la même histoire partout.",
+    "facts": [
+      { "text": "services sous un même toit : web et informatique, IA, réseaux sociaux, formation, marketing, photographie et design" },
+      { "big": "3e", "text": "au niveau national : l’Ahava Secondary School, notre client web, aux résultats du Form Four 2025" },
+      { "text": "basés en Tanzanie, sur place ou en ligne" }
+    ]
+  },
+  "projects": [
+    { "image": "/uploads/ahava-school.webp", "category": "Conception de site web", "kind": "Projet client", "description": "NEGO Technologies a conçu le site web de l’Ahava Secondary School à Kibondo, Kigoma. L’école s’est classée troisième au niveau national aux examens du Form Four 2025 en Tanzanie.", "result": "3e au niveau national, Form Four 2025", "linkLabel": "Visiter le site de l’école", "alt": "Élèves de l’Ahava Secondary School en uniforme devant l’école" },
+    { "image": "/uploads/corporate-team.webp", "category": "Conception de site web", "kind": "Projet client", "description": "NEGO Technologies a conçu le site web de The Eagles Auditors, un cabinet d’audit, de fiscalité et de conseil à Mikocheni, Dar es Salaam. Le site présente leurs services, leur équipe et leurs offres d’emploi, avec un formulaire de demande de consultation et une inscription à la newsletter.", "result": "Une vitrine professionnelle pour un cabinet d’audit et de conseil", "linkLabel": "Visiter le site", "alt": "L’équipe de The Eagles Auditors à Dar es Salaam" },
+    { "image": "/uploads/banyenzako-truck-branding.webp", "category": "Habillage de véhicule", "kind": "Projet client", "description": "Habillage du camion frigorifique de Banyenzako Fishing, qui livre du poisson frais du lac Tanganyika : logo, illustration sous-marine, message sur la chaîne du froid et numéro de contact.", "result": "Un camion qui fait la publicité de l’entreprise à chaque trajet", "linkLabel": "Voir les prix du graphisme", "alt": "Camion frigorifique Banyenzako Fishing habillé par NEGO Technologies" },
+    { "image": "/uploads/wedding-photography.webp", "title": "Cérémonie de mariage", "category": "Photographie de mariage", "kind": "Projet client", "description": "Photographie de mariage par NEGO Technologies. Les mariés se tiennent ensemble à l’avant de l’église tandis qu’un invité lève la main au premier plan.", "alt": "Les mariés souriants tenant leurs certificats de mariage à l’église, entourés d’invités" }
+  ]
+}

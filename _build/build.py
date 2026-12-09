@@ -11,6 +11,146 @@ import hashlib
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# ---------------------------------------------------------------- languages
+# English pages live at the root, Swahili under /sw/ and French under /fr/.
+# Only pages listed in TRANSLATED get a /sw/ or /fr/ version; the language switcher
+# sends visitors to that language's home page for any other page.
+import json as _j, re as _r, html as _h
+LANGS = ["en", "sw", "fr"]
+PREFIX = {"en": "", "sw": "/sw", "fr": "/fr"}
+LOCALE = {"en": "en_TZ", "sw": "sw_TZ", "fr": "fr_FR"}
+PHASE1 = {"/", "/services/", "/work/", "/about/", "/contact/"}
+TRANSLATED = {"sw": set(PHASE1), "fr": set(PHASE1)}
+
+
+def _load_dict(lang):
+    f = ROOT / "_build" / "i18n" / f"{lang}.json"
+    return _j.loads(f.read_text(encoding="utf-8")) if f.exists() else {"pages": {}, "ui": {}}
+
+
+I18N = {l: _load_dict(l) for l in LANGS if l != "en"}
+
+
+def merge_lang(base, over):
+    """Same rules as mergeLang() in main.js: text from the overlay, everything else from site.json."""
+    if isinstance(base, list) and isinstance(over, list):
+        key = next((k for k in ("icon", "image") if over and all(isinstance(o, dict) and o.get(k) for o in over)), None)
+        out = []
+        for i, b in enumerate(base):
+            o = next((x for x in over if x.get(key) == (b or {}).get(key)), None) if key else (over[i] if i < len(over) else None)
+            out.append(b if o is None else merge_lang(b, o))
+        return out
+    if isinstance(base, dict) and isinstance(over, dict):
+        out = dict(base)
+        for k, v in over.items():
+            out[k] = merge_lang(base[k], v) if k in base else v
+        return out
+    if isinstance(over, str):
+        return over if over.strip() else base
+    return base
+
+
+def site_data(lang):
+    base = _j.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
+    if lang != "en":
+        f = ROOT / "content" / f"site.{lang}.json"
+        if f.exists():
+            base = merge_lang(base, _j.loads(f.read_text(encoding="utf-8")))
+    return base
+
+
+def _get(d, path):
+    for k in path.split("."):
+        d = d.get(k) if isinstance(d, dict) else None
+    return d
+
+
+def fill_bindings(markup, data):
+    """Write the current site.json text into data-text / data-rich elements, so the HTML
+    (what search engines read first) matches what the page shows after it loads."""
+    def sub(m):
+        v = _get(data, m.group(4))
+        if not isinstance(v, str) or not v.strip():
+            return m.group(0)
+        inner = _h.escape(v, quote=False)
+        if m.group(3) == "rich":
+            inner = _r.sub(r"\*([^*]+)\*", r"<em>\1</em>", inner)
+        return m.group(1) + inner + m.group(6)
+    return _r.sub(r'(<(\w+)\b[^>]*?\sdata-(text|rich)="([^"]+)"[^>]*>)(.*?)(</\2>)', sub, markup, flags=_r.S)
+
+
+def translate(markup, lang):
+    if lang == "en":
+        return markup
+    d = dict(I18N[lang].get("ui", {}))
+    d.update(I18N[lang].get("pages", {}))
+    # 1. Phrases that contain markup, e.g. 'Our <em>services</em>'
+    for k in sorted((k for k in d if "<" in k), key=len, reverse=True):
+        markup = markup.replace(k, d[k])
+    # 2. Plain text between tags
+    def text(m):
+        raw = m.group(1); core = raw.strip()
+        if not core:
+            return m.group(0)
+        key = _h.unescape(core)
+        if key in d:
+            lead = raw[:len(raw) - len(raw.lstrip())]; trail = raw[len(raw.rstrip()):]
+            return ">" + lead + _h.escape(d[key], quote=False) + trail + "<"
+        return m.group(0)
+    markup = _r.sub(r">([^<>]+)<", text, markup)
+    # 3. Attributes people or screen readers see, and WhatsApp messages
+    def attr(m):
+        key = _h.unescape(m.group(2))
+        return f'{m.group(1)}="{_h.escape(d[key])}"' if key in d else m.group(0)
+    return _r.sub(r'\b(placeholder|aria-label|alt|title|data-wa|content)="([^"]*)"', attr, markup)
+
+
+def localise_links(markup, lang):
+    """Point internal links at the /sw/ or /fr/ version of a page when it exists."""
+    pre = PREFIX[lang]
+    if not pre:
+        return markup
+    def tag(m):
+        t = m.group(0)
+        if "hreflang=" in t:
+            return t
+        def href(h):
+            path, rest = h.group(1), h.group(2)
+            return f'href="{pre}{path}{rest}"' if path in TRANSLATED[lang] else h.group(0)
+        return _r.sub(r'href="(/[^"#?]*)([^"]*)"', href, t)
+    return _r.sub(r"<a\b[^>]*>", tag, markup)
+
+
+def lang_url(lang, path):
+    if lang == "en":
+        return path if not path.startswith("/msaada/") else "/"
+    return PREFIX[lang] + (path if path in TRANSLATED[lang] else "/")
+
+
+def lang_switch(cur, path):
+    names = {"en": ("EN", "English"), "sw": ("SW", "Kiswahili"), "fr": ("FR", "Français")}
+    links = []
+    for l in LANGS:
+        short, full = names[l]
+        here = ' aria-current="true"' if l == cur else ""
+        links.append(f'<a href="{lang_url(l, path)}" hreflang="{l}" lang="{l}" title="{full}"{here}>{short}</a>')
+    return '<div class="lang-switch" role="group" aria-label="Language">' + "".join(links) + "</div>"
+
+
+def alternates(path):
+    if path not in PHASE1:
+        return ""
+    out = [f'<link rel="alternate" hreflang="{l}" href="{SITE}{PREFIX[l]}{path}">' for l in LANGS if l == "en" or path in TRANSLATED[l]]
+    out.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{path}">')
+    return "\n".join(out) + "\n"
+
+
+def ui_script(lang):
+    if lang == "en":
+        return ""
+    data = {"LANG": lang, "I18N": I18N[lang].get("ui", {}), "LANG_PAGES": sorted(TRANSLATED[lang])}
+    return "<script>" + "".join(f"window.{k}={_j.dumps(v, ensure_ascii=False)};" for k, v in data.items()) + "</script>\n"
+
 
 def ver(rel):
     """Short content hash so browsers fetch the new file after every update."""
@@ -28,8 +168,8 @@ IG_ICON = ('<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" f
            '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>')
 
 
-def head(title, desc, path, lang="en", ogtype="website"):
-    url = SITE + path
+def head(title, desc, path, lang="en", ogtype="website", url_path=None):
+    url = SITE + (url_path if url_path is not None else PREFIX[lang] + path)
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -38,7 +178,7 @@ def head(title, desc, path, lang="en", ogtype="website"):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0c254c">
+{alternates(path) if url_path is None else ""}<meta name="theme-color" content="#0c254c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="{ogtype}">
 <meta property="og:site_name" content="NEGO Technologies">
@@ -48,7 +188,7 @@ def head(title, desc, path, lang="en", ogtype="website"):
 <meta property="og:image" content="{SITE}/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="{"sw_TZ" if lang == "sw" else "en_TZ"}">
+<meta property="og:locale" content="{LOCALE[lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,7 +234,7 @@ MENU_ICONS = {
 }
 
 
-def header(active, path=""):
+def header(active, path="", lang="en"):
     def item(href, label):
         cur = ' aria-current="page"' if href == active else ""
         return f'      <a href="{href}"{cur}>{label}</a>'
@@ -120,6 +260,7 @@ def header(active, path=""):
     links = "\n".join(links)
     return f"""  <header class="wrap nav">
     <a class="brand" href="/">NEGO <span>Technologies</span><small>IT &amp; Digital Services</small></a>
+    {lang_switch(lang, path)}
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><i></i><i></i><i></i></button>
     <nav id="site-nav" aria-label="Main">
 {links}
@@ -1298,6 +1439,8 @@ def blog_index(arts):
 
 
 def build_blog(urls):
+    global _sw_data
+    _sw_data = site_data("sw")
     arts = load_articles()
     if not arts:
         return
@@ -1308,8 +1451,9 @@ def build_blog(urls):
         body, ld = article_page(a, arts)
         pages.append((f"/msaada/{a['slug']}/", f"msaada/{a['slug']}/index.html", f"{a['title']} | NEGO Technologies", a["desc"], body, ld, "article"))
     for path, file, title, desc, body, ld, ogt in pages:
-        html = head(_html.escape(title), _html.escape(desc), path, lang="sw", ogtype=ogt) + ld + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Ruka hadi maudhui</a>\n\n"
-        html += body.replace("{HEADER}", header("/msaada/", path)) + "\n" + FOOTER.replace("MAINVER", ver("assets/main.js"))
+        html = head(_html.escape(title), _html.escape(desc), path, lang="sw", ogtype=ogt, url_path=path) + ui_script("sw") + ld + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
+        html += body.replace("{HEADER}", header("/msaada/", path, "sw")) + "\n" + FOOTER.replace("MAINVER", ver("assets/main.js"))
+        html = localise_links(translate(fill_bindings(html, _sw_data), "sw"), "sw")
         out = ROOT / file
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
@@ -1319,18 +1463,23 @@ def build_blog(urls):
 
 def build():
     urls = []
-    for path, file, title, desc, body, ph in PAGES:
-        active = "/services/" if path in ("/social-media/", "/websites/", "/ai/", "/digital-marketing/", "/graphic-design/") or path.startswith("/photography/") else path
-        html = head(title, desc, path) + (schema() if path == "/" else "") + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
-        if ph:
-            body = body.replace("{PAGEHERO}", page_hero(*ph))
-        body = body.replace("{HEADER}", header(active, path)).replace("{CTA}", CTA)
-        html += body + "\n" + FOOTER.replace("MAINVER", ver("assets/main.js"))
-        out = ROOT / file
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(html, encoding="utf-8")
-        urls.append(SITE + path)
-        print("built", file)
+    data = {l: site_data(l) for l in LANGS}
+    for lang in LANGS:
+        for path, file, title, desc, body, ph in PAGES:
+            if lang != "en" and path not in TRANSLATED[lang]:
+                continue
+            active = "/services/" if path in ("/social-media/", "/websites/", "/ai/", "/digital-marketing/", "/graphic-design/") or path.startswith("/photography/") else path
+            page = head(title, desc, path, lang) + ui_script(lang) + (schema() if path == "/" else "") + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
+            if ph:
+                body = body.replace("{PAGEHERO}", page_hero(*ph))
+            body = body.replace("{HEADER}", header(active, path, lang)).replace("{CTA}", CTA)
+            page += body + "\n" + FOOTER.replace("MAINVER", ver("assets/main.js"))
+            page = localise_links(translate(fill_bindings(page, data[lang]), lang), lang)
+            out = ROOT / (PREFIX[lang].strip("/") + "/" + file if PREFIX[lang] else file)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(page, encoding="utf-8")
+            urls.append(SITE + PREFIX[lang] + path)
+            print("built", out.relative_to(ROOT))
     build_blog(urls)
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

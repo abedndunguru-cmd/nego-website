@@ -1,0 +1,234 @@
+{
+  "hero": {
+    "line": "Huduma za IT na kidijitali · Tanzania",
+    "title": "Teknolojia inayoipeleka biashara yako *mbele*.",
+    "text": "NEGO Technologies ni kampuni ya huduma za IT na kidijitali Tanzania. Websites, maudhui ya AI, mitandao ya kijamii, masoko ya kidijitali, picha na video, na design, vyote mahali pamoja, kutoka wazo hadi uhalisia.",
+    "primary": "Weka oda WhatsApp",
+    "secondary": "Ona kazi zetu"
+  },
+  "home": {
+    "servicesTitle": "Tunachofanya *kwako*",
+    "workTitle": "Kazi *zetu*"
+  },
+  "pages": {
+    "services": {
+      "title": "Huduma *zetu*",
+      "text": "Websites na IT, maudhui ya AI, mitandao ya kijamii, mafunzo ya kompyuta, masoko ya kidijitali, picha na video, na graphic design. Kila kitu biashara yako inahitaji, kutoka timu moja."
+    },
+    "work": {
+      "title": "Kazi *zetu*",
+      "text": "Miradi halisi kwa wateja halisi kote Tanzania."
+    },
+    "about": {
+      "title": "Kuhusu *sisi*",
+      "text": "Kampuni huru ya huduma za IT na kidijitali Tanzania."
+    },
+    "contact": {
+      "title": "Tuongee *sasa*",
+      "text": "Weka oda ya huduma au uliza swali. Tunajibu kwenye WhatsApp."
+    }
+  },
+  "contact": {
+    "location": "Dar es Salaam, Tanzania"
+  },
+  "intro": {
+    "kicker": "Kuhusu sisi",
+    "title": "Timu moja kwa mahitaji yako yote ya *kidijitali*.",
+    "text": "NEGO Technologies ni kampuni ya huduma za IT na kidijitali Tanzania. Kuanzia websites na AI hadi mitandao ya kijamii, mafunzo, picha na video, na design, tunageuza mawazo yako kuwa matokeo.",
+    "alt": "Mwanzilishi na Mkurugenzi Mtendaji wa NEGO Technologies akiwa ofisini",
+    "badge": "Mwanzilishi na CEO",
+    "button": "Zaidi kuhusu sisi"
+  },
+  "why": [
+    {
+      "icon": "team",
+      "title": "Timu moja, ujuzi wote",
+      "text": "Websites, maudhui ya AI, mitandao ya kijamii, mafunzo na design kutoka timu moja, ili brand yako ionekane sawa kila mahali."
+    },
+    {
+      "icon": "star",
+      "title": "Kazi halisi za wateja",
+      "text": "Kuanzia website ya Ahava Secondary School hadi lori la kusambaza bidhaa lililobrandiwa kikamilifu, kazi zetu ni miradi halisi kwa wateja halisi."
+    },
+    {
+      "icon": "chat",
+      "title": "Rahisi kutufikia",
+      "text": "Weka oda, uliza maswali na ufuatilie kwenye WhatsApp, njia unayoitumia kuwasiliana kila siku."
+    },
+    {
+      "icon": "pin",
+      "title": "Hapa na mtandaoni",
+      "text": "Tuko Tanzania, tunafanya kazi mahali ulipo au mtandaoni."
+    }
+  ],
+  "services": [
+    {
+      "icon": "code",
+      "name": "Websites na Huduma za IT",
+      "description": "Websites za kampuni, shule na biashara, portfolio, na ushauri wa IT wa vitendo.",
+      "button": "Ona vifurushi na bei",
+      "points": [
+        "Websites za maelezo ya kampuni, CMS na maduka ya mtandaoni",
+        "Zinafanya kazi kwenye simu, tablet na kompyuta",
+        "Website ya ukurasa mmoja kuanzia TSh 250,000"
+      ]
+    },
+    {
+      "icon": "ai",
+      "name": "Maudhui ya AI na Mafunzo",
+      "description": "Tunatengeneza video, picha, websites, apps na maudhui mengine ya kidijitali kwa AI, na tunafundisha watu kutumia zana za AI kwa lugha rahisi ya kila siku.",
+      "button": "Zungumza nasi kuhusu AI",
+      "points": [
+        "Video na picha za AI kwa brand yako",
+        "Websites, apps na maudhui ya kidijitali kwa zana za AI",
+        "Masomo rahisi ya AI kwa mtu binafsi, timu na biashara"
+      ]
+    },
+    {
+      "icon": "social",
+      "name": "Usimamizi wa Mitandao ya Kijamii",
+      "description": "Tunapanga, tunabuni na kuchapisha posts zako, tunawajibu wateja wako na kukuletea ripoti kila mwezi. Vifurushi vitatu: Standard, Elite na Premium.",
+      "button": "Ona vifurushi na bei",
+      "details": "Chagua kifurushi kulingana na mitandao unayotumia, maudhui unayohitaji na muda unaotaka tutumie kuongea na wateja wako.",
+      "points": [
+        "Instagram, Facebook, TikTok na LinkedIn",
+        "Posts, carousels, Reels na Stories",
+        "Malipo ya mwezi au mwaka, punguzo la 10% kwa mwaka"
+      ]
+    },
+    {
+      "icon": "training",
+      "name": "Mafunzo ya Kompyuta",
+      "description": "Masomo binafsi na mkufunzi wako: Word, Excel, PowerPoint, misingi ya kompyuta, kusakinisha programu na kutatua matatizo ya kawaida.",
+      "button": "Weka somo"
+    },
+    {
+      "icon": "marketing",
+      "name": "Masoko ya Kidijitali",
+      "description": "Kozi ya vitendo ya siku 7 inayowafundisha wafanyabiashara kuwafikia wateja sahihi kwenye Instagram, Facebook na WhatsApp Business, na kugeuza maulizo kuwa oda zilizolipwa.",
+      "button": "Ona kozi",
+      "points": [
+        "Instagram, Facebook na WhatsApp Business",
+        "Meta Ads na kufuatilia gharama ya kila oda",
+        "Siku 7, TSh 350,000 kwa kozi nzima"
+      ]
+    },
+    {
+      "icon": "camera",
+      "name": "Picha na Video",
+      "description": "Kupiga picha, kurekodi na kuedit video za matukio ya makampuni, harusi, familia na programu za mafunzo.",
+      "button": "Ona vifurushi na bei",
+      "points": [
+        "Matukio ya makampuni, mikutano na uzinduzi",
+        "Harusi, send-off na sherehe za familia",
+        "Picha za mtu binafsi, mahafali na familia"
+      ]
+    },
+    {
+      "icon": "palette",
+      "name": "Graphic Design",
+      "description": "Logo, posters, flyers, brochures na branding ya magari zinazoifanya biashara yako ionekane ya kitaalamu na rahisi kutambulika.",
+      "button": "Ona bei za design",
+      "points": [
+        "Logo na brand kits",
+        "Posters, flyers na brochures",
+        "Branding ya magari, vani na malori"
+      ]
+    }
+  ],
+  "process": {
+    "title": "Jinsi tunavyofanya kazi",
+    "steps": [
+      {
+        "title": "Tuandikie",
+        "text": "Tuma ujumbe WhatsApp au jaza fomu ukieleza tarehe na unachohitaji."
+      },
+      {
+        "title": "Mpango na bei",
+        "text": "Tunakubaliana maelezo, muda na bei kabla kazi haijaanza."
+      },
+      {
+        "title": "Tunatengeneza",
+        "text": "Kupiga picha, kuedit, kubuni au kujenga, kwa umakini wa timu yetu."
+      },
+      {
+        "title": "Unapokea",
+        "text": "Website, maudhui, kampeni au ujuzi wako mpya, tayari kutumia na kushiriki."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "Ninawekaje oda ya huduma?",
+      "a": "Bonyeza kitufe chini ya huduma yoyote, jaza fomu fupi, na WhatsApp itafunguka na ombi lako tayari kutumwa. Tunajibu WhatsApp kuthibitisha maelezo."
+    },
+    {
+      "q": "Ninaagizaje kitabu cha mafunzo?",
+      "a": "Bonyeza “Agiza kwenye WhatsApp” chini ya kitabu. Tutakujibu na maelekezo ya malipo."
+    },
+    {
+      "q": "Mnafanya kazi mtandaoni?",
+      "a": "Ndiyo. Tunafanya kazi mahali ulipo Tanzania, na mtandaoni kwa websites, masoko ya kidijitali na mafunzo."
+    }
+  ],
+  "cta": {
+    "title": "Uko tayari *kuanza* mradi wako?",
+    "text": "Tuambie unachohitaji. Tunajibu kwenye WhatsApp."
+  },
+  "footer": {
+    "text": "Huduma za IT na kidijitali Tanzania: websites, maudhui ya AI, mitandao ya kijamii, mafunzo ya kompyuta, masoko ya kidijitali, picha na video, na graphic design."
+  },
+  "about": {
+    "title": "Kuhusu NEGO Technologies",
+    "text": "Sisi ni kampuni huru ya huduma za IT na kidijitali Tanzania. Timu moja inashughulikia teknolojia, maudhui na ujuzi wako, ili brand yako isimulie hadithi moja kila mahali.",
+    "facts": [
+      {
+        "text": "huduma chini ya paa moja: web na IT, AI, mitandao ya kijamii, mafunzo, masoko, picha na design"
+      },
+      {
+        "big": "Ya 3",
+        "text": "kitaifa: Ahava Secondary School, mteja wetu wa website, kwenye matokeo ya Kidato cha Nne 2025"
+      },
+      {
+        "text": "tuko Tanzania, tunafanya kazi mahali ulipo au mtandaoni"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "image": "/uploads/ahava-school.webp",
+      "category": "Ubunifu wa website",
+      "kind": "Mradi wa mteja",
+      "description": "NEGO Technologies ilibuni website ya Ahava Secondary School iliyoko Kibondo, Kigoma. Shule ilishika nafasi ya tatu kitaifa kwenye mtihani wa Kidato cha Nne 2025.",
+      "result": "Nafasi ya tatu kitaifa, Kidato cha Nne 2025",
+      "linkLabel": "Tembelea website ya shule",
+      "alt": "Wanafunzi wa Ahava Secondary School wakiwa wamesimama nje ya shule"
+    },
+    {
+      "image": "/uploads/corporate-team.webp",
+      "category": "Ubunifu wa website",
+      "kind": "Mradi wa mteja",
+      "description": "NEGO Technologies ilibuni website ya The Eagles Auditors, kampuni ya ukaguzi, kodi na ushauri iliyoko Mikocheni, Dar es Salaam. Website inaonyesha huduma zao, timu na nafasi za kazi, pamoja na fomu ya kuomba ushauri na ya kujiunga na taarifa kwa email.",
+      "result": "Nyumba ya kitaalamu kwa kampuni ya ukaguzi, kodi na ushauri",
+      "linkLabel": "Tembelea website",
+      "alt": "Timu ya The Eagles Auditors, Dar es Salaam"
+    },
+    {
+      "image": "/uploads/banyenzako-truck-branding.webp",
+      "category": "Branding ya gari",
+      "kind": "Mradi wa mteja",
+      "description": "Branding ya lori la baridi la Banyenzako Fishing linalosambaza samaki wabichi kutoka Ziwa Tanganyika: logo, mchoro wa chini ya maji, ujumbe wa usafirishaji wa baridi na namba ya mawasiliano.",
+      "result": "Lori linaloitangaza biashara kila safari",
+      "linkLabel": "Ona bei za graphic design",
+      "alt": "Lori la baridi la Banyenzako Fishing lililobrandiwa na NEGO Technologies"
+    },
+    {
+      "image": "/uploads/wedding-photography.webp",
+      "title": "Sherehe ya Harusi",
+      "category": "Picha za harusi",
+      "kind": "Mradi wa mteja",
+      "description": "Picha za harusi na NEGO Technologies. Bwana na bibi harusi wamesimama pamoja mbele ya kanisa huku mgeni akinyoosha mkono mbele.",
+      "alt": "Bwana na bibi harusi wakitabasamu wakiwa wameshika vyeti vya ndoa kanisani huku wageni wakishangilia"
+    }
+  ]
+}

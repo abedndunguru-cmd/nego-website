@@ -975,3 +975,616 @@ content:
       - { name: serviceLabel, label: Maandishi ya kitufe cha huduma, type: string }
       - { name: draft, label: Rasimu (usichapishe bado), type: boolean, default: false }
       - { name: body, label: Makala, type: rich-text, options: { format: markdown } }
+  # ---------------- TRANSLATIONS (SW / FR) ----------------
+  # Text only. Prices, photos and links come from "Website content" for every language.
+  - name: site_sw
+    label: 'Tafsiri: Kiswahili (kurasa kuu)'
+    type: file
+    path: content/site.sw.json
+    format: json
+    fields:
+    - name: hero
+      label: Top of page (hero)
+      type: object
+      fields:
+      - name: line
+        label: Small line above the heading
+        type: string
+        description: e.g. IT & digital services · Tanzania
+      - name: title
+        label: Main heading
+        type: string
+        description: Keep it short. Put *stars* around one word to make it gold italic, e.g. We capture your *moments*
+      - name: text
+        label: Text under the heading
+        type: text
+      - name: primary
+        label: Blue button text (opens WhatsApp)
+        type: string
+      - name: secondary
+        label: Second button text (goes to Portfolio)
+        type: string
+    - name: intro
+      label: 'Home: About section under the top (also used on the About page)'
+      type: object
+      fields:
+      - name: kicker
+        label: Small line above the heading
+        type: string
+      - name: title
+        label: Heading
+        type: string
+        description: Put *stars* around one word to make it blue italic
+      - name: text
+        label: Paragraph
+        type: text
+      - name: image
+        label: Picha (usibadilishe, inaunganisha tafsiri)
+        type: string
+        description: A portrait photo works best, e.g. you at work
+      - name: alt
+        label: Photo description
+        type: string
+      - name: badge
+        label: Badge on the photo
+        type: string
+        description: e.g. Since 2019. Leave empty to hide
+      - name: button
+        label: Button text
+        type: string
+    - name: why
+      label: Why NEGO (what makes you different)
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: text
+        label: Short explanation
+        type: text
+      - name: icon
+        label: Icon (usibadilishe, inaunganisha tafsiri)
+        type: select
+        options: &id001
+          values:
+          - value: team
+            label: Team
+          - value: star
+            label: Star
+          - value: chat
+            label: Chat
+          - value: pin
+            label: Location pin
+          - value: clock
+            label: Clock
+          - value: camera
+            label: Camera
+          - value: code
+            label: Website / code
+          - value: ai
+            label: AI sparkle
+    - name: home
+      label: 'Home: section headings'
+      type: object
+      fields:
+      - name: servicesTitle
+        label: Services heading
+        type: string
+        description: Put *stars* around one word for italic
+      - name: workTitle
+        label: Work heading
+        type: string
+    - name: pages
+      label: Page banners (title and text at the top of each page)
+      type: object
+      fields:
+      - name: services
+        label: Services page
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: work
+        label: Work page
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: training
+        label: Training page
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: about
+        label: About page
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: contact
+        label: Contact page
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+    - name: contact
+      label: Contact details
+      type: object
+      fields:
+      - name: location
+        label: Location
+        type: string
+        description: e.g. Dar es Salaam, Tanzania. Leave empty to hide
+      - name: hours
+        label: Working hours
+        type: string
+        description: e.g. Mon–Sat, 8:00–18:00. Leave empty to hide
+      - name: payments
+        label: Payment methods
+        type: string
+        description: e.g. M-Pesa, Airtel Money, Mixx by Yas, bank transfer. Leave empty to hide
+    - name: services
+      label: Services
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: Service name
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: button
+        label: Button text
+        type: string
+        description: e.g. Book photography
+      - name: details
+        label: Longer description (Services page)
+        type: text
+      - name: points
+        label: Key points (Services page)
+        type: string
+        list: true
+      - name: image
+        label: Picha (usibadilishe, inaunganisha tafsiri)
+        type: string
+        description: Optional. Without a photo the icon is shown
+      - name: icon
+        label: Icon (usibadilishe, inaunganisha tafsiri)
+        type: select
+        options: &id002
+          values:
+          - value: camera
+            label: Camera
+          - value: code
+            label: Website / code
+          - value: marketing
+            label: Megaphone
+          - value: training
+            label: Graduation cap
+          - value: ai
+            label: AI sparkle
+          - value: social
+            label: Social media
+          - value: palette
+            label: Design palette
+          - value: studio
+            label: Briefcase
+    - name: projects
+      label: Portfolio projects
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: Project name (shown on the card)
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: string
+        description: e.g. Wedding photography
+      - name: kind
+        label: Project type
+        type: select
+        options: &id003
+          values:
+          - Client project
+          - Studio concept
+      - name: image
+        label: Picha (usibadilishe, inaunganisha tafsiri)
+        type: string
+      - name: alt
+        label: Photo description (for Google, not shown)
+        type: string
+        description: Describe what is in the photo in one sentence
+      - name: description
+        label: Project description
+        type: text
+        description: What the client needed and what you did
+      - name: result
+        label: Result (optional)
+        type: string
+        description: A short real outcome, e.g. Third nationally in 2025
+      - name: linkLabel
+        label: Link button text
+        type: string
+        description: e.g. Visit school website
+    - name: process
+      label: How we work
+      type: object
+      fields:
+      - name: title
+        label: Heading
+        type: string
+      - name: steps
+        label: Steps
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Step title
+          type: string
+        - name: text
+          label: Step description
+          type: text
+    - name: about
+      label: About section
+      type: object
+      fields:
+      - name: title
+        label: Heading
+        type: string
+      - name: text
+        label: Paragraph
+        type: text
+      - name: facts
+        label: Highlight boxes
+        type: object
+        list: true
+        fields:
+        - name: big
+          label: Big text (short, e.g. 4 or 3rd)
+          type: string
+        - name: text
+          label: Description
+          type: string
+    - name: faq
+      label: Questions (FAQ)
+      type: object
+      list: true
+      fields:
+      - name: q
+        label: Question
+        type: string
+        required: true
+      - name: a
+        label: Answer
+        type: text
+    - name: cta
+      label: Blue 'Ready to start' box (bottom of pages)
+      type: object
+      fields:
+      - name: title
+        label: Heading
+        type: string
+        description: Put *stars* around one word for gold italic
+      - name: text
+        label: Text
+        type: string
+    - name: footer
+      label: Footer
+      type: object
+      fields:
+      - name: text
+        label: Short text under the logo
+        type: text
+  - name: site_fr
+    label: 'Tafsiri: Français (kurasa kuu)'
+    type: file
+    path: content/site.fr.json
+    format: json
+    fields:
+    - name: hero
+      label: Top of page (hero)
+      type: object
+      fields:
+      - name: line
+        label: Small line above the heading
+        type: string
+        description: e.g. IT & digital services · Tanzania
+      - name: title
+        label: Main heading
+        type: string
+        description: Keep it short. Put *stars* around one word to make it gold italic, e.g. We capture your *moments*
+      - name: text
+        label: Text under the heading
+        type: text
+      - name: primary
+        label: Blue button text (opens WhatsApp)
+        type: string
+      - name: secondary
+        label: Second button text (goes to Portfolio)
+        type: string
+    - name: intro
+      label: 'Home: About section under the top (also used on the About page)'
+      type: object
+      fields:
+      - name: kicker
+        label: Small line above the heading
+        type: string
+      - name: title
+        label: Heading
+        type: string
+        description: Put *stars* around one word to make it blue italic
+      - name: text
+        label: Paragraph
+        type: text
+      - name: image
+        label: Picha (usibadilishe, inaunganisha tafsiri)
+        type: string
+        description: A portrait photo works best, e.g. you at work
+      - name: alt
+        label: Photo description
+        type: string
+      - name: badge
+        label: Badge on the photo
+        type: string
+        description: e.g. Since 2019. Leave empty to hide
+      - name: button
+        label: Button text
+        type: string
+    - name: why
+      label: Why NEGO (what makes you different)
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: text
+        label: Short explanation
+        type: text
+      - name: icon
+        label: Icon (usibadilishe, inaunganisha tafsiri)
+        type: select
+        options: *id001
+    - name: home
+      label: 'Home: section headings'
+      type: object
+      fields:
+      - name: servicesTitle
+        label: Services heading
+        type: string
+        description: Put *stars* around one word for italic
+      - name: workTitle
+        label: Work heading
+        type: string
+    - name: pages
+      label: Page banners (title and text at the top of each page)
+      type: object
+      fields:
+      - name: services
+        label: Services page
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: work
+        label: Work page
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: training
+        label: Training page
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: about
+        label: About page
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: contact
+        label: Contact page
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+    - name: contact
+      label: Contact details
+      type: object
+      fields:
+      - name: location
+        label: Location
+        type: string
+        description: e.g. Dar es Salaam, Tanzania. Leave empty to hide
+      - name: hours
+        label: Working hours
+        type: string
+        description: e.g. Mon–Sat, 8:00–18:00. Leave empty to hide
+      - name: payments
+        label: Payment methods
+        type: string
+        description: e.g. M-Pesa, Airtel Money, Mixx by Yas, bank transfer. Leave empty to hide
+    - name: services
+      label: Services
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: Service name
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: button
+        label: Button text
+        type: string
+        description: e.g. Book photography
+      - name: details
+        label: Longer description (Services page)
+        type: text
+      - name: points
+        label: Key points (Services page)
+        type: string
+        list: true
+      - name: image
+        label: Picha (usibadilishe, inaunganisha tafsiri)
+        type: string
+        description: Optional. Without a photo the icon is shown
+      - name: icon
+        label: Icon (usibadilishe, inaunganisha tafsiri)
+        type: select
+        options: *id002
+    - name: projects
+      label: Portfolio projects
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: Project name (shown on the card)
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: string
+        description: e.g. Wedding photography
+      - name: kind
+        label: Project type
+        type: select
+        options: *id003
+      - name: image
+        label: Picha (usibadilishe, inaunganisha tafsiri)
+        type: string
+      - name: alt
+        label: Photo description (for Google, not shown)
+        type: string
+        description: Describe what is in the photo in one sentence
+      - name: description
+        label: Project description
+        type: text
+        description: What the client needed and what you did
+      - name: result
+        label: Result (optional)
+        type: string
+        description: A short real outcome, e.g. Third nationally in 2025
+      - name: linkLabel
+        label: Link button text
+        type: string
+        description: e.g. Visit school website
+    - name: process
+      label: How we work
+      type: object
+      fields:
+      - name: title
+        label: Heading
+        type: string
+      - name: steps
+        label: Steps
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Step title
+          type: string
+        - name: text
+          label: Step description
+          type: text
+    - name: about
+      label: About section
+      type: object
+      fields:
+      - name: title
+        label: Heading
+        type: string
+      - name: text
+        label: Paragraph
+        type: text
+      - name: facts
+        label: Highlight boxes
+        type: object
+        list: true
+        fields:
+        - name: big
+          label: Big text (short, e.g. 4 or 3rd)
+          type: string
+        - name: text
+          label: Description
+          type: string
+    - name: faq
+      label: Questions (FAQ)
+      type: object
+      list: true
+      fields:
+      - name: q
+        label: Question
+        type: string
+        required: true
+      - name: a
+        label: Answer
+        type: text
+    - name: cta
+      label: Blue 'Ready to start' box (bottom of pages)
+      type: object
+      fields:
+      - name: title
+        label: Heading
+        type: string
+        description: Put *stars* around one word for gold italic
+      - name: text
+        label: Text
+        type: string
+    - name: footer
+      label: Footer
+      type: object
+      fields:
+      - name: text
+        label: Short text under the logo
+        type: text

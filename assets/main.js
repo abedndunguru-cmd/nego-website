@@ -11,10 +11,32 @@ const src = p => { p = String(p || ''); return /^(https?:)?\//.test(p) ? p : '/'
 const slug = t => String(t).toLowerCase().normalize('NFKD').replace(/&/g,'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
 const list = v => Array.isArray(v) ? v.filter(Boolean) : [];
 const get = (o, path) => path.split('.').reduce((a, k) => a == null ? a : a[k], o);
+const LANG = window.LANG || 'en';
+const LANG_BASE = LANG === 'en' ? '' : '/' + LANG;
+const LANG_PAGES = window.LANG_PAGES || [];
+// t('Text {x}', {x}) → translated UI text for this page's language (falls back to English)
+const t = (s, vars) => { let out = (window.I18N || {})[s] || s; if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m); return out; };
+// Point site links at this language's version when that page exists in it
+const localise = (root=document) => { if (!LANG_BASE) return; $$('a[href^="/"]:not([hreflang])', root).forEach(a => {
+  const u = new URL(a.getAttribute('href'), location.origin);
+  if (u.pathname.startsWith(LANG_BASE + '/') || !LANG_PAGES.includes(u.pathname)) return;
+  a.setAttribute('href', LANG_BASE + u.pathname + u.search + u.hash); }); };
+// Overlay a translation file on the English data: text comes from the overlay, prices and numbers from site.json
+function mergeLang(base, over){
+  if (Array.isArray(base) && Array.isArray(over)) {
+    const key = ['icon', 'image'].find(k => over.length && over.every(o => o && typeof o === 'object' && o[k]));
+    return base.map((b, i) => { const o = key ? over.find(x => x[key] === (b || {})[key]) : over[i]; return o === undefined ? b : mergeLang(b, o); });
+  }
+  if (base && over && typeof base === 'object' && typeof over === 'object' && !Array.isArray(base)) {
+    const out = {...base}; for (const k in over) out[k] = k in base ? mergeLang(base[k], over[k]) : over[k]; return out;
+  }
+  if (typeof over === 'string') return over.trim() ? over : base;
+  return base;
+}
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let WA = '255717460096';
 const wa = text => 'https://wa.me/' + WA + (text ? '?text=' + encodeURIComponent(text) : '');
-const tsh = n => 'TSh ' + Number(n).toLocaleString('en');
+const tsh = n => LANG === 'fr' ? Number(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' TSh' : 'TSh ' + Number(n).toLocaleString('en');
 const html = (sel, markup) => { const el = $(sel); if (el) el.innerHTML = markup; return el; };
 const hide = (sel, h) => { const el = $(sel); if (el) el.hidden = h; };
 
@@ -74,7 +96,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(fa
 const dropBtn = $('.menu-toggle'), drop = $('.has-menu');
 function setDrop(open){ if (!dropBtn) return; dropBtn.setAttribute('aria-expanded', open); drop.classList.toggle('open', open); }
 if (dropBtn) {
-  const hoverMode = matchMedia('(hover: hover) and (min-width: 1101px)').matches;
+  const hoverMode = matchMedia('(hover: hover) and (min-width: 1281px)').matches;
   // With a mouse the menu is already open from hovering, so a click keeps it open; keyboard and touch toggle it.
   dropBtn.onclick = e => { e.stopPropagation(); if (hoverMode && e.detail > 0) setDrop(true); else setDrop(dropBtn.getAttribute('aria-expanded') !== 'true'); };
   document.addEventListener('click', e => { if (!drop.contains(e.target)) setDrop(false); });
@@ -86,30 +108,30 @@ if (dropBtn) {
 
 /* ---------- Modal ---------- */
 const modal = $('#modal'), box = $('#body');
-function show(markup, cls){ modal.className = cls || ''; box.onclick = null; box.innerHTML = markup; if (!modal.open) modal.showModal(); }
+function show(markup, cls){ modal.className = cls || ''; box.onclick = null; box.innerHTML = markup; localise(box); if (!modal.open) modal.showModal(); }
 $('.close').onclick = () => modal.close();
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
 
 /* ---------- Booking → WhatsApp ---------- */
 function bookingMessage(service, d){
-  const lines = ['Hi NEGO Technologies, I would like to book: ' + service, '', 'Name: ' + d.name.trim()];
-  if (d.day) lines.push('Preferred date: ' + d.day);
-  if (d.location && d.location.trim()) lines.push('Location: ' + d.location.trim());
+  const lines = [t('Hi NEGO Technologies, I would like to book: {service}', {service}), '', t('Name: {v}', {v: d.name.trim()})];
+  if (d.day) lines.push(t('Preferred date: {v}', {v: d.day}));
+  if (d.location && d.location.trim()) lines.push(t('Location: {v}', {v: d.location.trim()}));
   lines.push('', d.brief.trim());
   return wa(lines.join('\n'));
 }
 function sent(url){
-  show('<h2 id="dialog-title">Almost done</h2><p>WhatsApp has opened with your request. Press <strong>Send</strong> there and we will reply to confirm the details.</p><a class="pill" href="'+esc(url)+'" target="_blank" rel="noopener">Open WhatsApp again ↗</a>');
+  show('<h2 id="dialog-title">'+t('Almost done')+'</h2><p>'+t('WhatsApp has opened with your request. Press <strong>Send</strong> there and we will reply to confirm the details.')+'</p><a class="pill" href="'+esc(url)+'" target="_blank" rel="noopener">'+t('Open WhatsApp again ↗')+'</a>');
 }
 const today = () => { const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); return t.toISOString().slice(0,10); };
 function openBooking(service){
   show('<h2 id="dialog-title">'+esc(service)+'</h2>'+
-    '<p class="note">Fill this in and WhatsApp will open with your request ready to send.</p>'+
-    '<form><label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>'+
-    '<label>Preferred date<input name="day" type="date" min="'+today()+'"></label>'+
-    '<label>Location or online<input name="location" maxlength="180" placeholder="Town, venue or online"></label>'+
-    '<label>Tell us about your project<textarea name="brief" maxlength="1500" required></textarea></label>'+
-    '<button class="pill" type="submit">Send on WhatsApp ↗</button></form>');
+    '<p class="note">'+t('Fill this in and WhatsApp will open with your request ready to send.')+'</p>'+
+    '<form><label>'+t('Your name')+'<input name="name" autocomplete="name" maxlength="120" required></label>'+
+    '<label>'+t('Preferred date')+'<input name="day" type="date" min="'+today()+'"></label>'+
+    '<label>'+t('Location or online')+'<input name="location" maxlength="180" placeholder="'+esc(t('Town, venue or online'))+'"></label>'+
+    '<label>'+t('Tell us about your project')+'<textarea name="brief" maxlength="1500" required></textarea></label>'+
+    '<button class="pill" type="submit">'+t('Send on WhatsApp ↗')+'</button></form>');
   const form = box.querySelector('form');
   form.onsubmit = e => { e.preventDefault(); const url = bookingMessage(service, Object.fromEntries(new FormData(form))); window.open(url, '_blank', 'noopener'); sent(url); };
   box.querySelector('input').focus();
@@ -148,7 +170,7 @@ function render(data){
   // Services: home cards
   const svcHref = s => s.link || (s.icon === 'training' ? '/training/' : '/services/#'+slug(s.name));
   html('#svc-grid', services.map(s => '<a class="svc-card reveal" href="'+esc(svcHref(s))+'">'+
-    '<span class="service-symbol">'+icon(s.icon)+'</span><h3>'+esc(s.name)+'</h3><p>'+esc(s.description)+'</p><span class="text-link">Learn more →</span></a>').join(''));
+    '<span class="service-symbol">'+icon(s.icon)+'</span><h3>'+esc(s.name)+'</h3><p>'+esc(s.description)+'</p><span class="text-link">'+t('Learn more →')+'</span></a>').join(''));
 
   // Services: detail blocks (services page, training page)
   const detail = $('#svc-detail');
@@ -162,7 +184,7 @@ function render(data){
       return '<article class="svc-row reveal'+(i % 2 ? ' flip' : '')+'" id="'+slug(s.name)+'">'+pic+
         '<div><h2>'+esc(s.name)+'</h2><p class="lead">'+esc(s.description)+'</p>'+(s.details ? '<p>'+esc(s.details)+'</p>' : '')+
         (pts.length ? '<ul class="ticks">'+pts.map(p => '<li>'+esc(p)+'</li>').join('')+'</ul>' : '')+
-        (s.link ? '<a class="pill" href="'+esc(s.link)+'">'+esc(s.button || 'Learn more')+' →</a>' : '<button class="pill request" data-service="'+esc(s.name)+'">'+esc(s.button || 'Book this service')+' →</button>')+'</div></article>';
+        (s.link ? '<a class="pill" href="'+esc(s.link)+'">'+esc(s.button || t('Learn more'))+' →</a>' : '<button class="pill request" data-service="'+esc(s.name)+'">'+esc(s.button || t('Book this service'))+' →</button>')+'</div></article>';
     }).join('');
     detail.querySelectorAll('.request').forEach(b => b.onclick = () => openBooking(b.dataset.service));
     if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 60); }
@@ -174,11 +196,11 @@ function render(data){
     shelf.innerHTML = list(data.books).map(b => {
       const free = !Number(b.price);
       const action = free
-        ? (b.file ? '<a class="pill small" href="'+esc(src(b.file))+'" download>Download (PDF) ↓</a>' : '')
-        : '<a class="pill small" target="_blank" rel="noopener" href="'+esc(wa('Hi, I\'d like to order "'+b.title+'" for '+tsh(b.price)+'. Please send me the payment details.'))+'">Order on WhatsApp</a>';
+        ? (b.file ? '<a class="pill small" href="'+esc(src(b.file))+'" download>'+t('Download (PDF) ↓')+'</a>' : '')
+        : '<a class="pill small" target="_blank" rel="noopener" href="'+esc(wa(t('Hi, I would like to order "{title}" for {price}. Please send me the payment details.', {title: b.title, price: tsh(b.price)})))+'">'+t('Order on WhatsApp')+'</a>';
       const cover = b.cover ? '<img src="'+esc(src(b.cover))+'" alt="" loading="lazy">' : esc(b.title);
       return '<article class="entry reveal"><span class="book-cover" aria-hidden="true">'+cover+'</span><h3>'+esc(b.title)+'</h3>'+
-        (b.description ? '<p class="desc">'+esc(b.description)+'</p>' : '')+'<p class="price">'+(free ? 'Free PDF' : esc(tsh(b.price)))+'</p>'+action+'</article>';
+        (b.description ? '<p class="desc">'+esc(b.description)+'</p>' : '')+'<p class="price">'+(free ? t('Free PDF') : esc(tsh(b.price)))+'</p>'+action+'</article>';
     }).join('');
   }
 
@@ -206,11 +228,11 @@ function render(data){
   const pk = data.packages || {}, pkItems = list(pk.items).filter(p => p.name);
   hide('#packages', !pkItems.length);
   html('#package-grid', pkItems.map(p =>
-    '<article class="package reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+
+    '<article class="package reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">'+t('Most popular')+'</span>' : '')+
     (p.service ? '<span class="svc">'+esc(p.service)+'</span>' : '')+'<h3>'+esc(p.name)+'</h3>'+
-    (Number(p.price) ? '<p class="from">Starting from</p><p class="amount">'+esc(tsh(p.price))+'</p>' : '<p class="from">Price on request</p>')+
+    (Number(p.price) ? '<p class="from">'+t('Starting from')+'</p><p class="amount">'+esc(tsh(p.price))+'</p>' : '<p class="from">'+t('Price on request')+'</p>')+
     '<ul>'+list(p.features).map(f => '<li>'+esc(typeof f === 'string' ? f : f.text)+'</li>').join('')+'</ul>'+
-    '<a class="pill" target="_blank" rel="noopener" href="'+esc(wa('Hi NEGO Technologies, I am interested in the "'+p.name+'" package'+(p.service ? ' ('+p.service+')' : '')+'.'))+'">Choose this package</a></article>').join(''));
+    '<a class="pill" target="_blank" rel="noopener" href="'+esc(wa(t('Hi NEGO Technologies, I am interested in the "{name}" package.', {name: p.name + (p.service ? ' (' + p.service + ')' : '')})))+'">'+t('Choose this package')+'</a></article>').join(''));
 
   // Process
   const steps = list((data.process || {}).steps).filter(s => s.title);
@@ -241,11 +263,11 @@ function render(data){
 
   // Contact details (contact page cards + footer list)
   const rows = [['wa', 'WhatsApp', c.whatsapp, wa()]];
-  if (c.email) rows.push(['mail', 'Email', c.email, 'mailto:'+c.email]);
+  if (c.email) rows.push(['mail', t('Email'), c.email, 'mailto:'+c.email]);
   if (ig) rows.push(['insta', 'Instagram', '@'+ig, 'https://www.instagram.com/'+ig+'/']);
-  if (c.location) rows.push(['pin', 'Location', c.location]);
-  if (c.hours) rows.push(['clock', 'Hours', c.hours]);
-  if (c.payments) rows.push(['card', 'Payments', c.payments]);
+  if (c.location) rows.push(['pin', t('Location'), c.location]);
+  if (c.hours) rows.push(['clock', t('Hours'), c.hours]);
+  if (c.payments) rows.push(['card', t('Payments'), c.payments]);
   const link = (v, href) => href ? '<a href="'+esc(href)+'"'+(href.startsWith('http') ? ' target="_blank" rel="noopener"' : '')+'>'+esc(v)+'</a>' : '<b>'+esc(v)+'</b>';
   html('#contact-cards', rows.map(([ic, k, v, href]) => '<div class="c-card reveal"><span class="why-ico">'+icon(ic)+'</span><span><small>'+esc(k)+'</small>'+link(v, href)+'</span></div>').join(''));
   html('#foot-contact', rows.map(([, k, v, href]) => '<li>'+link(v, href)+'</li>').join(''));
@@ -255,7 +277,7 @@ function render(data){
   const form = $('#book-form');
   if (form) {
     const sel = $('#book-service');
-    sel.innerHTML = services.map(s => '<option>'+esc(s.name)+'</option>').join('') + '<option>Something else</option>';
+    sel.innerHTML = services.map(s => '<option>'+esc(s.name)+'</option>').join('') + '<option>'+t('Something else')+'</option>';
     form.querySelector('[type=date]').min = today();
     form.onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(form)); const url = bookingMessage(d.service, d); window.open(url, '_blank', 'noopener'); sent(url); };
   }
@@ -269,6 +291,7 @@ function render(data){
   renderPhoto(data.photo);
   renderEvent(data.events);
   renderCarousel(projects, services);
+  localise();
   watchReveals();
 }
 
@@ -853,10 +876,10 @@ function openProject(p, services){
   box.querySelector('.art')?.classList.add('motion');
   box.querySelector('.play')?.remove();
   const actions = box.querySelector('.actions');
-  if (p.link) actions.insertAdjacentHTML('beforeend','<a class="pill" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+esc(p.linkLabel || 'Open project')+' ↗</a>');
+  if (p.link) actions.insertAdjacentHTML('beforeend','<a class="pill" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+esc(p.linkLabel || t('Open project'))+' ↗</a>');
   const book = document.createElement('button');
   book.type = 'button'; book.className = 'pill';
-  book.textContent = 'Request something similar';
+  book.textContent = t('Request something similar');
   book.onclick = () => openBooking(services.some(s => s.name === p.service) ? p.service : (p.category || p.title));
   actions.append(book);
 }
@@ -869,10 +892,10 @@ function renderGallery(g){
   if (!items.length || !grid) return;
   const cats = [...new Set(items.map(i => i.category).filter(Boolean))];
   const filter = $('#gallery-filter');
-  filter.innerHTML = cats.length > 1 ? ['All', ...cats].map((cat,i) => '<button type="button" aria-pressed="'+(i===0)+'" data-cat="'+esc(i ? cat : '')+'">'+esc(cat)+'</button>').join('') : '';
+  filter.innerHTML = cats.length > 1 ? [t('All'), ...cats].map((cat,i) => '<button type="button" aria-pressed="'+(i===0)+'" data-cat="'+esc(i ? cat : '')+'">'+esc(cat)+'</button>').join('') : '';
   const draw = cat => {
     const shown = items.filter(i => !cat || i.category === cat);
-    grid.innerHTML = shown.map((i,n) => '<button type="button" data-n="'+n+'" aria-label="Open photo: '+esc(i.alt || i.category || 'photo')+'"><img src="'+esc(src(i.image))+'" alt="'+esc(i.alt || '')+'" loading="lazy" decoding="async"></button>').join('');
+    grid.innerHTML = shown.map((i,n) => '<button type="button" data-n="'+n+'" aria-label="'+esc(t('Open photo: {v}', {v: i.alt || i.category || t('photo')}))+'"><img src="'+esc(src(i.image))+'" alt="'+esc(i.alt || '')+'" loading="lazy" decoding="async"></button>').join('');
     grid.querySelectorAll('button').forEach(b => b.onclick = () => openLightbox(shown, +b.dataset.n));
   };
   filter.querySelectorAll('button').forEach(b => b.onclick = () => {
@@ -899,10 +922,10 @@ function renderCarousel(projects, services){
   const slidesEl = $('.slides', carousel);
   if (!featured.length) { carousel.hidden = true; return; }
   slidesEl.innerHTML = featured.map((p,i) =>
-    '<div class="slide'+(i===0?' active':'')+'"'+(i?' inert':'')+' role="group" aria-roledescription="slide" aria-label="'+(i+1)+' of '+featured.length+'">'+
+    '<div class="slide'+(i===0?' active':'')+'"'+(i?' inert':'')+' role="group" aria-roledescription="slide" aria-label="'+esc(t('{n} of {total}', {n: i+1, total: featured.length}))+'">'+
     artHTML(p, true, 'featured-pos')+
-    '<p class="kicker">Featured '+esc(String(p.kind || 'project').toLowerCase())+'</p><h2>'+esc(p.title)+'</h2><p class="cat">'+esc(p.category)+'</p>'+
-    '<button type="button" class="pill" data-open="'+p.id+'">View project ↓</button></div>').join('');
+    '<p class="kicker">'+esc(t('Featured {kind}', {kind: String(p.kind || t('project')).toLowerCase()}))+'</p><h2>'+esc(p.title)+'</h2><p class="cat">'+esc(p.category)+'</p>'+
+    '<button type="button" class="pill" data-open="'+p.id+'">'+t('View project ↓')+'</button></div>').join('');
   slidesEl.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openProject(projects.find(p => p.id === b.dataset.open), services));
 
   const slides = [...slidesEl.children], count = $('.slide-count'), toggle = $('.toggle'), controls = $('.slide-controls');
@@ -917,7 +940,7 @@ function renderCarousel(projects, services){
   }
   function schedule(){
     clearInterval(timer);
-    toggle.textContent = state.paused ? 'Play' : 'Pause';
+    toggle.textContent = state.paused ? t('Play') : t('Pause');
     carousel.classList.toggle('motion-paused', state.paused || document.hidden);
     if (!state.paused && !document.hidden) timer = setInterval(() => go(1), SLIDE_SECONDS*1000);
   }
@@ -957,8 +980,9 @@ document.addEventListener('visibilitychange', syncVideo);
 $('#year').textContent = new Date().getFullYear();
 watchReveals();
 
-fetch('/content/site.json', {cache: 'no-cache'})
-  .then(r => { if (!r.ok) throw Error(r.status); return r.json(); })
+const getJSON = url => fetch(url, {cache: 'no-cache'}).then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
+getJSON('/content/site.json')
+  .then(base => LANG === 'en' ? base : getJSON('/content/site.' + LANG + '.json').then(over => mergeLang(base, over)).catch(() => base))
   .then(render)
   .catch(() => $$('.reveal').forEach(el => el.classList.add('in')));
 }
