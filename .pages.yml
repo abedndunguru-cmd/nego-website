@@ -1361,6 +1361,199 @@ content:
         label: Payment and other costs
         type: text
         list: true
+    - name: gd
+      label: Graphic design page (prices)
+      type: object
+      fields:
+      - name: title
+        label: Heading (put *word* for gold italic)
+        type: string
+      - name: text
+        label: Intro text
+        type: text
+      - name: featureTitle
+        label: Featured work title
+        type: string
+      - name: featureText
+        label: Featured work text
+        type: text
+      - name: featureAlt
+        label: Photo description
+        type: string
+      - name: logoIntro
+        label: Logo intro
+        type: text
+      - name: logos
+        label: Logo packages
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Name
+          type: string
+        - name: tagline
+          label: Short description
+          type: text
+        - name: highlights
+          label: Key points
+          type: string
+          list: true
+        - name: days
+          label: Working days
+          type: string
+      - name: logoCompare
+        label: Logo comparison rows
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: label
+          label: Row
+          type: string
+        - name: standard
+          label: Standard
+          type: string
+        - name: elite
+          label: Elite
+          type: string
+        - name: premium
+          label: Premium
+          type: string
+      - name: printIntro
+        label: Print design intro
+        type: text
+      - name: print
+        label: Posters, flyers, brochures, cards
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: name
+          label: Name
+          type: string
+        - name: text
+          label: Description
+          type: text
+        - name: items
+          label: Prices
+          type: object
+          list: true
+          fields:
+          - name: label
+            label: Item
+            type: string
+      - name: carIntro
+        label: Car branding intro
+        type: text
+      - name: car
+        label: Car branding prices
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Option
+          type: string
+        - name: note
+          label: Vehicles
+          type: string
+      - name: carNote
+        label: Car branding note
+        type: text
+      - name: steps
+        label: How it works
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: notes
+        label: Notes
+        type: text
+        list: true
+    - name: dm
+      label: Digital marketing course page
+      type: object
+      fields:
+      - name: eyebrow
+        label: Small line above heading
+        type: string
+      - name: title
+        label: Heading (put *word* for gold italic)
+        type: string
+      - name: text
+        label: Intro text
+        type: text
+      - name: howIntro
+        label: How it works intro
+        type: text
+      - name: how
+        label: How it works steps
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: exampleTitle
+        label: Example title
+        type: string
+      - name: exampleText
+        label: Example text
+        type: text
+      - name: exampleNote
+        label: Example note
+        type: text
+      - name: exampleDisclaimer
+        label: Example disclaimer
+        type: text
+      - name: scheduleIntro
+        label: Schedule intro
+        type: text
+      - name: schedule
+        label: Course days (in order)
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: lesson
+          label: Lesson
+          type: string
+        - name: task
+          label: Task you finish
+          type: text
+      - name: benefits
+        label: Why learn with NEGO
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: feeNote
+        label: Fee note
+        type: text
     - name: ct
       label: Computer training page (prices)
       type: object
@@ -2232,6 +2425,199 @@ content:
         label: Payment and other costs
         type: text
         list: true
+    - name: gd
+      label: Graphic design page (prices)
+      type: object
+      fields:
+      - name: title
+        label: Heading (put *word* for gold italic)
+        type: string
+      - name: text
+        label: Intro text
+        type: text
+      - name: featureTitle
+        label: Featured work title
+        type: string
+      - name: featureText
+        label: Featured work text
+        type: text
+      - name: featureAlt
+        label: Photo description
+        type: string
+      - name: logoIntro
+        label: Logo intro
+        type: text
+      - name: logos
+        label: Logo packages
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Name
+          type: string
+        - name: tagline
+          label: Short description
+          type: text
+        - name: highlights
+          label: Key points
+          type: string
+          list: true
+        - name: days
+          label: Working days
+          type: string
+      - name: logoCompare
+        label: Logo comparison rows
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: label
+          label: Row
+          type: string
+        - name: standard
+          label: Standard
+          type: string
+        - name: elite
+          label: Elite
+          type: string
+        - name: premium
+          label: Premium
+          type: string
+      - name: printIntro
+        label: Print design intro
+        type: text
+      - name: print
+        label: Posters, flyers, brochures, cards
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: name
+          label: Name
+          type: string
+        - name: text
+          label: Description
+          type: text
+        - name: items
+          label: Prices
+          type: object
+          list: true
+          fields:
+          - name: label
+            label: Item
+            type: string
+      - name: carIntro
+        label: Car branding intro
+        type: text
+      - name: car
+        label: Car branding prices
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Option
+          type: string
+        - name: note
+          label: Vehicles
+          type: string
+      - name: carNote
+        label: Car branding note
+        type: text
+      - name: steps
+        label: How it works
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: notes
+        label: Notes
+        type: text
+        list: true
+    - name: dm
+      label: Digital marketing course page
+      type: object
+      fields:
+      - name: eyebrow
+        label: Small line above heading
+        type: string
+      - name: title
+        label: Heading (put *word* for gold italic)
+        type: string
+      - name: text
+        label: Intro text
+        type: text
+      - name: howIntro
+        label: How it works intro
+        type: text
+      - name: how
+        label: How it works steps
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: exampleTitle
+        label: Example title
+        type: string
+      - name: exampleText
+        label: Example text
+        type: text
+      - name: exampleNote
+        label: Example note
+        type: text
+      - name: exampleDisclaimer
+        label: Example disclaimer
+        type: text
+      - name: scheduleIntro
+        label: Schedule intro
+        type: text
+      - name: schedule
+        label: Course days (in order)
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: lesson
+          label: Lesson
+          type: string
+        - name: task
+          label: Task you finish
+          type: text
+      - name: benefits
+        label: Why learn with NEGO
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: feeNote
+        label: Fee note
+        type: text
     - name: ct
       label: Computer training page (prices)
       type: object

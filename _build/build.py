@@ -19,7 +19,7 @@ import json as _j, re as _r, html as _h
 LANGS = ["en", "sw", "fr"]
 PREFIX = {"en": "", "sw": "/sw", "fr": "/fr"}
 LOCALE = {"en": "en_TZ", "sw": "sw_TZ", "fr": "fr_FR"}
-PHASE1 = {"/", "/services/", "/work/", "/about/", "/contact/", "/websites/", "/ai/", "/social-media/", "/training/"}
+PHASE1 = {"/", "/services/", "/work/", "/about/", "/contact/", "/websites/", "/ai/", "/social-media/", "/training/", "/digital-marketing/", "/graphic-design/"}
 TRANSLATED = {"sw": set(PHASE1), "fr": set(PHASE1)}
 
 
@@ -1451,9 +1451,9 @@ def build_blog(urls):
         body, ld = article_page(a, arts)
         pages.append((f"/msaada/{a['slug']}/", f"msaada/{a['slug']}/index.html", f"{a['title']} | NEGO Technologies", a["desc"], body, ld, "article"))
     for path, file, title, desc, body, ld, ogt in pages:
-        html = head(_html.escape(title), _html.escape(desc), path, lang="sw", ogtype=ogt, url_path=path) + ui_script("sw") + ld + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
+        html = head(_html.escape(title), _html.escape(desc), path, lang="sw", ogtype=ogt, url_path=path) + "<!--UI-->" + ld + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
         html += body.replace("{HEADER}", header("/msaada/", path, "sw")) + "\n" + FOOTER.replace("MAINVER", ver("assets/main.js"))
-        html = localise_links(translate(fill_bindings(html, _sw_data), "sw"), "sw")
+        html = localise_links(translate(fill_bindings(html, _sw_data), "sw"), "sw").replace("<!--UI-->", ui_script("sw"), 1)
         out = ROOT / file
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
@@ -1469,12 +1469,12 @@ def build():
             if lang != "en" and path not in TRANSLATED[lang]:
                 continue
             active = "/services/" if path in ("/social-media/", "/websites/", "/ai/", "/digital-marketing/", "/graphic-design/") or path.startswith("/photography/") else path
-            page = head(title, desc, path, lang) + ui_script(lang) + (schema() if path == "/" else "") + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
+            page = head(title, desc, path, lang) + "<!--UI-->" + (schema() if path == "/" else "") + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
             if ph:
                 body = body.replace("{PAGEHERO}", page_hero(*ph))
             body = body.replace("{HEADER}", header(active, path, lang)).replace("{CTA}", CTA)
             page += body + "\n" + FOOTER.replace("MAINVER", ver("assets/main.js"))
-            page = localise_links(translate(fill_bindings(page, data[lang]), lang), lang)
+            page = localise_links(translate(fill_bindings(page, data[lang]), lang), lang).replace("<!--UI-->", ui_script(lang), 1)
             out = ROOT / (PREFIX[lang].strip("/") + "/" + file if PREFIX[lang] else file)
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(page, encoding="utf-8")

@@ -1060,5 +1060,284 @@
       "title": "Excel kwa Biashara Ndogo · Somo la mfano",
       "description": "Somo la mfano la bure lenye zoezi la mauzo ya kila siku."
     }
-  ]
+  ],
+  "gd": {
+    "title": "Graphic design inayoifanya biashara yako *ionekane*",
+    "text": "Logo, posters, flyers, brochures na branding ya magari, zilizobuniwa kuonekana za kitaalamu na kubeba ujumbe mmoja wazi kwa wateja wako.",
+    "featureTitle": "Kazi ya karibuni: Banyenzako Fishing",
+    "featureText": "Branding kamili ya lori la baridi la kusambaza samaki: logo, mandhari ya chini ya maji ya Ziwa Tanganyika, ujumbe wa usafirishaji wa baridi na namba ya simu inayosomeka ukiwa ng’ambo ya barabara.",
+    "featureAlt": "Lori la baridi la Banyenzako Fishing lililobrandiwa na NEGO Technologies",
+    "logoIntro": "Logo yako ndiyo sura ya biashara yako. Chagua kifurushi kulingana na mahali utakapoitumia.",
+    "logos": [
+      {
+        "tagline": "Logo safi na ya kitaalamu kwa biashara mpya au ndogo.",
+        "highlights": [
+          "Mawazo 2 ya logo",
+          "Raundi 2 za marekebisho",
+          "Mafaili ya PNG na PDF"
+        ]
+      },
+      {
+        "tagline": "Logo kamili pamoja na mafaili ambayo mchapishaji au mtengeneza mabango atakuomba.",
+        "highlights": [
+          "Mawazo 3 ya logo",
+          "Raundi 3 za marekebisho",
+          "Mafaili ya aina zote, pamoja na vector",
+          "Mwongozo wa rangi na fonti"
+        ]
+      },
+      {
+        "tagline": "Logo yako pamoja na brand kit, ili kila unachoprint au kuchapisha kionekane sawa.",
+        "highlights": [
+          "Mawazo 4 ya logo",
+          "Marekebisho bila kikomo ndani ya siku 14",
+          "Business card na letterhead",
+          "Picha za profile na cover za mitandao ya kijamii",
+          "Mwongozo wa brand (PDF)"
+        ]
+      }
+    ],
+    "logoCompare": [
+      {
+        "icon": "pen",
+        "label": "Mawazo ya logo",
+        "standard": "2",
+        "elite": "3",
+        "premium": "4"
+      },
+      {
+        "icon": "refresh",
+        "label": "Marekebisho",
+        "standard": "Raundi 2",
+        "elite": "Raundi 3",
+        "premium": "Bila kikomo ndani ya siku 14"
+      },
+      {
+        "icon": "folder",
+        "label": "Mafaili",
+        "standard": "PNG na PDF",
+        "elite": "Aina zote, pamoja na vector",
+        "premium": "Aina zote, pamoja na vector"
+      },
+      {
+        "icon": "image",
+        "label": "Mwongozo wa rangi na fonti",
+        "standard": "Haijajumuishwa",
+        "elite": "Ndiyo",
+        "premium": "Mwongozo kamili wa brand"
+      },
+      {
+        "icon": "card",
+        "label": "Business card na letterhead",
+        "standard": "Haijajumuishwa",
+        "elite": "Haijajumuishwa",
+        "premium": "Ndiyo"
+      },
+      {
+        "icon": "social",
+        "label": "Profile na cover za mitandao ya kijamii",
+        "standard": "Haijajumuishwa",
+        "elite": "Haijajumuishwa",
+        "premium": "Ndiyo"
+      },
+      {
+        "icon": "calendar",
+        "label": "Kukabidhi",
+        "standard": "Siku 3 za kazi",
+        "elite": "Siku 5 za kazi",
+        "premium": "Siku 7–10 za kazi"
+      }
+    ],
+    "printIntro": "Bei za kubuni design moja. Kuprint kunapewa bei peke yake, au tunaweza kukuandalia.",
+    "print": [
+      {
+        "icon": "image",
+        "name": "Posters",
+        "text": "Kwa mitandao ya kijamii, madirisha ya maduka na mbao za matangazo.",
+        "items": [
+          {
+            "label": "Poster ya mitandao (ukubwa 1)"
+          },
+          {
+            "label": "Poster ya kuprint A3 / A2"
+          },
+          {
+            "label": "Kila ukubwa wa ziada"
+          }
+        ]
+      },
+      {
+        "icon": "post",
+        "name": "Flyers",
+        "text": "Flyers za A5 au A4 kwa matukio, ofa na siku za ufunguzi.",
+        "items": [
+          {
+            "label": "Flyer ya upande mmoja"
+          },
+          {
+            "label": "Flyer ya pande mbili"
+          }
+        ]
+      },
+      {
+        "icon": "slides",
+        "name": "Brochures",
+        "text": "Kwa huduma zako, orodha ya bei au wasifu wa kampuni.",
+        "items": [
+          {
+            "label": "Bi-fold (sehemu 4)"
+          },
+          {
+            "label": "Tri-fold (sehemu 6)"
+          },
+          {
+            "label": "Kitabu hadi kurasa 8"
+          },
+          {
+            "label": "Kila ukurasa wa ziada"
+          }
+        ]
+      },
+      {
+        "icon": "card",
+        "name": "Business cards",
+        "text": "Kadi za pande mbili zinazoendana na logo na rangi zako.",
+        "items": [
+          {
+            "label": "Design ya kadi ya pande mbili"
+          },
+          {
+            "label": "Kila jina la ziada la mfanyakazi"
+          }
+        ]
+      }
+    ],
+    "carIntro": "Geuza gari, vani au lori lako kuwa tangazo linalofanya kazi kila siku. Bei zinajumuisha design, kuprint kwenye vinyl ya nje na kubandika Dar es Salaam.",
+    "car": [
+      {
+        "label": "Design tu (unaprint kwingine)",
+        "note": "Mafaili tayari kuprint kwa gari lolote"
+      },
+      {
+        "label": "Logo za milangoni na mawasiliano",
+        "note": "Saloon, SUV au pick-up"
+      },
+      {
+        "label": "Half wrap",
+        "note": "Pande na nyuma, saloon au SUV"
+      },
+      {
+        "label": "Full wrap",
+        "note": "Saloon au SUV"
+      },
+      {
+        "label": "Vani, basi au boksi la lori",
+        "note": "Kama lori la Banyenzako"
+      }
+    ],
+    "carNote": "Hizi ni bei za kuanzia. Tunatoa bei ya mwisho baada ya kuliona au kulipima gari, kwa sababu ukubwa, aina ya vinyl na hali ya rangi ya gari vinabadilisha gharama.",
+    "steps": [
+      {
+        "title": "Tueleze unachohitaji",
+        "text": "Tuma jina la biashara, unachouza, rangi zako kama unazo na mifano unayoipenda."
+      },
+      {
+        "title": "Kubali design",
+        "text": "Lipa 50% kuanza. Tunakutumia design za kwanza, unachagua nasi tunafanya marekebisho yako."
+      },
+      {
+        "title": "Pokea mafaili yako",
+        "text": "Lipa kiasi kilichobaki na upokee mafaili ya mwisho, tayari kuprint, kuchapisha au kubandika kwenye gari lako."
+      }
+    ],
+    "notes": [
+      "Bei ni za design isipokuwa pale imeandikwa kuprint au kubandika vimejumuishwa.",
+      "Gharama za kuprint zinategemea idadi, karatasi na ukubwa. Tunaweza kukupa bei yake.",
+      "Kazi ya haraka ndani ya saa 24 inaongeza 50% kwenye bei ya design.",
+      "Design ya mwisho inakuwa mali yako ukimaliza kulipa."
+    ]
+  },
+  "dm": {
+    "eyebrow": "Mafunzo ya vitendo kwa wafanyabiashara",
+    "title": "Masoko ya kidijitali kwa *biashara yako*",
+    "text": "Watu wanaona bidhaa zako mtandaoni, lakini ni wangapi wanauliza bei na mwishowe kununua? Kwa siku saba unajifunza kuwafikia wateja sahihi, kuwasaidia kuamua na kufuatilia mauzo yanayoletwa na matangazo yako.",
+    "howIntro": "Masoko ya kidijitali ni kutumia njia kama Instagram, Facebook na WhatsApp Business kuvutia wateja, kueleza thamani ya unachouza na kurahisisha kununua. Kila hatua ina lengo na njia ya kupima matokeo yake.",
+    "how": [
+      {
+        "icon": "user",
+        "title": "Mjue mteja wako",
+        "text": "Chagua bidhaa au huduma moja. Eleza nani anaihitaji, tatizo analotaka kutatua na kwa nini achague biashara yako."
+      },
+      {
+        "icon": "image",
+        "title": "Mpe sababu ya kukutafuta",
+        "text": "Tengeneza picha au video inayoonyesha bidhaa ikitumika. Taja bei au ofa na njia moja rahisi ya kuagiza."
+      },
+      {
+        "icon": "chat",
+        "title": "Geuza maulizo kuwa oda",
+        "text": "Jibu swali la mteja, thibitisha anachohitaji na mwonyeshe jinsi ya kulipa au kupokea bidhaa. Fuatilia kwa heshima maulizo ambayo hayajakamilika."
+      },
+      {
+        "icon": "chart",
+        "title": "Pima matokeo",
+        "text": "Linganisha gharama ya tangazo, idadi ya maulizo na oda zilizolipwa. Tumia namba hizo kuamua tangazo lipi uboreshe au uendelee nalo."
+      }
+    ],
+    "exampleTitle": "Mfano: biashara ya keki",
+    "exampleText": "Unaweka video ya keki ya birthday yenye maneno: “Tuma tarehe ya sherehe na idadi ya wageni kwenye WhatsApp upate bei.”",
+    "exampleNote": "Linganisha kiasi hicho na faida ya kila keki kabla ya gharama za tangazo, ujue kama kampeni inalipa.",
+    "exampleDisclaimer": "Huu ni mfano wa kujifunzia. Matokeo ya biashara yako yanategemea bidhaa, bei, mahitaji ya soko na jinsi unavyowahudumia wateja wako.",
+    "scheduleIntro": "Tunatumia bidhaa au huduma yako mwenyewe kama mfano wa kozi. Kila siku unamaliza kazi moja utakayoitumia kuandaa kampeni yako ya kwanza.",
+    "schedule": [
+      {
+        "icon": "target",
+        "lesson": "Mteja wako na lengo la mauzo",
+        "task": "Eleza mteja unayemlenga na weka lengo la oda unazotaka ndani ya siku 30."
+      },
+      {
+        "icon": "social",
+        "lesson": "Instagram na Facebook",
+        "task": "Boresha maelezo ya profile, taarifa za biashara na jinsi wateja wanavyokufikia."
+      },
+      {
+        "icon": "image",
+        "lesson": "Maudhui ya mauzo",
+        "task": "Andaa tangazo la picha, andika ujumbe wa mauzo na panga video fupi ya bidhaa yako."
+      },
+      {
+        "icon": "wa",
+        "lesson": "WhatsApp Business",
+        "task": "Weka catalogue yako na andaa majibu ya maswali kuhusu bei, upatikanaji na jinsi ya kuagiza."
+      },
+      {
+        "icon": "card",
+        "lesson": "Matangazo ya kulipia",
+        "task": "Tengeneza rasimu ya kampeni ya Meta Ads. Chagua lengo, walengwa, bajeti na muda."
+      },
+      {
+        "icon": "chart",
+        "lesson": "Kufuatilia mauzo",
+        "task": "Tumia jedwali la maulizo, oda na gharama kujua oda moja inakugharimu kiasi gani."
+      },
+      {
+        "icon": "calendar",
+        "lesson": "Mpango wako wa siku 30",
+        "task": "Wasilisha kampeni yako, pata mrejesho na kamilisha ratiba yako ya maudhui ya mwezi."
+      }
+    ],
+    "benefits": [
+      {
+        "icon": "search",
+        "title": "Ushauri kwa biashara yako",
+        "text": "Tunapitia ukurasa mmoja wa biashara yako na kupendekeza maboresho matatu ya kuanza nayo. Kama ndiyo unaanza, tunatumia rasimu ya profile yako."
+      },
+      {
+        "icon": "folder",
+        "title": "Zana za kutumia baada ya kozi",
+        "text": "Unaondoka na ratiba ya siku 30, mifano ya majibu ya WhatsApp, rasimu ya tangazo na jedwali la kufuatilia maulizo na mauzo, na unajua kuvitumia tena kwa bidhaa nyingine."
+      }
+    ],
+    "feeNote": "Ada ya TSh 350,000 inahusu siku zote saba za mafunzo. Unaweza kufanya zoezi la tangazo bila kulichapisha. Bajeti ya matangazo na usimamizi wa akaunti baada ya kozi ni gharama tofauti."
+  }
 }

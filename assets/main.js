@@ -497,46 +497,47 @@ function renderGD(gd){
   $('#gd-logo-intro').textContent = gd.logoIntro || '';
   gridEl.innerHTML = logos.map(p =>
     '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">'+t('Most popular')+'</span>' : '')+
-    '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('palette')+'Logo</span></div>'+
-    '<p class="amount">'+esc(tsh(p.price))+'</p><p class="sub">One-time fee</p>'+
+    '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('palette')+t('Logo')+'</span></div>'+
+    '<p class="amount">'+esc(tsh(p.price))+'</p><p class="sub">'+t('One-time fee')+'</p>'+
     '<p class="tagline">'+esc(p.tagline)+'</p>'+
     '<ul class="ticks">'+list(p.highlights).map(h => '<li>'+esc(typeof h === 'string' ? h : h.text)+'</li>').join('')+'</ul>'+
-    '<p class="gd-days">'+icon('calendar')+esc(p.days)+' working days</p>'+
-    '<a class="pill" href="#gd-start" data-pick="Logo · '+esc(p.name)+'">'+t('Choose {name}', {name: esc(p.name)})+'</a></article>').join('');
+    '<p class="gd-days">'+icon('calendar')+esc(p.days)+' '+t('working days')+'</p>'+
+    '<a class="pill" href="#gd-start" data-pick="'+esc(t('Logo'))+' · '+esc(p.name)+'">'+t('Choose {name}', {name: esc(p.name)})+'</a></article>').join('');
   compareTable($('#gd-table'), $('#gd-tabs'), logos, list(gd.logoCompare).filter(r => r.label), p => tsh(p.price));
 
   $('#gd-print-intro').textContent = gd.printIntro || '';
   const print = list(gd.print).filter(x => x.name);
   html('#gd-print-grid', print.map(x => '<article class="gd-pcard reveal"><span class="why-ico">'+icon(x.icon)+'</span><h3>'+esc(x.name)+'</h3><p>'+esc(x.text)+'</p>'+
     '<ul>'+list(x.items).map(i => '<li><span>'+esc(i.label)+'</span><b>'+esc(tsh(i.price))+'</b></li>').join('')+'</ul>'+
-    '<a class="text-link" href="#gd-start" data-pick="'+esc(x.name)+'">Order '+esc(x.name.toLowerCase())+' →</a></article>').join(''));
+    '<a class="text-link" href="#gd-start" data-pick="'+esc(x.name)+'">'+t('Order {name} →', {name: esc(x.name.toLowerCase())})+'</a></article>').join(''));
 
   $('#gd-car-intro').textContent = gd.carIntro || '';
   const car = list(gd.car).filter(c => c.label);
-  html('#gd-car-list', car.map(c => '<div class="gd-crow"><span><b>'+esc(c.label)+'</b><small>'+esc(c.note || '')+'</small></span><strong><small>from</small>'+esc(tsh(c.price))+'</strong></div>').join(''));
+  html('#gd-car-list', car.map(c => '<div class="gd-crow"><span><b>'+esc(c.label)+'</b><small>'+esc(c.note || '')+'</small></span><strong><small>'+t('from')+'</small>'+esc(tsh(c.price))+'</strong></div>').join(''));
   $('#gd-car-note').textContent = gd.carNote || '';
   html('#gd-steps', list(gd.steps).map((x,i) => '<li class="reveal"><span class="num">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></li>').join(''));
   html('#gd-notes', list(gd.notes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
 
   const form = $('#gd-form'), item = $('#gd-item');
-  const opts = logos.map(p => ['Logo · '+p.name, 'Logo · '+p.name+' ('+tsh(p.price)+')', 'logo'])
+  const LOGO = t('Logo'), CAR = t('Car branding');
+  const opts = logos.map(p => [LOGO+' · '+p.name, LOGO+' · '+p.name+' ('+tsh(p.price)+')', 'logo'])
     .concat(print.map(x => [x.name, x.name, 'print']))
-    .concat(car.map(c => ['Car branding · '+c.label, 'Car branding · '+c.label+' (from '+tsh(c.price)+')', 'car']))
-    .concat([['Something else', 'Something else', 'other']]);
-  item.innerHTML = opts.map(([v,t,g]) => '<option value="'+esc(v)+'" data-g="'+g+'">'+esc(t)+'</option>').join('');
+    .concat(car.map(c => [CAR+' · '+c.label, CAR+' · '+c.label+' ('+t('from {price}', {price: tsh(c.price)})+')', 'car']))
+    .concat([[t('Something else'), t('Something else'), 'other']]);
+  item.innerHTML = opts.map(([v, label, g]) => '<option value="'+esc(v)+'" data-g="'+g+'">'+esc(label)+'</option>').join('');
   const sync = () => { const g = item.options[item.selectedIndex].dataset.g; $$('[data-gd]', form).forEach(l => l.hidden = l.dataset.gd !== g); };
   item.onchange = sync;
   $$('#main [data-pick]').forEach(a => a.addEventListener('click', () => { item.value = a.dataset.pick; sync(); }));
-  $$('#gd-car-list .gd-crow').forEach((r,i) => { r.tabIndex = 0; r.onclick = () => { item.value = 'Car branding · '+car[i].label; sync(); $('#gd-start').scrollIntoView({behavior:'smooth'}); }; });
-  item.value = 'Logo · ' + (logos[1] ? logos[1].name : ''); sync();
+  $$('#gd-car-list .gd-crow').forEach((r,i) => { r.tabIndex = 0; r.onclick = () => { item.value = CAR+' · '+car[i].label; sync(); $('#gd-start').scrollIntoView({behavior:'smooth'}); }; });
+  item.value = LOGO+' · ' + (logos[1] ? logos[1].name : ''); sync();
   form.querySelector('[type=date]').min = today();
   form.onsubmit = e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form)), g = item.options[item.selectedIndex].dataset.g;
-    const lines = ['Hi NEGO Technologies, I would like a graphic design quote.', '', 'Name / business: ' + d.business.trim(), 'I need: ' + item.options[item.selectedIndex].text];
-    if (g === 'car') lines.push('Vehicle: ' + d.vehicle);
-    if (g === 'print') lines.push('Printing: ' + d.printing);
-    if (d.date) lines.push('Needed by: ' + d.date);
+    const lines = [t('Hi NEGO Technologies, I would like a graphic design quote.'), '', t('Name / business: {v}', {v: d.business.trim()}), t('I need: {v}', {v: item.options[item.selectedIndex].text})];
+    if (g === 'car') lines.push(t('Vehicle: {v}', {v: d.vehicle}));
+    if (g === 'print') lines.push(t('Printing: {v}', {v: d.printing}));
+    if (d.date) lines.push(t('Needed by: {v}', {v: d.date}));
     if (d.notes.trim()) lines.push('', d.notes.trim());
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);
@@ -547,7 +548,7 @@ function renderGD(gd){
 function renderDM(dm){
   const how = $('#dm-how');
   if (!how || !dm) return;
-  const fee = '<b>'+esc(dm.days)+' days</b><span>'+esc(tsh(dm.price))+' for the whole course</span>';
+  const fee = '<b>'+t('{n} days', {n: esc(dm.days)})+'</b><span>'+t('{price} for the whole course', {price: esc(tsh(dm.price))})+'</span>';
   html('#dm-price', fee);
   html('#dm-mini', fee);
   $('#dm-how-intro').textContent = dm.howIntro || '';
@@ -558,17 +559,17 @@ function renderDM(dm){
   const conv = inq ? Math.round(ord / inq * 100) : 0, cpo = ord ? Math.round(spend / ord) : 0;
   $('#dm-ex-title').textContent = dm.exampleTitle || '';
   $('#dm-ex-text').textContent = dm.exampleText || '';
-  $('#dm-ex-calc').innerHTML = esc(inq)+' people ask and '+esc(ord)+' pay for an order, so <b>'+conv+'%</b> of those who asked bought. With '+esc(tsh(spend))+' spent on the ad, the ad cost per order is <b>'+esc(tsh(cpo))+'</b>.';
+  $('#dm-ex-calc').innerHTML = t('{inq} people ask and {ord} pay for an order, so <b>{conv}%</b> of those who asked bought. With {spend} spent on the ad, the ad cost per order is <b>{cpo}</b>.', {inq: esc(inq), ord: esc(ord), conv, spend: esc(tsh(spend)), cpo: esc(tsh(cpo))});
   $('#dm-ex-note').textContent = dm.exampleNote || '';
   $('#dm-ex-disc').textContent = dm.exampleDisclaimer || '';
   html('#dm-funnel',
-    '<div class="fn spend"><span>Ad spend</span><b>'+esc(tsh(spend))+'</b></div>'+
-    '<div class="fn f1" style="--w:100%"><span>Inquiries</span><b>'+esc(inq)+'</b></div>'+
-    '<div class="fn f2" style="--w:'+Math.max(28, inq ? ord / inq * 100 : 0)+'%"><span>Paid orders</span><b>'+esc(ord)+'</b></div>'+
-    '<div class="fn-res"><div><b>'+conv+'%</b><span>of inquiries bought</span></div><div><b>'+esc(tsh(cpo))+'</b><span>ad cost per order</span></div></div>');
+    '<div class="fn spend"><span>'+t('Ad spend')+'</span><b>'+esc(tsh(spend))+'</b></div>'+
+    '<div class="fn f1" style="--w:100%"><span>'+t('Inquiries')+'</span><b>'+esc(inq)+'</b></div>'+
+    '<div class="fn f2" style="--w:'+Math.max(28, inq ? ord / inq * 100 : 0)+'%"><span>'+t('Paid orders')+'</span><b>'+esc(ord)+'</b></div>'+
+    '<div class="fn-res"><div><b>'+conv+'%</b><span>'+t('of inquiries bought')+'</span></div><div><b>'+esc(tsh(cpo))+'</b><span>'+t('ad cost per order')+'</span></div></div>');
 
   $('#dm-sched-intro').textContent = dm.scheduleIntro || '';
-  html('#dm-days', list(dm.schedule).map((x,i) => '<li class="reveal"><div class="day"><small>Day</small><b>'+String(i+1).padStart(2,'0')+'</b></div><span class="why-ico">'+icon(x.icon)+'</span><div class="dtxt"><h3>'+esc(x.lesson)+'</h3><p>'+esc(x.task)+'</p></div></li>').join(''));
+  html('#dm-days', list(dm.schedule).map((x,i) => '<li class="reveal"><div class="day"><small>'+t('Day')+'</small><b>'+String(i+1).padStart(2,'0')+'</b></div><span class="why-ico">'+icon(x.icon)+'</span><div class="dtxt"><h3>'+esc(x.lesson)+'</h3><p>'+esc(x.task)+'</p></div></li>').join(''));
   html('#dm-benefits', list(dm.benefits).map(x => '<li class="reveal"><span class="why-ico">'+icon(x.icon)+'</span><strong>'+esc(x.title)+'</strong><span>'+esc(x.text)+'</span></li>').join(''));
   $('#dm-fee').textContent = dm.feeNote || '';
 
@@ -577,12 +578,12 @@ function renderDM(dm){
   form.onsubmit = e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
-    const lines = ['Hi NEGO Technologies, I would like to register for the '+dm.days+'-day digital marketing course ('+tsh(dm.price)+').', '',
-      'Name: ' + d.name.trim()];
-    if (d.business.trim()) lines.push('Business: ' + d.business.trim());
-    lines.push('What I sell: ' + d.product.trim());
-    if (d.page.trim()) lines.push('Page: ' + d.page.trim());
-    if (d.start) lines.push('Preferred start date: ' + d.start);
+    const lines = [t('Hi NEGO Technologies, I would like to register for the {n}-day digital marketing course ({price}).', {n: dm.days, price: tsh(dm.price)}), '',
+      t('Name: {v}', {v: d.name.trim()})];
+    if (d.business.trim()) lines.push(t('Business: {v}', {v: d.business.trim()}));
+    lines.push(t('What I sell: {v}', {v: d.product.trim()}));
+    if (d.page.trim()) lines.push(t('Page: {v}', {v: d.page.trim()}));
+    if (d.start) lines.push(t('Preferred start date: {v}', {v: d.start}));
     if (d.notes.trim()) lines.push('', d.notes.trim());
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);

@@ -1060,5 +1060,284 @@
       "title": "Excel pour les petites entreprises · Leçon d’essai",
       "description": "Une leçon d’essai gratuite avec un exercice sur les ventes du jour."
     }
-  ]
+  ],
+  "gd": {
+    "title": "Un graphisme qui fait *briller* votre entreprise",
+    "text": "Logos, affiches, flyers, brochures et habillage de véhicules, conçus pour une image professionnelle et un message clair pour vos clients.",
+    "featureTitle": "Réalisation récente : Banyenzako Fishing",
+    "featureText": "Habillage complet d’un camion frigorifique de livraison de poisson : le logo, une scène sous-marine du lac Tanganyika, le message sur la chaîne du froid et un numéro lisible depuis l’autre côté de la rue.",
+    "featureAlt": "Camion frigorifique Banyenzako Fishing habillé par NEGO Technologies",
+    "logoIntro": "Votre logo est le visage de votre entreprise. Choisissez une formule selon l’usage que vous en ferez.",
+    "logos": [
+      {
+        "tagline": "Un logo net et professionnel pour une entreprise nouvelle ou petite.",
+        "highlights": [
+          "2 propositions de logo",
+          "2 séries de modifications",
+          "Fichiers PNG et PDF"
+        ]
+      },
+      {
+        "tagline": "Un logo complet avec les fichiers que demandera un imprimeur ou un fabricant d’enseignes.",
+        "highlights": [
+          "3 propositions de logo",
+          "3 séries de modifications",
+          "Tous les formats, y compris vectoriel",
+          "Guide des couleurs et polices"
+        ]
+      },
+      {
+        "tagline": "Votre logo et un kit de marque, pour que tout ce que vous imprimez ou publiez soit cohérent.",
+        "highlights": [
+          "4 propositions de logo",
+          "Modifications illimitées pendant 14 jours",
+          "Carte de visite et papier à en-tête",
+          "Images de profil et de couverture pour les réseaux sociaux",
+          "Charte graphique (PDF)"
+        ]
+      }
+    ],
+    "logoCompare": [
+      {
+        "icon": "pen",
+        "label": "Propositions de logo",
+        "standard": "2",
+        "elite": "3",
+        "premium": "4"
+      },
+      {
+        "icon": "refresh",
+        "label": "Modifications",
+        "standard": "2 séries",
+        "elite": "3 séries",
+        "premium": "Illimitées pendant 14 jours"
+      },
+      {
+        "icon": "folder",
+        "label": "Fichiers",
+        "standard": "PNG et PDF",
+        "elite": "Tous formats, y compris vectoriel",
+        "premium": "Tous formats, y compris vectoriel"
+      },
+      {
+        "icon": "image",
+        "label": "Guide des couleurs et polices",
+        "standard": "Non inclus",
+        "elite": "Oui",
+        "premium": "Charte graphique complète"
+      },
+      {
+        "icon": "card",
+        "label": "Carte de visite et papier à en-tête",
+        "standard": "Non inclus",
+        "elite": "Non inclus",
+        "premium": "Oui"
+      },
+      {
+        "icon": "social",
+        "label": "Profil et couverture réseaux sociaux",
+        "standard": "Non inclus",
+        "elite": "Non inclus",
+        "premium": "Oui"
+      },
+      {
+        "icon": "calendar",
+        "label": "Livraison",
+        "standard": "3 jours ouvrés",
+        "elite": "5 jours ouvrés",
+        "premium": "7 à 10 jours ouvrés"
+      }
+    ],
+    "printIntro": "Prix de conception pour un visuel. L’impression est chiffrée à part, ou nous pouvons l’organiser pour vous.",
+    "print": [
+      {
+        "icon": "image",
+        "name": "Affiches",
+        "text": "Pour les réseaux sociaux, les vitrines et les panneaux d’affichage.",
+        "items": [
+          {
+            "label": "Affiche réseaux sociaux (1 format)"
+          },
+          {
+            "label": "Affiche imprimée A3 / A2"
+          },
+          {
+            "label": "Chaque format supplémentaire"
+          }
+        ]
+      },
+      {
+        "icon": "post",
+        "name": "Flyers",
+        "text": "Flyers A5 ou A4 pour événements, offres et inaugurations.",
+        "items": [
+          {
+            "label": "Flyer recto"
+          },
+          {
+            "label": "Flyer recto verso"
+          }
+        ]
+      },
+      {
+        "icon": "slides",
+        "name": "Brochures",
+        "text": "Pour vos services, votre grille tarifaire ou votre présentation d’entreprise.",
+        "items": [
+          {
+            "label": "Dépliant 2 volets (4 faces)"
+          },
+          {
+            "label": "Dépliant 3 volets (6 faces)"
+          },
+          {
+            "label": "Livret jusqu’à 8 pages"
+          },
+          {
+            "label": "Chaque page supplémentaire"
+          }
+        ]
+      },
+      {
+        "icon": "card",
+        "name": "Cartes de visite",
+        "text": "Cartes recto verso assorties à votre logo et à vos couleurs.",
+        "items": [
+          {
+            "label": "Design de carte recto verso"
+          },
+          {
+            "label": "Chaque nom d’employé supplémentaire"
+          }
+        ]
+      }
+    ],
+    "carIntro": "Transformez votre voiture, fourgon ou camion en publicité qui travaille tous les jours. Les prix comprennent le design, l’impression sur vinyle extérieur et la pose à Dar es Salaam.",
+    "car": [
+      {
+        "label": "Design seul (impression ailleurs)",
+        "note": "Fichiers prêts à imprimer pour tout véhicule"
+      },
+      {
+        "label": "Logos de portières et contacts",
+        "note": "Berline, SUV ou pick-up"
+      },
+      {
+        "label": "Covering partiel",
+        "note": "Côtés et arrière, berline ou SUV"
+      },
+      {
+        "label": "Covering intégral",
+        "note": "Berline ou SUV"
+      },
+      {
+        "label": "Fourgon, bus ou caisse de camion",
+        "note": "Comme le camion Banyenzako"
+      }
+    ],
+    "carNote": "Ce sont des prix de départ. Nous donnons le prix final après avoir vu ou mesuré le véhicule, car la taille, le type de vinyle et l’état de la peinture changent le coût.",
+    "steps": [
+      {
+        "title": "Dites-nous ce dont vous avez besoin",
+        "text": "Envoyez le nom de votre entreprise, ce que vous vendez, vos couleurs si vous en avez et des exemples que vous aimez."
+      },
+      {
+        "title": "Validez le design",
+        "text": "Payez 50 % pour démarrer. Nous envoyons les premières propositions, vous choisissez et nous apportons vos modifications."
+      },
+      {
+        "title": "Recevez vos fichiers",
+        "text": "Payez le solde et recevez les fichiers finaux, prêts à imprimer, publier ou poser sur votre véhicule."
+      }
+    ],
+    "notes": [
+      "Les prix concernent le design, sauf mention de l’impression ou de la pose.",
+      "Le coût d’impression dépend de la quantité, du papier et du format. Nous pouvons vous le chiffrer.",
+      "Un travail urgent sous 24 heures ajoute 50 % au prix du design.",
+      "Le design final vous appartient une fois le solde payé."
+    ]
+  },
+  "dm": {
+    "eyebrow": "Formation pratique pour entrepreneurs",
+    "title": "Le marketing digital pour *votre entreprise*",
+    "text": "Les gens voient vos produits en ligne, mais combien demandent le prix et finissent par acheter ? En sept jours, vous apprenez à toucher les bons clients, à les aider à décider et à suivre les ventes générées par vos publicités.",
+    "howIntro": "Le marketing digital consiste à utiliser des canaux comme Instagram, Facebook et WhatsApp Business pour attirer des clients, expliquer la valeur de ce que vous vendez et faciliter l’achat. Chaque étape a un objectif et un moyen d’en mesurer les résultats.",
+    "how": [
+      {
+        "icon": "user",
+        "title": "Connaître votre client",
+        "text": "Choisissez un produit ou service. Décrivez qui en a besoin, le problème à résoudre et pourquoi choisir votre entreprise."
+      },
+      {
+        "icon": "image",
+        "title": "Lui donner une raison de vous contacter",
+        "text": "Créez une photo ou une vidéo du produit en situation. Indiquez le prix ou l’offre et une façon simple de commander."
+      },
+      {
+        "icon": "chat",
+        "title": "Transformer les demandes en commandes",
+        "text": "Répondez à la question du client, confirmez son besoin et montrez-lui comment payer ou recevoir le produit. Relancez poliment les demandes en attente."
+      },
+      {
+        "icon": "chart",
+        "title": "Mesurer les résultats",
+        "text": "Comparez le coût de la publicité, le nombre de demandes et les commandes payées. Utilisez ces chiffres pour décider quelle publicité améliorer ou poursuivre."
+      }
+    ],
+    "exampleTitle": "Exemple : une pâtisserie",
+    "exampleText": "Vous publiez une vidéo d’un gâteau d’anniversaire avec la phrase : « Envoyez la date de la fête et le nombre d’invités sur WhatsApp pour obtenir un prix. »",
+    "exampleNote": "Comparez ce montant au bénéfice de chaque gâteau avant frais publicitaires pour savoir si la campagne est rentable.",
+    "exampleDisclaimer": "Ceci est un exemple pédagogique. Les résultats de votre entreprise dépendent du produit, du prix, de la demande et de la qualité de votre service client.",
+    "scheduleIntro": "Nous utilisons votre propre produit ou service comme exemple. Chaque jour, vous terminez une tâche qui servira à préparer votre première campagne.",
+    "schedule": [
+      {
+        "icon": "target",
+        "lesson": "Votre client et votre objectif de ventes",
+        "task": "Décrivez le client que vous ciblez et fixez un objectif de commandes sur 30 jours."
+      },
+      {
+        "icon": "social",
+        "lesson": "Instagram et Facebook",
+        "task": "Améliorez la description de votre profil, vos informations d’entreprise et la façon dont les clients vous contactent."
+      },
+      {
+        "icon": "image",
+        "lesson": "Contenu de vente",
+        "task": "Préparez une publicité image, rédigez un message de vente et planifiez une courte vidéo de votre produit."
+      },
+      {
+        "icon": "wa",
+        "lesson": "WhatsApp Business",
+        "task": "Configurez votre catalogue et préparez des réponses sur le prix, la disponibilité et la façon de commander."
+      },
+      {
+        "icon": "card",
+        "lesson": "Publicités payantes",
+        "task": "Créez un brouillon de campagne Meta Ads. Choisissez l’objectif, le public, le budget et la durée."
+      },
+      {
+        "icon": "chart",
+        "lesson": "Suivi des ventes",
+        "task": "Utilisez un tableau des demandes, commandes et coûts pour calculer le coût d’une commande."
+      },
+      {
+        "icon": "calendar",
+        "lesson": "Votre plan sur 30 jours",
+        "task": "Présentez votre campagne, recevez un retour et complétez votre calendrier de contenu du mois."
+      }
+    ],
+    "benefits": [
+      {
+        "icon": "search",
+        "title": "Des conseils pour votre entreprise",
+        "text": "Nous analysons l’une de vos pages et proposons trois améliorations pour commencer. Si vous débutez, nous travaillons sur un brouillon de votre profil."
+      },
+      {
+        "icon": "folder",
+        "title": "Des outils pour après la formation",
+        "text": "Vous repartez avec un calendrier sur 30 jours, des modèles de réponses WhatsApp, un brouillon de publicité et un tableau de suivi des demandes et ventes, réutilisables pour d’autres produits."
+      }
+    ],
+    "feeNote": "Le tarif de 350 000 TSh couvre les sept jours de formation. Vous pouvez faire l’exercice publicitaire sans le publier. Le budget publicitaire et la gestion des comptes après la formation sont des coûts séparés."
+  }
 }
