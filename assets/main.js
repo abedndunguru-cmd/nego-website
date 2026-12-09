@@ -312,13 +312,13 @@ function renderSocial(sm){
       const price = bill === 'monthly'
         ? '<p class="amount">'+esc(tsh(p.monthly))+'<small>/ month</small></p><p class="sub">'+esc(tsh(p.yearly))+' a year if paid yearly</p>'
         : '<p class="amount">'+esc(tsh(p.yearly))+'<small>/ year</small></p><p class="sub">'+esc(tsh(Math.round(p.yearly/12)))+' a month on average · you save '+esc(tsh(save))+'</p>';
-      const t = total(p);
+      const count = total(p);
       const bar = mix(p).map(([k, n, c]) => n ? '<i class="seg '+c+'" style="flex:'+n+'" title="'+n+' '+k+'"></i>' : '').join('');
       const legend = mix(p).map(([k, n, c]) => '<span><b class="dot '+c+'"></b>'+n+' '+k.toLowerCase()+'</span>').join('') + '<span><b class="dot d"></b>'+esc(p.stories)+' story frames</span>';
       return '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">'+t('Most popular')+'</span>' : '')+
         '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('social')+esc(p.platforms)+' platform'+(+p.platforms === 1 ? '' : 's')+'</span></div>'+
         price+'<p class="tagline">'+esc(p.tagline)+'</p>'+
-        '<div class="mixbox"><p><strong>'+t+'</strong> posts a month</p><div class="bar">'+bar+'</div><div class="legend">'+legend+'</div></div>'+
+        '<div class="mixbox"><p><strong>'+count+'</strong> posts a month</p><div class="bar">'+bar+'</div><div class="legend">'+legend+'</div></div>'+
         '<ul class="ticks">'+list(p.highlights).map(h => '<li>'+esc(typeof h === 'string' ? h : h.text)+'</li>').join('')+'</ul>'+
         '<a class="pill" href="#sm-start" data-pick="'+esc(p.name)+'">'+t('Choose {name}', {name: esc(p.name)})+'</a></article>';
     }).join('');
