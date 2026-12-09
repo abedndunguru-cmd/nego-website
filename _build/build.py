@@ -100,8 +100,13 @@ def header(active, path=""):
     cols = []
     for name, href, ic, subs in SERVICE_MENU:
         here = ' class="here"' if path == href or (href != "/" and path.startswith(href) and href.endswith("/") and len(href) > 1) else ""
-        sub = "".join(f'<a class="sub{" here" if path == h else ""}" href="{h}">{l}</a>' for l, h in subs)
-        cols.append(f'<div class="mm-item"><a href="{href}"{here}><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true">{MENU_ICONS[ic]}</svg></span>{name}</a>{sub}</div>')
+        link = f'<a href="{href}"{here}><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true">{MENU_ICONS[ic]}</svg></span>{name}</a>'
+        if subs:
+            sid = "sub-" + ic
+            sub = "".join(f'<a class="sub{" here" if path == h else ""}" href="{h}">{l}</a>' for l, h in subs)
+            cols.append(f'<div class="mm-item has-sub"><div class="mm-row">{link}<button type="button" class="sub-toggle" aria-expanded="false" aria-controls="{sid}" aria-label="Show {name} services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="subs" id="{sid}">{sub}</div></div>')
+        else:
+            cols.append(f'<div class="mm-item">{link}</div>')
     dropdown = f"""      <div class="has-menu">
         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="svc-menu"{svc_cur}>Services <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="mega" id="svc-menu">

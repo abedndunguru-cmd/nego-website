@@ -726,3 +726,9 @@ fetch('/content/site.json', {cache: 'no-cache'})
   .then(render)
   .catch(() => $$('.reveal').forEach(el => el.classList.add('in')));
 }
+
+document.querySelectorAll('.sub-toggle').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault(); e.stopPropagation();
+  const it = b.closest('.mm-item'); const o = !it.classList.contains('open');
+  it.classList.toggle('open', o); b.setAttribute('aria-expanded', o);
+}));
