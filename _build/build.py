@@ -134,7 +134,7 @@ def lang_switch(cur, path):
         short, full = names[l]
         here = ' aria-current="true"' if l == cur else ""
         links.append(f'<a href="{lang_url(l, path)}" hreflang="{l}" lang="{l}" title="{full}"{here}>{short}</a>')
-    return '<div class="lang-switch" role="group" aria-label="Language">' + "".join(links) + "</div>"
+    return '<div class="lang-switch" role="group" aria-label="Language"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>' + "".join(links) + "</div>"
 
 
 def alternates(path):
