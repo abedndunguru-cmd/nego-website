@@ -785,3 +785,7 @@ nav > .has-menu{display:flex}
   .sub-toggle,.sub-toggle:hover{background:rgba(145,199,255,.15);color:#cfe6ff}
   .mm-item.open .sub-toggle{background:rgba(145,199,255,.28)}
 }
+@media (hover:hover) and (min-width:761px){
+  .mm-item.has-sub:hover .subs,.mm-item.has-sub:focus-within .subs{display:flex}
+  .mm-item.has-sub:hover .sub-toggle svg{transform:rotate(180deg)}
+}
