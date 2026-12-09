@@ -102,7 +102,9 @@ function openBooking(service){
 }
 
 /* ---------- Render ---------- */
+let DATA = {};
 function render(data){
+  DATA = data;
   const c = data.contact || {};
   WA = String(c.whatsapp || WA).replace(/\D/g, '');
   const ig = String(c.instagram || '').replace(/^@/, '');
@@ -247,6 +249,7 @@ function render(data){
   renderSocial(data.social);
   renderWeb(data.web, projects);
   renderPhoto(data.photo);
+  renderEvent(data.events);
   renderCarousel(projects, services);
   watchReveals();
 }
@@ -471,16 +474,14 @@ function renderPhoto(ph){
   notes('#ph-corp-notes', corp.notes);
   compareTable($('#ph-corp-table'), $('#ph-corp-tabs'), cpk, list(corp.compare).filter(r => r.label), p => (p.hours || '') + ' hours');
 
-  // Weddings
-  const wed = ph.wedding || {};
-  html('#ph-wed-grid', list(wed.packages).filter(p => p.name).map(p => card(p,
-    '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('team')+'Photo + video</span></div>'+
-    '<p class="amount"><small class="pre">from</small>'+esc(tsh(p.price))+'</p><p class="sub">One-day event</p>'+
-    '<div class="kpis">'+kpi('clock', p.hours, 'hours')+kpi('image', p.edited, 'edited photos')+kpi('reel', p.film, 'highlight film')+'</div>'+
-    '<ul class="ticks">'+list(p.items).map(i => '<li>'+esc(typeof i === 'string' ? i : i.text)+'</li>').join('')+'</ul>'+
-    '<a class="pill" href="#ph-start" data-pick="'+esc(p.name)+'">Choose '+esc(p.name)+'</a>')).join(''));
-  $$('#ph-wed-grid [data-pick]').forEach(a => a.onclick = () => choose('wedding', a.dataset.pick));
-  notes('#ph-wed-notes', wed.notes);
+  // Weddings and send-offs: links to their own pages
+  const evs = (DATA.events || {});
+  const evCard = (key, path) => { const e = evs[key] || {}; const pk = list(e.packages); if (!pk.length) return '';
+    const from = Math.min(...pk.map(p => +p.price || Infinity));
+    return '<a class="event-link reveal" href="'+path+'"><img src="'+esc(src(e.image))+'" alt="" loading="lazy"><span class="ev-shade"></span><span class="ev-copy"><small>'+pk.length+' packages · photos and film</small><strong>'+esc(e.label)+'</strong><span>from '+esc(tsh(from))+'</span><b class="text-link">See packages →</b></span></a>'; };
+  const b = evs.bundle || {};
+  html('#ph-event-links', evCard('wedding', '/photography/weddings/') + evCard('sendoff', '/photography/send-off/') +
+    (b.discount ? '<p class="bundle-chip reveal">'+icon('star')+'Book both together and save '+esc(b.discount)+'%</p>' : ''));
 
   // Portraits
   const por = ph.portrait || {};
@@ -521,6 +522,67 @@ function renderPhoto(ph){
     if (d.category === 'corporate') lines.push('Coverage: ' + coverName[d.coverage]);
     if (d.date) lines.push('Date: ' + d.date);
     if (d.venue.trim()) lines.push('Venue: ' + d.venue.trim());
+    if (d.notes.trim()) lines.push('', d.notes.trim());
+    const url = wa(lines.join('\n'));
+    window.open(url, '_blank', 'noopener'); sent(url);
+  };
+}
+
+/* ---------- Wedding and send-off pages ---------- */
+function renderEvent(evs){
+  const main = $('.event-page');
+  if (!main || !evs) return;
+  const key = main.dataset.event, other = main.dataset.other;
+  const ev = evs[key] || {}, ov = evs[other] || {};
+  const pkgs = list(ev.packages).filter(p => p.name);
+  const kpi = (ic, b, t) => '<span>'+icon(ic)+'<b>'+esc(b)+'</b>'+esc(t)+'</span>';
+  html('#ev-grid', pkgs.map(p => '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+
+    '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('team')+'Photo + video</span></div>'+
+    '<p class="amount"><small class="pre">from</small>'+esc(tsh(p.price))+'</p><p class="sub">'+esc(ev.label)+', one event</p>'+
+    '<div class="kpis">'+kpi('clock', p.hours, 'hours')+kpi('image', p.photos, 'photos')+kpi('reel', p.film, 'highlight film')+'</div>'+
+    '<ul class="ticks">'+list(p.items).map(i => '<li>'+esc(typeof i === 'string' ? i : i.text)+'</li>').join('')+'</ul>'+
+    '<a class="pill" href="#ev-start" data-pick="'+esc(p.name)+'">Choose '+esc(p.name)+'</a></article>').join(''));
+  $$('#ev-grid [data-pick]').forEach(a => a.onclick = () => { $('#ev-which').value = key; $('#ev-package').value = a.dataset.pick; syncDates(); });
+  compareTable($('#ev-table'), $('#ev-tabs'), pkgs, list(ev.compare).filter(r => r.label), p => 'from ' + tsh(p.price));
+  html('#ev-notes', list(ev.notes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
+
+  // Print sizes drawn to scale (A2 = full height)
+  const pr = evs.prints || {}, dims = {A4: [21, 29.7], A3: [29.7, 42], A2: [42, 59.4]};
+  html('#ev-prints', list(pr.sizes).map(z => { const d = dims[z.name] || [21, 29.7];
+    return '<figure class="print"><span class="sheet" style="width:'+(d[0]/59.4*150).toFixed(1)+'px;height:'+(d[1]/59.4*150).toFixed(1)+'px"><b>'+esc(z.name)+'</b></span><figcaption>'+esc(z.size)+'</figcaption></figure>'; }).join(''));
+
+  // Bundle: wedding + send-off at the same level
+  const b = evs.bundle || {}, wp = list((evs.wedding || {}).packages), sp = list((evs.sendoff || {}).packages);
+  const disc = +b.discount || 0, dep = +b.deposit || 50;
+  html('#ev-bundle-grid', wp.map(w => { const so = sp.find(x => x.name === w.name); if (!so) return '';
+    const total = (+w.price) + (+so.price), off = Math.round(total * disc / 100), price = total - off;
+    return '<article class="bundle reveal'+(w.highlight ? ' hot' : '')+'"><h3>'+esc(w.name)+'</h3>'+
+      '<div class="b-row"><span>Wedding</span><b>'+esc(tsh(w.price))+'</b></div><div class="b-row"><span>Send-off</span><b>'+esc(tsh(so.price))+'</b></div>'+
+      '<div class="b-row strike"><span>Total</span><b>'+esc(tsh(total))+'</b></div><div class="b-row save"><span>'+disc+'% off</span><b>− '+esc(tsh(off))+'</b></div>'+
+      '<div class="b-total"><span>Both events</span><b>'+esc(tsh(price))+'</b></div>'+
+      '<p class="b-dep">'+dep+'% deposit: '+esc(tsh(Math.round(price * dep / 100)))+'</p>'+
+      '<a class="pill" href="#ev-start" data-both="'+esc(w.name)+'">Book both</a></article>'; }).join(''));
+  $$('[data-both]').forEach(a => a.onclick = () => { $('#ev-which').value = 'both'; $('#ev-package').value = a.dataset.both; syncDates(); });
+  html('#ev-terms', list(evs.terms).map(t => '<li class="reveal"><span class="why-ico">'+icon(t.icon)+'</span><span><strong>'+esc(t.title)+'</strong><span>'+esc(t.text)+'</span></span></li>').join(''));
+
+  // Form
+  const form = $('#ev-form'), which = $('#ev-which');
+  which.value = key;
+  const label = {wedding: 'Wedding', sendoff: 'Send-off', both: 'Wedding and send-off'};
+  function syncDates(){
+    const v = which.value;
+    $('#ev-date1').firstChild.textContent = (v === 'sendoff' ? 'Send-off' : 'Wedding') + ' date';
+    $('#ev-date2').hidden = v !== 'both';
+  }
+  which.onchange = syncDates; syncDates();
+  $$('[type=date]', form).forEach(i => i.min = today());
+  form.onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    const lines = ['Hi NEGO Technologies, I would like to check your availability.', '', 'Event: ' + label[d.event], 'Package: ' + d.package, 'Names: ' + d.names.trim()];
+    if (d.date1) lines.push((d.event === 'sendoff' ? 'Send-off' : 'Wedding') + ' date: ' + d.date1);
+    if (d.event === 'both' && d.date2) lines.push('Send-off date: ' + d.date2);
+    if (d.venues.trim()) lines.push('Venues: ' + d.venues.trim());
     if (d.notes.trim()) lines.push('', d.notes.trim());
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);

@@ -184,24 +184,11 @@ content:
                   - { name: premium, label: Premium, type: string }
               - { name: notes, label: Notes, type: text, list: true }
           - name: wedding
-            label: Weddings and celebrations
+            label: Weddings and send-offs (overview on this page)
             type: object
             fields:
               - { name: title, label: Heading, type: string }
               - { name: text, label: Text, type: text }
-              - name: packages
-                label: Packages
-                type: object
-                list: true
-                fields:
-                  - { name: name, label: Package name, type: string }
-                  - { name: price, label: Price from (TSh), type: number }
-                  - { name: hours, label: Hours, type: number }
-                  - { name: edited, label: Edited photos, type: number }
-                  - { name: film, label: Highlight film length, type: string }
-                  - { name: items, label: What is included, type: string, list: true }
-                  - { name: highlight, label: Mark as "Most popular", type: boolean }
-              - { name: notes, label: Notes, type: text, list: true }
           - name: portrait
             label: Portraits, graduation and family
             type: object
@@ -252,6 +239,102 @@ content:
               - { name: title, label: Title, type: string }
               - { name: text, label: Text, type: text }
               - { name: icon, label: Icon, type: select, options: { values: [clock, camera, reel, team, image, meet, story, chat, check, calendar, card, folder, user, star, pin] } }
+
+      # ---------------- WEDDING AND SEND-OFF PAGES ----------------
+      - name: events
+        label: "Wedding and send-off pages (prices)"
+        type: object
+        fields:
+          - name: wedding
+            label: Wedding page
+            type: object
+            fields:
+              - { name: label, label: Name, type: string }
+              - { name: title, label: Page title, type: string, description: "Put *stars* around one word for gold italic" }
+              - { name: text, label: Text under the title, type: text }
+              - { name: image, label: Photo for the card on the Photography page, type: image }
+              - name: packages
+                label: Packages
+                type: object
+                list: true
+                fields:
+                  - { name: name, label: Package name, type: string, description: "Keep Standard, Elite and Premium so the wedding + send-off bundle can match them" }
+                  - { name: price, label: Price from (TSh), type: number }
+                  - { name: hours, label: Hours, type: string }
+                  - { name: photos, label: Digital photos, type: number }
+                  - { name: film, label: Highlight film length, type: string }
+                  - { name: items, label: What is included, type: string, list: true }
+                  - { name: highlight, label: Mark as "Most popular", type: boolean }
+              - name: compare
+                label: Comparison table rows
+                type: object
+                list: true
+                fields:
+                  - { name: label, label: Row name, type: string }
+                  - { name: icon, label: Icon, type: select, options: { values: [card, clock, image, star, folder, post, meet, reel, story, camera, check, device, calendar, team] } }
+                  - { name: standard, label: Standard, type: string }
+                  - { name: elite, label: Elite, type: string }
+                  - { name: premium, label: Premium, type: string }
+              - { name: notes, label: What you will receive, type: text, list: true }
+          - name: sendoff
+            label: Send-off page
+            type: object
+            fields:
+              - { name: label, label: Name, type: string }
+              - { name: title, label: Page title, type: string, description: "Put *stars* around one word for gold italic" }
+              - { name: text, label: Text under the title, type: text }
+              - { name: image, label: Photo for the card on the Photography page, type: image }
+              - name: packages
+                label: Packages
+                type: object
+                list: true
+                fields:
+                  - { name: name, label: Package name, type: string, description: "Keep Standard, Elite and Premium so the wedding + send-off bundle can match them" }
+                  - { name: price, label: Price from (TSh), type: number }
+                  - { name: hours, label: Hours, type: string }
+                  - { name: photos, label: Digital photos, type: number }
+                  - { name: film, label: Highlight film length, type: string }
+                  - { name: items, label: What is included, type: string, list: true }
+                  - { name: highlight, label: Mark as "Most popular", type: boolean }
+              - name: compare
+                label: Comparison table rows
+                type: object
+                list: true
+                fields:
+                  - { name: label, label: Row name, type: string }
+                  - { name: icon, label: Icon, type: select, options: { values: [card, clock, image, star, folder, post, meet, reel, story, camera, check, device, calendar, team] } }
+                  - { name: standard, label: Standard, type: string }
+                  - { name: elite, label: Elite, type: string }
+                  - { name: premium, label: Premium, type: string }
+              - { name: notes, label: What you will receive, type: text, list: true }
+          - name: bundle
+            label: Wedding and send-off together
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: discount, label: Discount percent, type: number, description: Bundle prices are calculated automatically }
+              - { name: deposit, label: Deposit percent, type: number }
+          - name: prints
+            label: Mounted print sizes
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string }
+              - name: sizes
+                label: Sizes
+                type: object
+                list: true
+                fields: [ { name: name, label: "Size (A4, A3 or A2)", type: string }, { name: size, label: Dimensions, type: string } ]
+              - { name: text, label: Example text, type: text }
+          - name: terms
+            label: Booking and delivery
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: icon, label: Icon, type: select, options: { values: [card, clock, image, star, folder, post, meet, reel, story, camera, check, device, calendar, team] } }
+          - { name: cta, label: Text next to the booking form, type: text }
 
       # ---------------- SOCIAL MEDIA PACKAGES PAGE ----------------
       - name: social

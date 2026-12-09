@@ -336,119 +336,8 @@
       ]
     },
     "wedding": {
-      "title": "Weddings and *celebrations*",
-      "text": "For weddings, send-offs and family celebrations, choose enough time to cover every important moment of your day. Starting prices for a one-day event, photos and video.",
-      "packages": [
-        {
-          "name": "Standard",
-          "price": 950000,
-          "hours": 5,
-          "edited": 120,
-          "film": "2–3 min",
-          "highlight": false,
-          "items": [
-            "5 hours of coverage",
-            "120 edited photos",
-            "2–3 minute highlight film",
-            "Digital files in 10 working days"
-          ]
-        },
-        {
-          "name": "Elite",
-          "price": 1500000,
-          "hours": 8,
-          "edited": 220,
-          "film": "4–5 min",
-          "highlight": true,
-          "items": [
-            "8 hours of coverage",
-            "220 edited photos",
-            "4–5 minute highlight film",
-            "20–30 minute full edited film",
-            "Pre-wedding shoot: 1 hour, 10 photos",
-            "Printed A4 album, 20 pages",
-            "Digital files in 15 working days"
-          ]
-        },
-        {
-          "name": "Premium",
-          "price": 2500000,
-          "hours": 12,
-          "edited": 350,
-          "film": "6–8 min",
-          "highlight": false,
-          "items": [
-            "12 hours of coverage",
-            "350 edited photos",
-            "6–8 minute highlight film",
-            "40–60 minute full edited film",
-            "Pre-wedding shoot: 2 hours, 20 photos",
-            "Printed A3 album, 20 pages",
-            "Digital files in 20 working days"
-          ]
-        }
-      ],
-      "compare": [
-        {
-          "icon": "card",
-          "label": "Starting price",
-          "standard": "TSh 950,000",
-          "elite": "TSh 1,500,000",
-          "premium": "TSh 2,500,000"
-        },
-        {
-          "icon": "clock",
-          "label": "Event duration",
-          "standard": "5 hours",
-          "elite": "8 hours",
-          "premium": "12 hours"
-        },
-        {
-          "icon": "image",
-          "label": "Edited photos",
-          "standard": "120",
-          "elite": "220",
-          "premium": "350"
-        },
-        {
-          "icon": "reel",
-          "label": "Highlight film",
-          "standard": "2–3 minutes",
-          "elite": "4–5 minutes",
-          "premium": "6–8 minutes"
-        },
-        {
-          "icon": "meet",
-          "label": "Full edited film",
-          "standard": "None",
-          "elite": "20–30 minutes",
-          "premium": "40–60 minutes"
-        },
-        {
-          "icon": "camera",
-          "label": "Pre-wedding shoot",
-          "standard": "None",
-          "elite": "1 hour, 10 photos",
-          "premium": "2 hours, 20 photos"
-        },
-        {
-          "icon": "folder",
-          "label": "Printed album",
-          "standard": "None",
-          "elite": "A4, 20 pages",
-          "premium": "A3, 20 pages"
-        },
-        {
-          "icon": "calendar",
-          "label": "Digital files",
-          "standard": "10 working days",
-          "elite": "15 working days",
-          "premium": "20 working days"
-        }
-      ],
-      "notes": [
-        "The team includes a photographer and a videographer. Pre-wedding photos are in addition to the wedding-day photo count. Albums are printed within 10 working days after you approve the layout."
-      ]
+      "title": "Weddings and *send-offs*",
+      "text": "Two separate packages for your wedding day and your send-off, each with photos, film, prints and albums. Book both together and save 5%."
     },
     "portrait": {
       "title": "Portraits, graduation and *family*",
@@ -551,6 +440,370 @@
         "text": "Time is counted continuously from the agreed start time. Send the date, venue, programme, key moments and any privacy requirements before the event."
       }
     ]
+  },
+  "events": {
+    "wedding": {
+      "label": "Weddings",
+      "title": "Your wedding, *photographed* and filmed",
+      "text": "Choose enough hours for the preparations, the ceremony, family photos and the reception. We plan the schedule of key moments with you, based on your package time.",
+      "image": "/uploads/wedding-photography.webp",
+      "packages": [
+        {
+          "name": "Standard",
+          "price": 950000,
+          "hours": "5",
+          "photos": 120,
+          "film": "2–3 min",
+          "highlight": false,
+          "items": [
+            "120 digital photos, 15 with detailed retouching",
+            "1 mounted A3 print",
+            "1 photo album with 50 photos",
+            "30–45 minute full film",
+            "1 Reel (30–60 seconds)",
+            "5 photos within 24 hours",
+            "Private download link",
+            "Delivered in 10 working days"
+          ]
+        },
+        {
+          "name": "Elite",
+          "price": 1500000,
+          "hours": "8",
+          "photos": 220,
+          "film": "4–5 min",
+          "highlight": true,
+          "items": [
+            "220 digital photos, 30 with detailed retouching",
+            "2 mounted A3 prints",
+            "1 A4 photobook, 20 pages",
+            "60–90 minute full film",
+            "2 Reels (30–60 seconds)",
+            "Pre-wedding shoot: 1 hour, 10 photos",
+            "10 photos within 24 hours",
+            "Link and 1 USB",
+            "Delivered in 15 working days"
+          ]
+        },
+        {
+          "name": "Premium",
+          "price": 2500000,
+          "hours": "12",
+          "photos": 350,
+          "film": "6–8 min",
+          "highlight": false,
+          "items": [
+            "350 digital photos, 50 with detailed retouching",
+            "4 mounted prints: two A2 and two A3",
+            "1 A3 photobook, 30 pages",
+            "90–120 minute full film",
+            "3 Reels (30–60 seconds)",
+            "Pre-wedding shoot: 2 hours, 20 photos",
+            "20 photos within 24 hours",
+            "Link and 2 USBs",
+            "Delivered in 20 working days"
+          ]
+        }
+      ],
+      "compare": [
+        {
+          "icon": "card",
+          "label": "Price",
+          "standard": "TSh 950,000",
+          "elite": "TSh 1,500,000",
+          "premium": "TSh 2,500,000"
+        },
+        {
+          "icon": "clock",
+          "label": "Working time",
+          "standard": "Up to 5 hours",
+          "elite": "Up to 8 hours",
+          "premium": "Up to 12 hours"
+        },
+        {
+          "icon": "image",
+          "label": "Digital photos",
+          "standard": "120",
+          "elite": "220",
+          "premium": "350"
+        },
+        {
+          "icon": "star",
+          "label": "Detailed retouching",
+          "standard": "15 photos",
+          "elite": "30 photos",
+          "premium": "50 photos"
+        },
+        {
+          "icon": "folder",
+          "label": "Mounted prints",
+          "standard": "1 A3",
+          "elite": "2 A3",
+          "premium": "4 (two A2, two A3)"
+        },
+        {
+          "icon": "post",
+          "label": "Photo album",
+          "standard": "1 album, 50 photos",
+          "elite": "1 A4 photobook, 20 pages",
+          "premium": "1 A3 photobook, 30 pages"
+        },
+        {
+          "icon": "meet",
+          "label": "Full film",
+          "standard": "30–45 minutes",
+          "elite": "60–90 minutes",
+          "premium": "90–120 minutes"
+        },
+        {
+          "icon": "reel",
+          "label": "Highlight film",
+          "standard": "2–3 minutes",
+          "elite": "4–5 minutes",
+          "premium": "6–8 minutes"
+        },
+        {
+          "icon": "story",
+          "label": "Reels (30–60 s)",
+          "standard": "1",
+          "elite": "2",
+          "premium": "3"
+        },
+        {
+          "icon": "camera",
+          "label": "Pre-wedding shoot",
+          "standard": "None",
+          "elite": "1 hour, 10 photos",
+          "premium": "2 hours, 20 photos"
+        },
+        {
+          "icon": "check",
+          "label": "Photos within 24 hours",
+          "standard": "5",
+          "elite": "10",
+          "premium": "20"
+        },
+        {
+          "icon": "device",
+          "label": "File delivery",
+          "standard": "Private link",
+          "elite": "Link and 1 USB",
+          "premium": "Link and 2 USBs"
+        },
+        {
+          "icon": "calendar",
+          "label": "Delivery time",
+          "standard": "10 working days",
+          "elite": "15 working days",
+          "premium": "20 working days"
+        }
+      ],
+      "notes": [
+        "We correct the light and colour of every photo we deliver. Photos with detailed retouching are part of that total. For mounted prints and albums, you choose your favourite photos before printing.",
+        "Pre-wedding photos are in addition to the total. Photos within 24 hours are part of the wedding-day total. The full film is made of selected, edited moments. If you need the whole service or a full speech recorded, tell us before the event.",
+        "Starting prices for one event in Dar es Salaam. Every package has at least one photographer and one videographer."
+      ]
+    },
+    "sendoff": {
+      "label": "Send-off",
+      "title": "Your send-off, *beautifully* captured",
+      "text": "We plan time for photos of the bride, family and friends, and for the moments in the hall: the entrance, words of advice, gifts and saying goodbye to the parents.",
+      "image": "/uploads/noma-sana-sana.webp",
+      "packages": [
+        {
+          "name": "Standard",
+          "price": 550000,
+          "hours": "4",
+          "photos": 100,
+          "film": "1–2 min",
+          "highlight": false,
+          "items": [
+            "100 digital photos, 10 with detailed retouching",
+            "1 mounted A4 print",
+            "Digital album",
+            "30–45 minute full film",
+            "1 Reel (30–60 seconds)",
+            "5 photos within 24 hours",
+            "Private download link",
+            "Delivered in 7 working days"
+          ]
+        },
+        {
+          "name": "Elite",
+          "price": 950000,
+          "hours": "6",
+          "photos": 160,
+          "film": "3–4 min",
+          "highlight": true,
+          "items": [
+            "160 digital photos, 20 with detailed retouching",
+            "1 mounted A2 print",
+            "1 A4 photobook, 20 pages",
+            "45–60 minute full film",
+            "2 Reels (30–60 seconds)",
+            "10 photos within 24 hours",
+            "Link and 1 USB",
+            "Delivered in 10 working days"
+          ]
+        },
+        {
+          "name": "Premium",
+          "price": 1500000,
+          "hours": "8",
+          "photos": 250,
+          "film": "4–5 min",
+          "highlight": false,
+          "items": [
+            "250 digital photos, 35 with detailed retouching",
+            "3 mounted prints: one A2 and two A3",
+            "1 A3 photobook, 20 pages",
+            "60–90 minute full film",
+            "3 Reels (30–60 seconds)",
+            "15 photos within 24 hours",
+            "Link and 2 USBs",
+            "Delivered in 15 working days"
+          ]
+        }
+      ],
+      "compare": [
+        {
+          "icon": "card",
+          "label": "Price",
+          "standard": "TSh 550,000",
+          "elite": "TSh 950,000",
+          "premium": "TSh 1,500,000"
+        },
+        {
+          "icon": "clock",
+          "label": "Working time",
+          "standard": "Up to 4 hours",
+          "elite": "Up to 6 hours",
+          "premium": "Up to 8 hours"
+        },
+        {
+          "icon": "image",
+          "label": "Digital photos",
+          "standard": "100",
+          "elite": "160",
+          "premium": "250"
+        },
+        {
+          "icon": "star",
+          "label": "Detailed retouching",
+          "standard": "10 photos",
+          "elite": "20 photos",
+          "premium": "35 photos"
+        },
+        {
+          "icon": "folder",
+          "label": "Mounted prints",
+          "standard": "1 A4",
+          "elite": "1 A2",
+          "premium": "3 (one A2, two A3)"
+        },
+        {
+          "icon": "post",
+          "label": "Photo album",
+          "standard": "Digital only",
+          "elite": "1 A4 photobook, 20 pages",
+          "premium": "1 A3 photobook, 20 pages"
+        },
+        {
+          "icon": "meet",
+          "label": "Full film",
+          "standard": "30–45 minutes",
+          "elite": "45–60 minutes",
+          "premium": "60–90 minutes"
+        },
+        {
+          "icon": "reel",
+          "label": "Highlight film",
+          "standard": "1–2 minutes",
+          "elite": "3–4 minutes",
+          "premium": "4–5 minutes"
+        },
+        {
+          "icon": "story",
+          "label": "Reels (30–60 s)",
+          "standard": "1",
+          "elite": "2",
+          "premium": "3"
+        },
+        {
+          "icon": "check",
+          "label": "Photos within 24 hours",
+          "standard": "5",
+          "elite": "10",
+          "premium": "15"
+        },
+        {
+          "icon": "device",
+          "label": "File delivery",
+          "standard": "Private link",
+          "elite": "Link and 1 USB",
+          "premium": "Link and 2 USBs"
+        },
+        {
+          "icon": "calendar",
+          "label": "Delivery time",
+          "standard": "7 working days",
+          "elite": "10 working days",
+          "premium": "15 working days"
+        }
+      ],
+      "notes": [
+        "We correct the light and colour of every photo we deliver. Photos with detailed retouching are part of that total. For mounted prints and albums, you choose your favourite photos before printing.",
+        "Photos sent within 24 hours are part of the total. The full film is an edited version of the event. Let us know early if you want the words of advice or a parent’s speech recorded in full.",
+        "Starting prices for one event in Dar es Salaam. Every package has at least one photographer and one videographer."
+      ]
+    },
+    "bundle": {
+      "title": "Wedding and send-off *together*",
+      "discount": 5,
+      "deposit": 50,
+      "text": "Book both events at the same level and get 5% off the base prices. Each day keeps its own time, photos, video and products as listed for each event."
+    },
+    "prints": {
+      "title": "Mounted print *sizes*",
+      "sizes": [
+        {
+          "name": "A4",
+          "size": "21 × 29.7 cm"
+        },
+        {
+          "name": "A3",
+          "size": "29.7 × 42 cm"
+        },
+        {
+          "name": "A2",
+          "size": "42 × 59.4 cm"
+        }
+      ],
+      "text": "For example, Elite for both celebrations gives you three mounted prints in total: two A3 for the wedding and one A2 for the send-off, plus two A4 photobooks."
+    },
+    "terms": [
+      {
+        "icon": "card",
+        "title": "Payment",
+        "text": "We hold your date once we receive a 50% deposit of the agreed price. The balance is paid after you review a sample and before we hand over the final work. For two events, the balance is split per event based on its price after the discount."
+      },
+      {
+        "icon": "clock",
+        "title": "Time and travel",
+        "text": "Working hours are continuous, including moving between locations. Extra time starts at TSh 150,000 per hour for a team of two. We agree the cost before adding time."
+      },
+      {
+        "icon": "folder",
+        "title": "Files and printing",
+        "text": "Photos are JPEG and videos are Full HD MP4. The private link is available for 30 days. Standard includes 1 round of video revisions; Elite and Premium include 2. Albums and mounted prints are ready within 10 working days after you approve the photos and layout."
+      },
+      {
+        "icon": "star",
+        "title": "Extra services",
+        "text": "Drone, screens in the hall, live streaming, studio, travel outside Dar es Salaam and accommodation are priced separately. Raw files are not included."
+      }
+    ],
+    "cta": "Send your date, venues, programme and package to confirm the team is available."
   },
   "social": {
     "title": "Social media *management*",

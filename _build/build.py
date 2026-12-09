@@ -562,8 +562,7 @@ PHOTO = """<div class="mast mast-page">
 <section class="ph-wedding-band" id="ph-wedding">
   <div class="wrap block">
     <div class="sectionhead light reveal"><div><h2 data-rich="photo.wedding.title">Weddings and <em>celebrations</em></h2><p data-text="photo.wedding.text"></p></div></div>
-    <div class="sm-grid" id="ph-wed-grid"></div>
-    <ul class="sm-notes inline dark" id="ph-wed-notes"></ul>
+    <div class="event-links" id="ph-event-links"></div>
   </div>
 </section>
 
@@ -612,6 +611,78 @@ PHOTO = """<div class="mast mast-page">
 </main>
 """
 
+
+def event_page(key, label, other_key, other_label, other_path):
+    return """<div class="mast mast-page">
+{HEADER}
+  <section class="wrap page-hero">
+    <div class="page-glow" aria-hidden="true"></div>
+    <p class="crumbs"><a href="/photography/">Photography</a> / <span>""" + label + """</span></p>
+    <h1 data-rich="events.""" + key + """.title">""" + label + """</h1>
+    <p data-text="events.""" + key + """.text"></p>
+    <div class="hero-actions"><a class="pill" href="#ev-packages">See packages</a><a class="ghost" href=\"""" + other_path + """\">""" + other_label + """ packages →</a></div>
+  </section>
+</div>
+
+<main id="main" class="event-page" data-event=\"""" + key + """\" data-other=\"""" + other_key + """\">
+<section class="wrap block" id="ev-packages">
+  <div class="sectionhead reveal"><h2>Packages and <em>prices</em></h2><p>Starting prices for one event in Dar es Salaam, photos and video.</p></div>
+  <div class="sm-grid" id="ev-grid"></div>
+</section>
+
+<section class="wrap block">
+  <div class="sectionhead reveal"><h2>Compare <em>everything</em></h2></div>
+  <div class="sm-tabs" role="tablist" aria-label="Choose a package to view" id="ev-tabs"></div>
+  <div class="sm-table-wrap reveal"><table class="sm-table" id="ev-table" data-active="1"></table></div>
+</section>
+
+<section class="wrap block ev-receive">
+  <div class="reveal">
+    <h2>What you will <em>receive</em></h2>
+    <ul class="sm-notes" id="ev-notes"></ul>
+  </div>
+  <div class="reveal prints-box">
+    <h2 data-rich="events.prints.title">Mounted print <em>sizes</em></h2>
+    <div class="prints" id="ev-prints"></div>
+    <p class="muted" data-text="events.prints.text"></p>
+  </div>
+</section>
+
+<section class="ph-wedding-band" id="ev-bundle">
+  <div class="wrap block">
+    <div class="sectionhead light reveal"><div><h2 data-rich="events.bundle.title">Wedding and send-off <em>together</em></h2><p data-text="events.bundle.text"></p></div></div>
+    <div class="bundle-grid" id="ev-bundle-grid"></div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="sectionhead reveal"><h2>Booking and <em>delivery</em></h2></div>
+  <ul class="why cards" id="ev-terms"></ul>
+</section>
+
+<section class="wrap block" id="ev-start">
+  <div class="book-panel sm-start reveal">
+    <div>
+      <h2>Check your <em>date</em></h2>
+      <p class="note" data-text="events.cta">Send your date, venues, programme and package to confirm the team is available.</p>
+    </div>
+    <form id="ev-form">
+      <label>Event<select name="event" id="ev-which">
+        <option value="wedding">Wedding</option><option value="sendoff">Send-off</option><option value="both">Wedding and send-off (5% off)</option></select></label>
+      <label>Package<select name="package" id="ev-package"><option>Standard</option><option>Elite</option><option>Premium</option></select></label>
+      <label>Your names<input name="names" maxlength="160" required placeholder="Bride and groom"></label>
+      <label id="ev-date1">Wedding date<input name="date1" type="date"></label>
+      <label id="ev-date2" hidden>Send-off date<input name="date2" type="date"></label>
+      <label class="full">Venues<input name="venues" maxlength="200" placeholder="Church, hall, photo locations"></label>
+      <label class="full">Programme and wishes<textarea name="notes" maxlength="1500" placeholder="Start time, key moments, anything we should know"></textarea></label>
+      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+    </form>
+  </div>
+</section>
+</main>
+"""
+
+
 PAGES = [
     # path, file, title, description, body, (page-hero defaults)
     ("/", "index.html", "NEGO Technologies | Photography, Video & Websites in Tanzania",
@@ -626,6 +697,12 @@ PAGES = [
     ("/photography/", "photography/index.html", "Photography and videography packages | NEGO Technologies",
      "Event, wedding and portrait photography and videography in Dar es Salaam, with Standard, Elite and Premium packages and prices.",
      PHOTO, None),
+    ("/photography/weddings/", "photography/weddings/index.html", "Wedding photography and video packages | NEGO Technologies",
+     "Wedding photography and film in Dar es Salaam: Standard, Elite and Premium packages with photos, films, Reels, prints and photobooks.",
+     event_page("wedding", "Weddings", "sendoff", "Send-off", "/photography/send-off/"), None),
+    ("/photography/send-off/", "photography/send-off/index.html", "Send-off photography and video packages | NEGO Technologies",
+     "Send-off photography and film in Dar es Salaam: Standard, Elite and Premium packages, plus 5% off when you book with your wedding.",
+     event_page("sendoff", "Send-off", "wedding", "Wedding", "/photography/weddings/"), None),
     ("/websites/", "websites/index.html", "Website design packages and prices | NEGO Technologies",
      "Website design in Tanzania: one-page sites, business profile, CMS and online shop packages with prices, delivery times and support.",
      WEB, None),
@@ -647,7 +724,7 @@ PAGES = [
 def build():
     urls = []
     for path, file, title, desc, body, ph in PAGES:
-        active = "/services/" if path in ("/social-media/", "/websites/", "/photography/") else path
+        active = "/services/" if path in ("/social-media/", "/websites/") or path.startswith("/photography/") else path
         html = head(title, desc, path) + (schema() if path == "/" else "") + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
         if ph:
             body = body.replace("{PAGEHERO}", page_hero(*ph))
