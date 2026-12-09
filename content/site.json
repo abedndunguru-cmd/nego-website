@@ -1418,13 +1418,11 @@
       "category": "Website design",
       "kind": "Client project",
       "style": "photo",
-      "image": "/uploads/ahava-website-mockup.webp",
-      "alt": "Ahava Secondary School website shown on a laptop and a phone",
+      "image": "/uploads/ahava-school.webp",
+      "alt": "Ahava Secondary School students in uniform standing outside the school",
       "description": "NEGO Technologies designed the website for Ahava Secondary School in Kibondo, Kigoma. The school placed third nationally in Tanzania’s 2025 Form Four examinations.",
       "result": "Third nationally in the 2025 Form Four examinations",
-      "images": [
-        "/uploads/ahava-school.webp"
-      ],
+      "images": [],
       "link": "https://ahavasecondaryschool.ac.tz/",
       "linkLabel": "Visit school website",
       "service": "Websites & IT Services",
