@@ -747,5 +747,318 @@
       "Le tarif comprend les consignes d’exercice, une revue de projet et un support par message les jours ouvrés.",
       "Abonnements aux outils, crédits IA, salle et transport sont payés à part après validation de l’estimation."
     ]
-  }
+  },
+  "social": {
+    "title": "Gestion des *réseaux sociaux*",
+    "text": "Choisissez une formule selon les plateformes que vous utilisez, le contenu dont vous avez besoin et le temps que nous consacrons à vos clients.",
+    "discountNote": "Bénéficiez de 10 % de remise en payant les 12 mois d’avance. La moyenne annuelle indique le coût d’un mois dans la formule annuelle.",
+    "adsNote": "Votre budget publicitaire est distinct des frais de gestion.",
+    "packages": [
+      {
+        "tagline": "Pour une entreprise qui veut publier régulièrement sur une page. Nous utilisons vos photos et vidéos pour préparer 8 publications, dont 2 Reels.",
+        "highlights": [
+          "1 plateforme",
+          "8 publications par mois, dont 2 Reels",
+          "4 Stories",
+          "Vous envoyez les photos et vidéos",
+          "Commentaires et messages : 15 minutes, 3 jours par semaine",
+          "Rapport mensuel"
+        ]
+      },
+      {
+        "tagline": "Pour une entreprise qui veut recevoir et suivre les demandes de ses clients. Vous obtenez 12 publications, une séance photo et vidéo et une campagne Meta Ads gérée.",
+        "highlights": [
+          "2 plateformes",
+          "12 publications par mois, dont 4 Reels",
+          "8 Stories",
+          "1 séance photo et vidéo (2 heures)",
+          "1 campagne Meta Ads gérée",
+          "Liste hebdomadaire des prospects",
+          "Bilan de 30 minutes chaque mois"
+        ]
+      },
+      {
+        "tagline": "Pour une entreprise avec de nombreux produits ou services et des campagnes régulières. Vous obtenez 20 publications, deux séances de tournage et le suivi des clients intéressés.",
+        "highlights": [
+          "3 plateformes",
+          "20 publications par mois, dont 8 Reels",
+          "16 Stories",
+          "2 séances photo et vidéo (2 heures chacune)",
+          "Jusqu’à 3 campagnes Meta Ads",
+          "Liste et suivi hebdomadaires des prospects",
+          "Rapports hebdomadaires et mensuels"
+        ]
+      }
+    ],
+    "compareNote": "Le nombre de publications est le total pour une entreprise sur toutes les plateformes choisies. Choisissez parmi Instagram, Facebook, TikTok et LinkedIn, selon votre contenu.",
+    "compare": [
+      {
+        "icon": "social",
+        "label": "Plateformes gérées",
+        "standard": "1",
+        "elite": "2",
+        "premium": "3"
+      },
+      {
+        "icon": "post",
+        "label": "Total des publications",
+        "standard": "8",
+        "elite": "12",
+        "premium": "20"
+      },
+      {
+        "icon": "image",
+        "label": "Images ou affiches",
+        "standard": "5",
+        "elite": "6",
+        "premium": "8"
+      },
+      {
+        "icon": "slides",
+        "label": "Carrousels (2 à 5 visuels)",
+        "standard": "1",
+        "elite": "2",
+        "premium": "4"
+      },
+      {
+        "icon": "reel",
+        "label": "Reels (jusqu’à 60 secondes)",
+        "standard": "2",
+        "elite": "4",
+        "premium": "8"
+      },
+      {
+        "icon": "story",
+        "label": "Stories supplémentaires",
+        "standard": "4",
+        "elite": "8",
+        "premium": "16"
+      },
+      {
+        "icon": "camera",
+        "label": "Séance photo et vidéo",
+        "standard": "Vous envoyez les fichiers",
+        "elite": "1 séance de 2 heures",
+        "premium": "2 séances de 2 heures"
+      },
+      {
+        "icon": "search",
+        "label": "Veille concurrentielle",
+        "standard": "Au démarrage",
+        "elite": "Chaque trimestre",
+        "premium": "Chaque mois"
+      },
+      {
+        "icon": "chat",
+        "label": "Commentaires et messages privés",
+        "standard": "15 minutes, 3 jours par semaine",
+        "elite": "30 minutes par jour ouvré",
+        "premium": "60 minutes par jour ouvré"
+      },
+      {
+        "icon": "target",
+        "label": "Clients intéressés (prospects)",
+        "standard": "Nous transmettons les demandes",
+        "elite": "Liste hebdomadaire",
+        "premium": "Liste hebdomadaire et suivi"
+      },
+      {
+        "icon": "marketing",
+        "label": "Meta Ads",
+        "standard": "Non inclus",
+        "elite": "1 campagne",
+        "premium": "Jusqu’à 3 campagnes"
+      },
+      {
+        "icon": "chart",
+        "label": "Rapport de performance",
+        "standard": "Mensuel",
+        "elite": "Mensuel",
+        "premium": "Hebdomadaire et mensuel"
+      },
+      {
+        "icon": "meet",
+        "label": "Réunion de bilan",
+        "standard": "Par écrit",
+        "elite": "30 minutes par mois",
+        "premium": "2 séances de 30 minutes"
+      },
+      {
+        "icon": "refresh",
+        "label": "Séries de modifications",
+        "standard": "1 série",
+        "elite": "2 séries",
+        "premium": "3 séries"
+      }
+    ],
+    "countTitle": "Comment nous comptons le contenu",
+    "countText": "Exemple, Elite : 6 affiches, 2 carrousels et 4 Reels font 12 publications, plus 8 Stories. Un Reel publié sur Instagram et Facebook compte une fois. Chaque Story compte séparément.",
+    "countText2": "Le montage d’un Reel comprend l’agencement de la vidéo, le texte à l’écran et une couverture. Nous adaptons le format du contenu à chaque plateforme.",
+    "includesTitle": "Chaque formule *comprend*",
+    "includes": [
+      {
+        "icon": "search",
+        "title": "Audit des comptes",
+        "text": "Nous analysons vos comptes avant de commencer."
+      },
+      {
+        "icon": "user",
+        "title": "Profils et liens",
+        "text": "Nous améliorons vos profils et vos liens."
+      },
+      {
+        "icon": "calendar",
+        "title": "Calendrier mensuel",
+        "text": "Vos publications sont planifiées pour tout le mois."
+      },
+      {
+        "icon": "pen",
+        "title": "Textes rédigés",
+        "text": "Nous rédigeons le texte de chaque publication."
+      },
+      {
+        "icon": "palette",
+        "title": "Visuels à vos couleurs",
+        "text": "Des visuels aux couleurs de votre marque."
+      },
+      {
+        "icon": "check",
+        "title": "Votre accord d’abord",
+        "text": "Rien n’est publié sans votre validation."
+      },
+      {
+        "icon": "chart",
+        "title": "Rapport mensuel",
+        "text": "Voyez ce qui a fonctionné et la suite."
+      }
+    ],
+    "stepsIntro": "Une fois la formule choisie, nous convenons par écrit de la date de démarrage, des objectifs, des plateformes et de la personne qui valide le contenu.",
+    "steps": [
+      {
+        "title": "Démarrage",
+        "text": "Envoyez votre logo, vos couleurs, vos services, vos prix et vos photos. Donnez-nous l’accès à vos comptes via le système de chaque plateforme. Vos comptes restent votre propriété."
+      },
+      {
+        "title": "Validation du contenu",
+        "text": "Nous envoyons le calendrier et les brouillons avant publication. Envoyez tous vos retours ensemble sous 2 jours ouvrés. Chaque liste de retours compte comme une série de modifications. En cas de retard de validation, nous fixons une nouvelle date."
+      },
+      {
+        "title": "Réponses aux clients",
+        "text": "Nous répondons aux questions courantes du lundi au vendredi, de 9 h à 17 h (heure de Tanzanie), dans le temps prévu par votre formule. Paiements, réclamations et conclusion des ventes sont transmis à votre équipe."
+      },
+      {
+        "title": "Mesure des résultats",
+        "text": "Le rapport présente la portée, l’engagement, les clics et les demandes reçues. Pour les campagnes payantes, nous ajoutons les dépenses et le coût par résultat, et recommandons les actions du mois suivant."
+      }
+    ],
+    "addons": [
+      {
+        "name": "Affiche supplémentaire",
+        "unit": "1 image"
+      },
+      {
+        "name": "Carrousel supplémentaire",
+        "unit": "Jusqu’à 5 visuels"
+      },
+      {
+        "name": "Montage d’un Reel supplémentaire",
+        "unit": "60 secondes, vos fichiers"
+      },
+      {
+        "name": "Séance photo et vidéo",
+        "unit": "2 heures, un lieu à Dar es Salaam"
+      },
+      {
+        "name": "Gestion Meta Ads",
+        "unit": "1 campagne supplémentaire"
+      }
+    ],
+    "notes": [
+      "Le paiement est effectué avant le début du service, pour le mois ou l’année choisis.",
+      "La gestion Meta Ads comprend la création de la campagne, le choix du public et le suivi des résultats. Vous payez le budget publicitaire directement à Meta.",
+      "Chaque séance de tournage a lieu en un seul endroit à Dar es Salaam. Les déplacements hors de la ville, le studio, les acteurs, les influenceurs, les directs et la photographie d’événements sont chiffrés à part, avec votre accord."
+    ]
+  },
+  "ct": {
+    "title": "Formation informatique *personnalisée*",
+    "text": "Apprenez à utiliser un ordinateur pour le travail, l’école et l’entreprise. Votre formateur vous montre pas à pas, puis vous faites l’exercice vous-même et recevez un retour adapté à votre niveau.",
+    "packages": [
+      {
+        "name": "Formule complète",
+        "tagline": "Bureautique, bases de l’informatique, installation de logiciels et résolution des problèmes courants."
+      },
+      {
+        "name": "Bureautique",
+        "tagline": "Microsoft Word, Excel et PowerPoint uniquement."
+      }
+    ],
+    "modules": [
+      {
+        "icon": "pen",
+        "text": "Rédigez des lettres officielles et un CV, mettez en page, ajoutez des tableaux et enregistrez vos documents en PDF pour les envoyer ou les imprimer."
+      },
+      {
+        "icon": "chart",
+        "text": "Créez un budget, suivez ventes et dépenses, utilisez les formules SOMME et MOYENNE, filtrez des données et réalisez des graphiques."
+      },
+      {
+        "icon": "slides",
+        "text": "Préparez une présentation avec diapositives, images et graphiques, et apprenez à présenter devant un public."
+      },
+      {
+        "icon": "device",
+        "name": "Bases de l’informatique",
+        "text": "Utilisez le clavier, la souris et Windows. Organisez vos fichiers en dossiers, retrouvez vos documents, faites des sauvegardes et envoyez un e-mail avec pièce jointe."
+      },
+      {
+        "icon": "folder",
+        "name": "Installation de logiciels",
+        "text": "Téléchargez un logiciel depuis sa source officielle, vérifiez sa configuration requise, installez-le et testez-le. Apprenez aussi à le mettre à jour et à le désinstaller."
+      },
+      {
+        "icon": "search",
+        "name": "Résolution des problèmes courants",
+        "text": "Entraînez-vous à trouver pourquoi un ordinateur est lent, le Wi-Fi ne se connecte pas, l’imprimante n’imprime pas ou un logiciel ne s’ouvre pas, et sachez quand appeler un technicien."
+      }
+    ],
+    "method": [
+      {
+        "title": "Votre formateur vous montre",
+        "text": "Chaque compétence est montrée pas à pas sur un vrai ordinateur, à votre rythme."
+      },
+      {
+        "title": "Vous pratiquez vous-même",
+        "text": "Vous refaites l’exercice seul, avec de vraies tâches de votre travail, de l’école ou de votre entreprise."
+      },
+      {
+        "title": "Vous recevez un retour",
+        "text": "Votre formateur vérifie votre travail et adapte la leçon suivante à votre niveau."
+      }
+    ],
+    "exampleTitle": "Exemple d’exercice pratique",
+    "exampleText": "Vous préparez un petit budget d’entreprise dans Excel, rédigez un court rapport dans Word et présentez les résultats avec PowerPoint.",
+    "exampleSteps": [
+      {
+        "icon": "chart",
+        "text": "Petit budget d’entreprise"
+      },
+      {
+        "icon": "pen",
+        "text": "Court rapport"
+      },
+      {
+        "icon": "slides",
+        "text": "Présenter les résultats"
+      }
+    ],
+    "registerNote": "Pour vous inscrire, envoyez votre nom, la formule et un horaire qui vous convient. WhatsApp s’ouvre avec votre demande prête à envoyer."
+  },
+  "books": [
+    {},
+    {},
+    {
+      "title": "Excel pour les petites entreprises · Leçon d’essai",
+      "description": "Une leçon d’essai gratuite avec un exercice sur les ventes du jour."
+    }
+  ]
 }

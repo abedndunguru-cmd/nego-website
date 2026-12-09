@@ -747,5 +747,318 @@
       "Ada inajumuisha maelekezo ya mazoezi, kupitiwa kwa mradi na msaada wa ujumbe siku za kazi.",
       "Usajili wa zana, credits za AI, ukumbi na usafiri vinalipiwa peke yake baada ya kukubali makadirio."
     ]
-  }
+  },
+  "social": {
+    "title": "Usimamizi wa mitandao *ya kijamii*",
+    "text": "Chagua kifurushi kulingana na mitandao unayotumia, maudhui unayohitaji na muda unaotaka tutumie kuongea na wateja wako.",
+    "discountNote": "Pata punguzo la 10% ukilipia miezi yote 12 mapema. Wastani wa mwaka unaonyesha gharama ya mwezi mmoja ndani ya mpango wa mwaka.",
+    "adsNote": "Bajeti yako ya matangazo ya kulipia ni tofauti na ada ya usimamizi.",
+    "packages": [
+      {
+        "tagline": "Kwa biashara inayotaka kuchapisha kwa ratiba kwenye ukurasa mmoja. Tunatumia picha na video unazotuma kuandaa posts 8, pamoja na Reels 2.",
+        "highlights": [
+          "Mtandao 1",
+          "Posts 8 kwa mwezi, pamoja na Reels 2",
+          "Stories 4",
+          "Wewe unatuma picha na video",
+          "Comments na ujumbe: dakika 15, siku 3 kwa wiki",
+          "Ripoti ya mwezi"
+        ]
+      },
+      {
+        "tagline": "Kwa biashara inayotaka kupokea na kufuatilia maswali ya wateja. Unapata posts 12, kipindi kimoja cha picha na video, na kampeni moja ya Meta Ads tunayoisimamia.",
+        "highlights": [
+          "Mitandao 2",
+          "Posts 12 kwa mwezi, pamoja na Reels 4",
+          "Stories 8",
+          "Kipindi 1 cha picha na video (saa 2)",
+          "Kampeni 1 ya Meta Ads tunayoisimamia",
+          "Orodha ya wateja wenye nia kila wiki",
+          "Tathmini ya dakika 30 kila mwezi"
+        ]
+      },
+      {
+        "tagline": "Kwa biashara yenye bidhaa au huduma nyingi na kampeni za mara kwa mara. Unapata posts 20, vipindi viwili vya kurekodi na kufuatilia wateja wanaoonyesha nia ya kununua.",
+        "highlights": [
+          "Mitandao 3",
+          "Posts 20 kwa mwezi, pamoja na Reels 8",
+          "Stories 16",
+          "Vipindi 2 vya picha na video (saa 2 kila kimoja)",
+          "Hadi kampeni 3 za Meta Ads",
+          "Orodha ya wateja wenye nia na ufuatiliaji kila wiki",
+          "Ripoti za wiki na za mwezi"
+        ]
+      }
+    ],
+    "compareNote": "Idadi ya posts ni jumla kwa biashara moja kwenye mitandao yote uliyochagua. Chagua kati ya Instagram, Facebook, TikTok na LinkedIn, kulingana na maudhui yako.",
+    "compare": [
+      {
+        "icon": "social",
+        "label": "Mitandao tunayosimamia",
+        "standard": "1",
+        "elite": "2",
+        "premium": "3"
+      },
+      {
+        "icon": "post",
+        "label": "Jumla ya posts",
+        "standard": "8",
+        "elite": "12",
+        "premium": "20"
+      },
+      {
+        "icon": "image",
+        "label": "Picha au posters",
+        "standard": "5",
+        "elite": "6",
+        "premium": "8"
+      },
+      {
+        "icon": "slides",
+        "label": "Carousels (slides 2–5)",
+        "standard": "1",
+        "elite": "2",
+        "premium": "4"
+      },
+      {
+        "icon": "reel",
+        "label": "Reels (hadi sekunde 60)",
+        "standard": "2",
+        "elite": "4",
+        "premium": "8"
+      },
+      {
+        "icon": "story",
+        "label": "Stories za ziada",
+        "standard": "4",
+        "elite": "8",
+        "premium": "16"
+      },
+      {
+        "icon": "camera",
+        "label": "Kupiga picha na video",
+        "standard": "Wewe unatuma mafaili",
+        "elite": "Kipindi 1 cha saa 2",
+        "premium": "Vipindi 2 vya saa 2 kila kimoja"
+      },
+      {
+        "icon": "search",
+        "label": "Utafiti wa washindani",
+        "standard": "Mwanzoni",
+        "elite": "Kila robo mwaka",
+        "premium": "Kila mwezi"
+      },
+      {
+        "icon": "chat",
+        "label": "Comments na ujumbe wa moja kwa moja",
+        "standard": "Dakika 15, siku 3 kwa wiki",
+        "elite": "Dakika 30 kila siku ya kazi",
+        "premium": "Dakika 60 kila siku ya kazi"
+      },
+      {
+        "icon": "target",
+        "label": "Wateja wenye nia (leads)",
+        "standard": "Tunakupelekea maulizo",
+        "elite": "Orodha ya kila wiki",
+        "premium": "Orodha ya kila wiki na ufuatiliaji"
+      },
+      {
+        "icon": "marketing",
+        "label": "Meta Ads",
+        "standard": "Haijajumuishwa",
+        "elite": "Kampeni 1",
+        "premium": "Hadi kampeni 3"
+      },
+      {
+        "icon": "chart",
+        "label": "Ripoti ya matokeo",
+        "standard": "Kila mwezi",
+        "elite": "Kila mwezi",
+        "premium": "Kila wiki na kila mwezi"
+      },
+      {
+        "icon": "meet",
+        "label": "Kikao cha tathmini",
+        "standard": "Kwa maandishi",
+        "elite": "Dakika 30 kwa mwezi",
+        "premium": "Vikao 2 vya dakika 30"
+      },
+      {
+        "icon": "refresh",
+        "label": "Raundi za marekebisho",
+        "standard": "Raundi 1",
+        "elite": "Raundi 2",
+        "premium": "Raundi 3"
+      }
+    ],
+    "countTitle": "Jinsi tunavyohesabu maudhui",
+    "countText": "Mfano, Elite: posters 6, carousels 2 na Reels 4 zinafanya posts 12, pamoja na Stories 8. Reel moja inayowekwa Instagram na Facebook inahesabiwa mara moja. Kila Story inahesabiwa peke yake.",
+    "countText2": "Kuedit Reel kunajumuisha kupanga video, maandishi kwenye video na picha ya jalada. Tunarekebisha ukubwa wa maudhui kwa kila mtandao unaofaa.",
+    "includesTitle": "Kila kifurushi *kinajumuisha*",
+    "includes": [
+      {
+        "icon": "search",
+        "title": "Tathmini ya akaunti",
+        "text": "Tunapitia akaunti zako kabla ya kuanza."
+      },
+      {
+        "icon": "user",
+        "title": "Profile na viungo",
+        "text": "Tunaboresha profile na viungo vyako."
+      },
+      {
+        "icon": "calendar",
+        "title": "Ratiba ya mwezi",
+        "text": "Posts zako zinapangwa kwa mwezi mzima."
+      },
+      {
+        "icon": "pen",
+        "title": "Captions tunaandika",
+        "text": "Tunaandika maandishi ya kila post."
+      },
+      {
+        "icon": "palette",
+        "title": "Design kwa rangi zako",
+        "text": "Michoro kwa rangi za brand yako."
+      },
+      {
+        "icon": "check",
+        "title": "Idhini yako kwanza",
+        "text": "Hakuna kinachochapishwa bila idhini yako."
+      },
+      {
+        "icon": "chart",
+        "title": "Ripoti ya mwezi",
+        "text": "Ona kilichofanya kazi na kinachofuata."
+      }
+    ],
+    "stepsIntro": "Ukishachagua kifurushi, tunakubaliana kwa maandishi tarehe ya kuanza, malengo, mitandao na mtu atakayeidhinisha maudhui.",
+    "steps": [
+      {
+        "title": "Kuanza",
+        "text": "Tuma logo, rangi, maelezo ya huduma, bei na picha ulizo nazo. Tupe ruhusa ya kusimamia akaunti zako kupitia mfumo wa kila mtandao. Akaunti zako zinabaki mali yako."
+      },
+      {
+        "title": "Kupitia maudhui",
+        "text": "Tunatuma ratiba na rasimu kabla ya kuchapisha. Tuma maoni yako yote pamoja ndani ya siku 2 za kazi. Kila orodha ya maoni ni raundi moja ya marekebisho. Idhini ikichelewa, tunaweka tarehe mpya."
+      },
+      {
+        "title": "Kuwajibu wateja",
+        "text": "Tunajibu maswali ya kawaida Jumatatu hadi Ijumaa, saa 3:00 asubuhi hadi saa 11:00 jioni, ndani ya muda wa kifurushi chako. Malipo, malalamiko na kufunga mauzo yanakabidhiwa kwa timu yako."
+      },
+      {
+        "title": "Kupima matokeo",
+        "text": "Ripoti inaonyesha watu waliofikiwa, ushiriki, kubonyezwa kwa link na maulizo yaliyopokelewa. Kwa kampeni za kulipia tunaongeza gharama na gharama kwa kila matokeo, na kupendekeza hatua za mwezi unaofuata."
+      }
+    ],
+    "addons": [
+      {
+        "name": "Poster ya ziada",
+        "unit": "Picha 1"
+      },
+      {
+        "name": "Carousel ya ziada",
+        "unit": "Hadi slides 5"
+      },
+      {
+        "name": "Kuedit Reel ya ziada",
+        "unit": "Sekunde 60, mafaili yako"
+      },
+      {
+        "name": "Kupiga picha na video",
+        "unit": "Saa 2, sehemu moja Dar es Salaam"
+      },
+      {
+        "name": "Kusimamia Meta Ads",
+        "unit": "Kampeni 1 ya ziada"
+      }
+    ],
+    "notes": [
+      "Malipo yanafanywa kabla huduma haijaanza, kwa mwezi au mwaka utakaochagua.",
+      "Kusimamia Meta Ads kunajumuisha kuandaa kampeni, kuchagua walengwa na kufuatilia matokeo. Bajeti ya matangazo unailipa moja kwa moja kwa Meta.",
+      "Kila kipindi cha kurekodi ni sehemu moja Dar es Salaam. Safari nje ya jiji, studio, waigizaji, influencers, matangazo mubashara na picha za matukio vinapewa bei peke yake, kwa idhini yako."
+    ]
+  },
+  "ct": {
+    "title": "Mafunzo binafsi ya *kompyuta*",
+    "text": "Jifunze kutumia kompyuta kwa kazi za kila siku, shule na biashara. Mkufunzi wako anakuonyesha hatua kwa hatua, kisha unafanya zoezi mwenyewe na kupata mrejesho kulingana na kiwango chako.",
+    "packages": [
+      {
+        "name": "Kifurushi Kamili",
+        "tagline": "Programu za ofisi, misingi ya kompyuta, kusakinisha programu na kutatua matatizo ya kawaida."
+      },
+      {
+        "name": "Programu za Ofisi",
+        "tagline": "Microsoft Word, Excel na PowerPoint tu."
+      }
+    ],
+    "modules": [
+      {
+        "icon": "pen",
+        "text": "Andika barua rasmi na CV, panga kurasa, weka majedwali na hifadhi nyaraka kama PDF ili kutuma au kuprint."
+      },
+      {
+        "icon": "chart",
+        "text": "Tengeneza bajeti, weka kumbukumbu za mauzo na matumizi, tumia formula za SUM na AVERAGE, chuja data na chora chati."
+      },
+      {
+        "icon": "slides",
+        "text": "Andaa presentation yenye slides, picha na chati, na ujifunze kuwasilisha slides zako mbele ya watu."
+      },
+      {
+        "icon": "device",
+        "name": "Misingi ya kompyuta",
+        "text": "Tumia keyboard, mouse na Windows. Panga mafaili kwenye folda, tafuta nyaraka, tengeneza nakala za akiba na tuma email yenye kiambatisho."
+      },
+      {
+        "icon": "folder",
+        "name": "Kusakinisha programu",
+        "text": "Pakua programu kutoka chanzo rasmi, angalia mahitaji yake, isakinishe na ujaribu kama inafanya kazi. Jifunze pia kuisasisha na kuiondoa."
+      },
+      {
+        "icon": "search",
+        "name": "Kutatua matatizo ya kawaida",
+        "text": "Fanya mazoezi ya kutafuta kwa nini kompyuta ni nzito, Wi-Fi haiunganishi, printer haiprinti au programu haifunguki, na ujue lini umwite fundi."
+      }
+    ],
+    "method": [
+      {
+        "title": "Mkufunzi anakuonyesha",
+        "text": "Kila ujuzi unaonyeshwa hatua kwa hatua kwenye kompyuta halisi, kwa kasi yako."
+      },
+      {
+        "title": "Unafanya mazoezi mwenyewe",
+        "text": "Unarudia zoezi mwenyewe, ukitumia kazi halisi za kazini, shuleni au kwenye biashara yako."
+      },
+      {
+        "title": "Unapata mrejesho",
+        "text": "Mkufunzi wako anakagua kazi yako na kurekebisha somo linalofuata kulingana na kiwango chako."
+      }
+    ],
+    "exampleTitle": "Mfano wa zoezi la vitendo",
+    "exampleText": "Unaandaa bajeti ndogo ya biashara kwenye Excel, unaandika ripoti fupi kwenye Word na kuwasilisha matokeo kwa PowerPoint.",
+    "exampleSteps": [
+      {
+        "icon": "chart",
+        "text": "Bajeti ndogo ya biashara"
+      },
+      {
+        "icon": "pen",
+        "text": "Ripoti fupi"
+      },
+      {
+        "icon": "slides",
+        "text": "Wasilisha matokeo"
+      }
+    ],
+    "registerNote": "Kujiandikisha, tuma jina lako, kifurushi na muda unaokufaa. WhatsApp itafunguka na ombi lako tayari kutumwa."
+  },
+  "books": [
+    {},
+    {},
+    {
+      "title": "Excel kwa Biashara Ndogo · Somo la mfano",
+      "description": "Somo la mfano la bure lenye zoezi la mauzo ya kila siku."
+    }
+  ]
 }

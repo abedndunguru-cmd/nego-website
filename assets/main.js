@@ -304,21 +304,22 @@ function renderSocial(sm){
   const pkgs = list(sm.packages).filter(p => p.name);
   const keys = pkgs.map(p => p.name.toLowerCase());
   let bill = 'monthly';
-  const mix = p => [['Posters', +p.posters || 0, 'a'], ['Carousels', +p.carousels || 0, 'b'], ['Reels', +p.reels || 0, 'c']];
+  const mix = p => [[t('Posters'), +p.posters || 0, 'a'], [t('Carousels'), +p.carousels || 0, 'b'], [t('Reels'), +p.reels || 0, 'c']];
+  const plats = n => t(+n === 1 ? '{n} platform' : '{n} platforms', {n: esc(n)});
   const total = p => mix(p).reduce((n, m) => n + m[1], 0);
   function cards(){
     gridEl.innerHTML = pkgs.map(p => {
       const full = p.monthly * 12, save = full - p.yearly;
       const price = bill === 'monthly'
-        ? '<p class="amount">'+esc(tsh(p.monthly))+'<small>/ month</small></p><p class="sub">'+esc(tsh(p.yearly))+' a year if paid yearly</p>'
-        : '<p class="amount">'+esc(tsh(p.yearly))+'<small>/ year</small></p><p class="sub">'+esc(tsh(Math.round(p.yearly/12)))+' a month on average · you save '+esc(tsh(save))+'</p>';
+        ? '<p class="amount">'+esc(tsh(p.monthly))+'<small>'+t('/ month')+'</small></p><p class="sub">'+t('{price} a year if paid yearly', {price: esc(tsh(p.yearly))})+'</p>'
+        : '<p class="amount">'+esc(tsh(p.yearly))+'<small>'+t('/ year')+'</small></p><p class="sub">'+t('{avg} a month on average · you save {save}', {avg: esc(tsh(Math.round(p.yearly/12))), save: esc(tsh(save))})+'</p>';
       const count = total(p);
       const bar = mix(p).map(([k, n, c]) => n ? '<i class="seg '+c+'" style="flex:'+n+'" title="'+n+' '+k+'"></i>' : '').join('');
-      const legend = mix(p).map(([k, n, c]) => '<span><b class="dot '+c+'"></b>'+n+' '+k.toLowerCase()+'</span>').join('') + '<span><b class="dot d"></b>'+esc(p.stories)+' story frames</span>';
+      const legend = mix(p).map(([k, n, c]) => '<span><b class="dot '+c+'"></b>'+n+' '+k.toLowerCase()+'</span>').join('') + '<span><b class="dot d"></b>'+esc(p.stories)+' '+t('story frames')+'</span>';
       return '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">'+t('Most popular')+'</span>' : '')+
-        '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('social')+esc(p.platforms)+' platform'+(+p.platforms === 1 ? '' : 's')+'</span></div>'+
+        '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('social')+plats(p.platforms)+'</span></div>'+
         price+'<p class="tagline">'+esc(p.tagline)+'</p>'+
-        '<div class="mixbox"><p><strong>'+count+'</strong> posts a month</p><div class="bar">'+bar+'</div><div class="legend">'+legend+'</div></div>'+
+        '<div class="mixbox"><p><strong>'+count+'</strong> '+t('posts a month')+'</p><div class="bar">'+bar+'</div><div class="legend">'+legend+'</div></div>'+
         '<ul class="ticks">'+list(p.highlights).map(h => '<li>'+esc(typeof h === 'string' ? h : h.text)+'</li>').join('')+'</ul>'+
         '<a class="pill" href="#sm-start" data-pick="'+esc(p.name)+'">'+t('Choose {name}', {name: esc(p.name)})+'</a></article>';
     }).join('');
@@ -337,9 +338,9 @@ function renderSocial(sm){
   const table = $('#sm-table'), tabs = $('#sm-tabs');
   const rows = list(sm.compare).filter(r => r.label);
   $('#sm-compare-note').textContent = sm.compareNote || '';
-  table.innerHTML = '<thead><tr><th scope="col"><span class="sr">Service</span></th>'+pkgs.map((p,i) => '<th scope="col" class="c'+i+(p.highlight ? ' hot' : '')+'">'+esc(p.name)+'<small>'+esc(tsh(p.monthly))+' / month</small></th>').join('')+'</tr></thead><tbody>'+
+  table.innerHTML = '<thead><tr><th scope="col"><span class="sr">'+t('Service')+'</span></th>'+pkgs.map((p,i) => '<th scope="col" class="c'+i+(p.highlight ? ' hot' : '')+'">'+esc(p.name)+'<small>'+t('{price} / month', {price: esc(tsh(p.monthly))})+'</small></th>').join('')+'</tr></thead><tbody>'+
     rows.map(r => '<tr><th scope="row"><span class="lbl"><span class="why-ico sm">'+icon(r.icon)+'</span>'+esc(r.label)+'</span></th>'+keys.map((k,i) => {
-      const v = r[k] ?? ''; const no = /^not included$/i.test(v);
+      const v = r[k] ?? ''; const no = ['not included', t('Not included').toLowerCase()].includes(String(v).toLowerCase());
       return '<td class="c'+i+(no ? ' no' : '')+'">'+(no ? '<span class="x" aria-hidden="true">—</span> ' : '')+esc(v)+'</td>'; }).join('')+'</tr>').join('')+'</tbody>';
   const startIdx = Math.max(0, pkgs.findIndex(p => p.highlight));
   table.dataset.active = startIdx;
@@ -353,8 +354,8 @@ function renderSocial(sm){
   if (ex) {
     const tile = (n, c, label, ic) => '<div class="tile-row"><div class="tiles">'+Array.from({length:+n||0}, () => '<i class="tile '+c+'">'+icon(ic)+'</i>').join('')+'</div><span><b>'+esc(n)+'</b> '+label+'</span></div>';
     $('#sm-count-graphic').innerHTML = '<p class="ex">'+esc(ex.name)+'</p>'+
-      tile(ex.posters, 'a', 'posters', 'image') + tile(ex.carousels, 'b', 'carousels', 'slides') + tile(ex.reels, 'c', 'Reels', 'reel') +
-      '<div class="sum"><b>= '+total(ex)+'</b> posts <span>+ '+esc(ex.stories)+' Story frames</span></div>';
+      tile(ex.posters, 'a', t('posters'), 'image') + tile(ex.carousels, 'b', t('carousels'), 'slides') + tile(ex.reels, 'c', t('Reels'), 'reel') +
+      '<div class="sum"><b>= '+total(ex)+'</b> '+t('posts')+' <span>+ '+esc(ex.stories)+' '+t('Story frames')+'</span></div>';
   }
 
   // Includes, steps, add-ons, notes
@@ -367,13 +368,13 @@ function renderSocial(sm){
 
   // Start form → WhatsApp
   const form = $('#sm-form'), sel = $('#sm-package'), err = $('#sm-error');
-  sel.innerHTML = pkgs.map(p => '<option value="'+esc(p.name)+'">'+esc(p.name)+' ('+esc(p.platforms)+' platform'+(+p.platforms === 1 ? '' : 's')+')</option>').join('');
+  sel.innerHTML = pkgs.map(p => '<option value="'+esc(p.name)+'">'+esc(p.name)+' ('+plats(p.platforms)+')</option>').join('');
   sel.value = ex ? ex.name : sel.value;
   form.querySelector('[type=date]').min = today();
   const limit = () => +(pkgs.find(p => p.name === sel.value) || {}).platforms || 1;
   function syncPlatforms(){
     const n = limit(), boxes = $$('[name=platforms]', form), on = boxes.filter(b => b.checked);
-    $('#sm-plat-legend').textContent = 'Platforms (choose ' + n + ')';
+    $('#sm-plat-legend').textContent = t('Platforms (choose {n})', {n});
     boxes.forEach(b => b.disabled = !b.checked && on.length >= n);
     err.textContent = '';
   }
@@ -382,15 +383,15 @@ function renderSocial(sm){
   syncPlatforms();
   form.onsubmit = e => {
     e.preventDefault();
-    const fd = new FormData(form), plats = fd.getAll('platforms');
-    if (!plats.length) { err.textContent = 'Choose at least one platform.'; return; }
+    const fd = new FormData(form), chosen = fd.getAll('platforms');
+    if (!chosen.length) { err.textContent = t('Choose at least one platform.'); return; }
     const p = pkgs.find(x => x.name === fd.get('package'));
     const yearly = fd.get('billing') === 'yearly';
-    const lines = ['Hi NEGO Technologies, I would like to start social media management.', '',
-      'Business: ' + fd.get('business').trim(),
-      'Package: ' + p.name + ' (' + (yearly ? tsh(p.yearly) + ' per year' : tsh(p.monthly) + ' per month') + ')',
-      'Platforms: ' + plats.join(', ')];
-    if (fd.get('start')) lines.push('Preferred start date: ' + fd.get('start'));
+    const lines = [t('Hi NEGO Technologies, I would like to start social media management.'), '',
+      t('Business: {v}', {v: fd.get('business').trim()}),
+      t('Package: {v}', {v: p.name + ' (' + (yearly ? t('{price} per year', {price: tsh(p.yearly)}) : t('{price} per month', {price: tsh(p.monthly)})) + ')'}),
+      t('Platforms: {v}', {v: chosen.join(', ')})];
+    if (fd.get('start')) lines.push(t('Preferred start date: {v}', {v: fd.get('start')}));
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);
   };
@@ -594,20 +595,20 @@ function renderCT(ct){
   if (!gridEl || !ct) return;
   const pkgs = list(ct.packages).filter(p => p.name);
   const mods = list(ct.modules).filter(m => m.name);
-  const inPkg = (p, m) => m.group === 'office' || /full/i.test(p.name);
+  const inPkg = (p, m) => m.group === 'office' || /full|kamili|compl[eè]t/i.test(p.name);
   gridEl.innerHTML = pkgs.map(p => {
     const got = mods.filter(m => inPkg(p, m));
-    return '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most complete</span>' : '')+
-      '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('user')+'1 student</span></div>'+
-      '<p class="amount">'+esc(tsh(p.price))+'</p><p class="sub">Course fee</p>'+
+    return '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">'+t('Most complete')+'</span>' : '')+
+      '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('user')+t('1 student')+'</span></div>'+
+      '<p class="amount">'+esc(tsh(p.price))+'</p><p class="sub">'+t('Course fee')+'</p>'+
       '<p class="tagline">'+esc(p.tagline)+'</p>'+
-      '<div class="kpis"><span>'+icon('training')+'<b>'+got.length+'</b>topics</span><span>'+icon('user')+'<b>1:1</b>with a trainer</span></div>'+
+      '<div class="kpis"><span>'+icon('training')+'<b>'+got.length+'</b>'+t('topics')+'</span><span>'+icon('user')+'<b>1:1</b>'+t('with a trainer')+'</span></div>'+
       '<ul class="ticks">'+mods.map(m => inPkg(p, m) ? '<li>'+esc(m.name)+'</li>' : '<li class="off">'+esc(m.name)+'</li>').join('')+'</ul>'+
       '<a class="pill" href="#ct-start" data-pick="'+esc(p.name)+'">'+t('Choose {name}', {name: esc(p.name)})+'</a></article>';
   }).join('');
-  const rows = mods.map(m => { const r = {icon: m.icon, label: m.name}; pkgs.forEach(p => r[p.name.toLowerCase()] = inPkg(p, m) ? 'Yes' : 'Not included'); return r; });
+  const rows = mods.map(m => { const r = {icon: m.icon, label: m.name}; pkgs.forEach(p => r[p.name.toLowerCase()] = inPkg(p, m) ? t('Yes') : t('Not included')); return r; });
   compareTable($('#ct-table'), $('#ct-tabs'), pkgs, rows, p => tsh(p.price));
-  html('#ct-mods', mods.map(m => '<article class="mod reveal"><span class="why-ico">'+icon(m.icon)+'</span><div><h3>'+esc(m.name)+'</h3><span class="mod-tag'+(m.group === 'office' ? '' : ' full')+'">'+(m.group === 'office' ? 'Both packages' : 'Full Package')+'</span><p>'+esc(m.text)+'</p></div></article>').join(''));
+  html('#ct-mods', mods.map(m => '<article class="mod reveal"><span class="why-ico">'+icon(m.icon)+'</span><div><h3>'+esc(m.name)+'</h3><span class="mod-tag'+(m.group === 'office' ? '' : ' full')+'">'+(m.group === 'office' ? t('Both packages') : t('Full Package'))+'</span><p>'+esc(m.text)+'</p></div></article>').join(''));
   html('#ct-method', list(ct.method).map((x,i) => '<li class="reveal"><span class="num">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></li>').join(''));
   $('#ct-ex-title').textContent = ct.exampleTitle || '';
   $('#ct-ex-text').textContent = ct.exampleText || '';
@@ -615,17 +616,17 @@ function renderCT(ct){
   $('#ct-reg-note').textContent = ct.registerNote || '';
 
   const form = $('#ct-form'), sel = $('#ct-package');
-  sel.innerHTML = pkgs.map(p => '<option value="'+esc(p.name)+'">'+esc(p.name)+' ('+esc(tsh(p.price))+')</option>').join('') + '<option value="Not sure yet">Not sure yet</option>';
+  sel.innerHTML = pkgs.map(p => '<option value="'+esc(p.name)+'">'+esc(p.name)+' ('+esc(tsh(p.price))+')</option>').join('') + '<option value="Not sure yet">'+t('Not sure yet')+'</option>';
   $$('#main [data-pick]').forEach(a => a.addEventListener('click', () => { sel.value = a.dataset.pick; }));
   form.querySelector('[type=date]').min = today();
   form.onsubmit = e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
     const p = pkgs.find(x => x.name === d.package);
-    const lines = ['Hi NEGO Technologies, I would like to register for computer training.', '',
-      'Name: ' + d.name.trim(), 'Package: ' + d.package + (p ? ' (' + tsh(p.price) + ')' : ''),
-      'Time that suits me: ' + d.time, 'Level: ' + d.level, 'Computer: ' + d.pc];
-    if (d.start) lines.push('Preferred start date: ' + d.start);
+    const lines = [t('Hi NEGO Technologies, I would like to register for computer training.'), '',
+      t('Name: {v}', {v: d.name.trim()}), t('Package: {v}', {v: d.package + (p ? ' (' + tsh(p.price) + ')' : '')}),
+      t('Time that suits me: {v}', {v: d.time}), t('Level: {v}', {v: d.level}), t('Computer: {v}', {v: d.pc})];
+    if (d.start) lines.push(t('Preferred start date: {v}', {v: d.start}));
     if (d.notes.trim()) lines.push('', d.notes.trim());
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);

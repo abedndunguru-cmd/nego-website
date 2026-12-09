@@ -19,7 +19,7 @@ import json as _j, re as _r, html as _h
 LANGS = ["en", "sw", "fr"]
 PREFIX = {"en": "", "sw": "/sw", "fr": "/fr"}
 LOCALE = {"en": "en_TZ", "sw": "sw_TZ", "fr": "fr_FR"}
-PHASE1 = {"/", "/services/", "/work/", "/about/", "/contact/", "/websites/", "/ai/"}
+PHASE1 = {"/", "/services/", "/work/", "/about/", "/contact/", "/websites/", "/ai/", "/social-media/", "/training/"}
 TRANSLATED = {"sw": set(PHASE1), "fr": set(PHASE1)}
 
 

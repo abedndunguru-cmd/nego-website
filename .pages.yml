@@ -1194,6 +1194,242 @@ content:
             label: Design palette
           - value: studio
             label: Briefcase
+    - name: social
+      label: Social media management page (packages and prices)
+      type: object
+      fields:
+      - name: title
+        label: Page title
+        type: string
+        description: Put *stars* around one word for gold italic
+      - name: text
+        label: Text under the title
+        type: text
+      - name: packages
+        label: Packages
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Package name
+          type: string
+          required: true
+        - name: tagline
+          label: Who it is for
+          type: text
+        - name: highlights
+          label: Main points on the card
+          type: string
+          list: true
+      - name: discountNote
+        label: Yearly discount note
+        type: text
+      - name: adsNote
+        label: Ads budget note
+        type: string
+      - name: compareNote
+        label: Text above the comparison table
+        type: text
+      - name: compare
+        label: Comparison table rows
+        description: 'Columns must match the package names: standard, elite, premium'
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Row name
+          type: string
+          required: true
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: select
+          options: &id003
+            values:
+            - social
+            - post
+            - image
+            - slides
+            - reel
+            - story
+            - camera
+            - search
+            - chat
+            - target
+            - marketing
+            - chart
+            - meet
+            - refresh
+            - user
+            - calendar
+            - pen
+            - palette
+            - check
+            - team
+            - star
+            - pin
+            - clock
+            - code
+            - ai
+        - name: standard
+          label: Standard
+          type: string
+        - name: elite
+          label: Elite
+          type: string
+        - name: premium
+          label: Premium
+          type: string
+      - name: countTitle
+        label: '''How we count content'' heading'
+        type: string
+      - name: countText
+        label: How we count content
+        type: text
+      - name: countText2
+        label: Extra note on Reels
+        type: text
+      - name: includesTitle
+        label: '''Every package includes'' heading'
+        type: string
+      - name: includes
+        label: Every package includes
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: string
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: select
+          options: &id004
+            values:
+            - social
+            - post
+            - image
+            - slides
+            - reel
+            - story
+            - camera
+            - search
+            - chat
+            - target
+            - marketing
+            - chart
+            - meet
+            - refresh
+            - user
+            - calendar
+            - pen
+            - palette
+            - check
+            - team
+            - star
+            - pin
+            - clock
+            - code
+            - ai
+      - name: stepsIntro
+        label: Text above the steps
+        type: text
+      - name: steps
+        label: Steps
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: addons
+        label: Extra services
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Service
+          type: string
+        - name: unit
+          label: Unit
+          type: string
+      - name: notes
+        label: Payment and other costs
+        type: text
+        list: true
+    - name: ct
+      label: Computer training page (prices)
+      type: object
+      fields:
+      - name: title
+        label: Heading (put *word* for gold italic)
+        type: string
+      - name: text
+        label: Intro text
+        type: text
+      - name: packages
+        label: Packages
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Name
+          type: string
+        - name: tagline
+          label: Short description
+          type: text
+      - name: modules
+        label: Topics
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: name
+          label: Topic
+          type: string
+        - name: text
+          label: What you learn
+          type: text
+      - name: method
+        label: How each lesson works
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: exampleTitle
+        label: Example title
+        type: string
+      - name: exampleText
+        label: Example text
+        type: text
+      - name: exampleSteps
+        label: Example steps
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: app
+          label: Program
+          type: string
+        - name: text
+          label: Task
+          type: string
+      - name: registerNote
+        label: Registration note
+        type: text
     - name: ai
       label: AI content and training page (prices)
       type: object
@@ -1456,7 +1692,7 @@ content:
         - name: icon
           label: Icon (usibadilishe, inaunganisha tafsiri)
           type: select
-          options: &id003
+          options: &id005
             values:
             - code
             - post
@@ -1507,7 +1743,7 @@ content:
         - name: icon
           label: Icon (usibadilishe, inaunganisha tafsiri)
           type: select
-          options: &id004
+          options: &id006
             values:
             - code
             - post
@@ -1578,6 +1814,19 @@ content:
         label: Good to know
         type: text
         list: true
+    - name: books
+      label: Training books
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: Book title
+        type: string
+        required: true
+      - name: description
+        label: Short description
+        type: text
+        description: What the reader will learn (one or two sentences)
     - name: projects
       label: Portfolio projects
       type: object
@@ -1594,7 +1843,7 @@ content:
       - name: kind
         label: Project type
         type: select
-        options: &id005
+        options: &id007
           values:
           - Client project
           - Studio concept
@@ -1868,6 +2117,190 @@ content:
         label: Icon (usibadilishe, inaunganisha tafsiri)
         type: select
         options: *id002
+    - name: social
+      label: Social media management page (packages and prices)
+      type: object
+      fields:
+      - name: title
+        label: Page title
+        type: string
+        description: Put *stars* around one word for gold italic
+      - name: text
+        label: Text under the title
+        type: text
+      - name: packages
+        label: Packages
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Package name
+          type: string
+          required: true
+        - name: tagline
+          label: Who it is for
+          type: text
+        - name: highlights
+          label: Main points on the card
+          type: string
+          list: true
+      - name: discountNote
+        label: Yearly discount note
+        type: text
+      - name: adsNote
+        label: Ads budget note
+        type: string
+      - name: compareNote
+        label: Text above the comparison table
+        type: text
+      - name: compare
+        label: Comparison table rows
+        description: 'Columns must match the package names: standard, elite, premium'
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Row name
+          type: string
+          required: true
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: select
+          options: *id003
+        - name: standard
+          label: Standard
+          type: string
+        - name: elite
+          label: Elite
+          type: string
+        - name: premium
+          label: Premium
+          type: string
+      - name: countTitle
+        label: '''How we count content'' heading'
+        type: string
+      - name: countText
+        label: How we count content
+        type: text
+      - name: countText2
+        label: Extra note on Reels
+        type: text
+      - name: includesTitle
+        label: '''Every package includes'' heading'
+        type: string
+      - name: includes
+        label: Every package includes
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: string
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: select
+          options: *id004
+      - name: stepsIntro
+        label: Text above the steps
+        type: text
+      - name: steps
+        label: Steps
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: addons
+        label: Extra services
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Service
+          type: string
+        - name: unit
+          label: Unit
+          type: string
+      - name: notes
+        label: Payment and other costs
+        type: text
+        list: true
+    - name: ct
+      label: Computer training page (prices)
+      type: object
+      fields:
+      - name: title
+        label: Heading (put *word* for gold italic)
+        type: string
+      - name: text
+        label: Intro text
+        type: text
+      - name: packages
+        label: Packages
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Name
+          type: string
+        - name: tagline
+          label: Short description
+          type: text
+      - name: modules
+        label: Topics
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: name
+          label: Topic
+          type: string
+        - name: text
+          label: What you learn
+          type: text
+      - name: method
+        label: How each lesson works
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: text
+      - name: exampleTitle
+        label: Example title
+        type: string
+      - name: exampleText
+        label: Example text
+        type: text
+      - name: exampleSteps
+        label: Example steps
+        type: object
+        list: true
+        fields:
+        - name: icon
+          label: Icon (usibadilishe, inaunganisha tafsiri)
+          type: string
+        - name: app
+          label: Program
+          type: string
+        - name: text
+          label: Task
+          type: string
+      - name: registerNote
+        label: Registration note
+        type: text
     - name: ai
       label: AI content and training page (prices)
       type: object
@@ -2130,7 +2563,7 @@ content:
         - name: icon
           label: Icon (usibadilishe, inaunganisha tafsiri)
           type: select
-          options: *id003
+          options: *id005
         - name: standard
           label: Standard
           type: string
@@ -2157,7 +2590,7 @@ content:
         - name: icon
           label: Icon (usibadilishe, inaunganisha tafsiri)
           type: select
-          options: *id004
+          options: *id006
       - name: handover
         label: What you receive
         type: text
@@ -2204,6 +2637,19 @@ content:
         label: Good to know
         type: text
         list: true
+    - name: books
+      label: Training books
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: Book title
+        type: string
+        required: true
+      - name: description
+        label: Short description
+        type: text
+        description: What the reader will learn (one or two sentences)
     - name: projects
       label: Portfolio projects
       type: object
@@ -2220,7 +2666,7 @@ content:
       - name: kind
         label: Project type
         type: select
-        options: *id005
+        options: *id007
       - name: image
         label: Picha (usibadilishe, inaunganisha tafsiri)
         type: string
