@@ -89,7 +89,7 @@ function artHTML(p, eager, extra){
 
 /* ---------- Menu ---------- */
 const menuBtn = $('.menu-btn'), nav = $('#site-nav');
-function setMenu(open){ menuBtn.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); }
+function setMenu(open){ menuBtn.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); document.documentElement.classList.toggle('menu-open', open); if (!open) nav.scrollTop = 0; }
 menuBtn.onclick = () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
 nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); setDrop(false); } });
