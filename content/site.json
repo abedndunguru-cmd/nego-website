@@ -1472,21 +1472,6 @@
       "linkLabel": "",
       "service": "Photography & Videography",
       "featured": true
-    },
-    {
-      "title": "Wedding film titles",
-      "category": "Video editing",
-      "kind": "Studio concept",
-      "style": "wedding-title",
-      "image": "",
-      "alt": "",
-      "description": "A title treatment for a wedding film, with a slow reveal and warm cinematic tones.",
-      "result": "",
-      "images": [],
-      "link": "",
-      "linkLabel": "",
-      "service": "Photography & Videography",
-      "featured": false
     }
   ],
   "gallery": {
