@@ -144,7 +144,8 @@
         "AI videos and images for your brand",
         "Websites, apps and digital content made with AI tools",
         "Simple AI lessons for individuals, teams and businesses"
-      ]
+      ],
+      "link": "/ai/"
     }
   ],
   "photo": {
@@ -1534,5 +1535,321 @@
   },
   "footer": {
     "text": "Creative and IT studio in Tanzania: photography, video, websites, digital marketing and computer training."
+  },
+  "ai": {
+    "title": "AI content and *training*",
+    "text": "AI videos, product images and campaign content for your business, plus hands-on classes where you learn to make them yourself, in simple language.",
+    "videoIntro": "The price depends on the final length of the video, the number of scenes and the editing work. Choose a package based on your message and where the video will be shown.",
+    "videos": [
+      {
+        "name": "Standard",
+        "price": 75000,
+        "length": "Up to 15 sec",
+        "scenes": "Up to 2",
+        "days": "2",
+        "highlight": false,
+        "tagline": "One short, clear message for a Status, Story or quick promotion.",
+        "highlights": [
+          "A short brief",
+          "On-screen text with the main message",
+          "1 size",
+          "1 revision round"
+        ]
+      },
+      {
+        "name": "Elite",
+        "price": 150000,
+        "length": "16–30 sec",
+        "scenes": "Up to 4",
+        "days": "3–4",
+        "highlight": true,
+        "tagline": "A complete ad with a script, AI voice-over and subtitles.",
+        "highlights": [
+          "Video script and plan",
+          "1 AI voice",
+          "Subtitles",
+          "1 size",
+          "2 revision rounds"
+        ]
+      },
+      {
+        "name": "Premium",
+        "price": 300000,
+        "length": "31–60 sec",
+        "scenes": "Up to 8",
+        "days": "5–7",
+        "highlight": false,
+        "tagline": "A longer story with a drawn plan for every scene, in two sizes.",
+        "highlights": [
+          "Script and storyboard for every scene",
+          "1 AI voice",
+          "Subtitles",
+          "2 sizes",
+          "3 revision rounds"
+        ]
+      }
+    ],
+    "videoCompare": [
+      {
+        "icon": "clock",
+        "label": "Video length",
+        "standard": "Up to 15 sec",
+        "elite": "16–30 sec",
+        "premium": "31–60 sec"
+      },
+      {
+        "icon": "slides",
+        "label": "Different scenes",
+        "standard": "Up to 2",
+        "elite": "Up to 4",
+        "premium": "Up to 8"
+      },
+      {
+        "icon": "pen",
+        "label": "Preparation",
+        "standard": "Short brief",
+        "elite": "Video script and plan",
+        "premium": "Script and storyboard for every scene"
+      },
+      {
+        "icon": "chat",
+        "label": "Voice-over",
+        "standard": "Text only",
+        "elite": "1 AI voice",
+        "premium": "1 AI voice"
+      },
+      {
+        "icon": "post",
+        "label": "On-screen text",
+        "standard": "Main message",
+        "elite": "Subtitles",
+        "premium": "Subtitles"
+      },
+      {
+        "icon": "device",
+        "label": "Sizes",
+        "standard": "1",
+        "elite": "1",
+        "premium": "2"
+      },
+      {
+        "icon": "refresh",
+        "label": "Revisions",
+        "standard": "1 round",
+        "elite": "2 rounds",
+        "premium": "3 rounds"
+      },
+      {
+        "icon": "calendar",
+        "label": "Delivery",
+        "standard": "2 working days",
+        "elite": "3–4 working days",
+        "premium": "5–7 working days"
+      }
+    ],
+    "longVideos": [
+      {
+        "length": "61–90 seconds",
+        "price": 450000,
+        "scenes": "Up to 12 scenes"
+      },
+      {
+        "length": "91–120 seconds",
+        "price": 600000,
+        "scenes": "Up to 16 scenes"
+      },
+      {
+        "length": "121–180 seconds",
+        "price": 850000,
+        "scenes": "Up to 24 scenes"
+      }
+    ],
+    "longNote": "These videos include Premium services. Allow 7–15 working days. For videos longer than 3 minutes, we quote after reviewing the script and number of scenes.",
+    "exampleTitle": "Example: a 30-second ad",
+    "examplePrice": 150000,
+    "exampleSteps": [
+      "The customer's problem",
+      "Your product",
+      "One clear benefit",
+      "A call to order"
+    ],
+    "exampleText": "You receive one video with your logo, an AI voice and subtitles in Swahili or English.",
+    "formats": "Choose vertical (9:16), square (1:1) or landscape (16:9). Every version is a Full HD MP4 file. A second version carries the same message arranged for another size.",
+    "contentIntro": "Short videos, product images and ad captions for a one-month campaign. These packages cover making the content; you can order account management separately.",
+    "content": [
+      {
+        "name": "Standard",
+        "price": 300000
+      },
+      {
+        "name": "Elite",
+        "price": 650000,
+        "highlight": true
+      },
+      {
+        "name": "Premium",
+        "price": 1200000
+      }
+    ],
+    "contentCompare": [
+      {
+        "icon": "reel",
+        "label": "AI videos",
+        "standard": "4 up to 15 sec",
+        "elite": "4 up to 30 sec",
+        "premium": "4 up to 60 sec"
+      },
+      {
+        "icon": "image",
+        "label": "Ad images",
+        "standard": "2",
+        "elite": "4",
+        "premium": "8"
+      },
+      {
+        "icon": "pen",
+        "label": "Post captions",
+        "standard": "6",
+        "elite": "8",
+        "premium": "12"
+      },
+      {
+        "icon": "calendar",
+        "label": "Content calendar",
+        "standard": "4 weeks",
+        "elite": "4 weeks",
+        "premium": "4 weeks"
+      },
+      {
+        "icon": "folder",
+        "label": "Delivery",
+        "standard": "Every week",
+        "elite": "Every week",
+        "premium": "Every week"
+      }
+    ],
+    "contentNote": "Each video follows the features of its level in the video packages. Each poster shows one product or service. Monthly content is paid before work starts.",
+    "addons": [
+      {
+        "name": "AI product image",
+        "unit": "1 edited image",
+        "price": 25000
+      },
+      {
+        "name": "Business poster",
+        "unit": "1 poster with logo and message",
+        "price": 35000
+      },
+      {
+        "name": "Educational or sales carousel",
+        "unit": "Up to 5 slides",
+        "price": 75000
+      },
+      {
+        "name": "Ad script only",
+        "unit": "Up to 60 seconds",
+        "price": 40000
+      },
+      {
+        "name": "Another video size",
+        "unit": "1 version up to 60 seconds",
+        "price": 25000
+      },
+      {
+        "name": "Second language",
+        "unit": "Voice and subtitles up to 1 minute",
+        "price": 60000
+      }
+    ],
+    "steps": [
+      {
+        "title": "Send your details",
+        "text": "We need your goal, audience, real product photos, logo and offer details. Use only photos, faces and voices you have permission to use."
+      },
+      {
+        "title": "Approve the plan",
+        "text": "For a single job, pay 50% to start and the balance after you review a sample. Time starts once we receive payment and all details."
+      },
+      {
+        "title": "Receive your files",
+        "text": "We deliver the finished MP4 videos and images. A change of idea after approval is priced before we continue."
+      }
+    ],
+    "notes": [
+      "Real photo shoots, actors, ad budget and project source files are not included.",
+      "Monthly content is paid before work starts.",
+      "For a single job: 50% to start, the balance after you review a sample."
+    ],
+    "trainingIntro": "Learn by working on your own business. Choose a group class of 5–10 people, one-to-one lessons or training for one organisation's team.",
+    "fees": [
+      {
+        "label": "Group class, per person",
+        "standard": 100000,
+        "elite": 200000,
+        "premium": 350000
+      },
+      {
+        "label": "One-to-one with a trainer",
+        "standard": 180000,
+        "elite": 350000,
+        "premium": 600000
+      },
+      {
+        "label": "Team of 1–10 people (total)",
+        "standard": 750000,
+        "elite": 1500000,
+        "premium": 2750000
+      }
+    ],
+    "trainingInfo": [
+      {
+        "icon": "calendar",
+        "label": "Duration",
+        "standard": "1 day × 3 hours",
+        "elite": "3 days × 3 hours",
+        "premium": "5 days × 3 hours"
+      },
+      {
+        "icon": "clock",
+        "label": "Total hours",
+        "standard": "3",
+        "elite": "9",
+        "premium": "15"
+      },
+      {
+        "icon": "chat",
+        "label": "Support after the course",
+        "standard": "7 days",
+        "elite": "14 days",
+        "premium": "30 days"
+      }
+    ],
+    "levels": [
+      {
+        "name": "Standard",
+        "title": "The basics",
+        "text": "Write AI prompts, create a product image and prepare a sales message.",
+        "result": "You finish one poster and a draft 15-second ad."
+      },
+      {
+        "name": "Elite",
+        "title": "A complete ad",
+        "text": "After the basics, plan scenes, create clips, add a voice-over and subtitles, then edit the video.",
+        "result": "You finish one 30-second ad and two campaign images."
+      },
+      {
+        "name": "Premium",
+        "title": "A business campaign",
+        "text": "Build a consistent look across different videos, check product facts and plan an AI budget.",
+        "result": "You finish 15, 30 and 60-second videos, three posters and a two-week calendar."
+      }
+    ],
+    "trainingNotes": [
+      "Group and one-to-one classes run online. Teams can learn online or at their organisation in Dar es Salaam.",
+      "The team fee covers the whole group. For more than 10 people, ask for a special price.",
+      "Each participant needs a device with internet and accounts for the tools used. A computer is recommended for editing.",
+      "The fee includes practice instructions, a project review and message support on working days.",
+      "Tool subscriptions, AI credits, venue and transport are paid separately after you confirm the estimate."
+    ]
   }
 }

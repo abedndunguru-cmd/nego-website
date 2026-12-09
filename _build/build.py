@@ -78,7 +78,7 @@ SERVICE_MENU = [
     ("Websites & IT Services", "/websites/", "code", []),
     ("Social Media Management", "/social-media/", "social", []),
     ("Digital Marketing", "/services/#digital-marketing", "marketing", []),
-    ("AI Content & Training", "/services/#ai-content-and-training", "ai", []),
+    ("AI Content & Training", "/ai/", "ai", []),
     ("Computer Training", "/training/", "training", []),
 ]
 
@@ -164,6 +164,7 @@ FOOTER = f"""<div class="site-end">
         <li><a href="/photography/">Photo and video packages</a></li>
         <li><a href="/websites/">Website packages</a></li>
         <li><a href="/social-media/">Social media packages</a></li>
+        <li><a href="/ai/">AI content and training</a></li>
         <li><a href="/training/">Training</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/contact/">Contact</a></li>
@@ -571,6 +572,107 @@ WEB = """<div class="mast mast-page">
 """
 
 
+AI = """<div class="mast mast-page">
+{HEADER}
+  <section class="wrap page-hero">
+    <div class="page-glow" aria-hidden="true"></div>
+    <p class="hero-line">AI content and training</p>
+    <h1 data-rich="ai.title">AI content and <em>training</em></h1>
+    <p data-text="ai.text">AI videos, product images and campaign content for your business, plus hands-on classes where you learn to make them yourself, in simple language.</p>
+    <div class="hero-actions"><a class="pill" href="#ai-videos">See prices</a><a class="ghost" href="#ai-training">AI training</a></div>
+    <nav class="ai-jump" aria-label="On this page"><a href="#ai-videos">01 AI videos</a><a href="#ai-content">02 Business content</a><a href="#ai-training">03 Training</a></nav>
+  </section>
+</div>
+
+<main id="main">
+<section class="wrap block" id="ai-videos">
+  <div class="sectionhead reveal"><h2>AI video <em>prices</em></h2><p id="ai-video-intro"></p></div>
+  <div class="sm-grid" id="ai-grid"></div>
+</section>
+
+<section class="wrap block">
+  <div class="sectionhead reveal"><h2>Compare <em>video packages</em></h2></div>
+  <div class="sm-tabs" role="tablist" aria-label="Choose a package to view" id="ai-tabs"></div>
+  <div class="sm-table-wrap reveal"><table class="sm-table" id="ai-table" data-active="1"></table></div>
+</section>
+
+<section class="wrap block">
+  <div class="cost-grid">
+    <div class="cost-card reveal">
+      <h3>Videos over one minute</h3>
+      <div class="long-list" id="ai-long"></div>
+      <p class="muted" id="ai-long-note"></p>
+    </div>
+    <div class="cost-card reveal">
+      <h3 id="ai-ex-title">Example</h3>
+      <ol class="ex-flow" id="ai-ex-flow"></ol>
+      <p class="ex-price" id="ai-ex-price"></p>
+      <p class="muted" id="ai-ex-text"></p>
+      <div class="formats" aria-hidden="true"><span class="f916">9:16</span><span class="f11">1:1</span><span class="f169">16:9</span></div>
+      <p class="muted" id="ai-formats"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sm-includes" id="ai-content">
+  <div class="wrap block">
+    <div class="sectionhead light reveal"><h2>Monthly business <em>content</em></h2><p id="ai-content-intro"></p></div>
+    <div class="sm-tabs dark" role="tablist" aria-label="Choose a package to view" id="ai-ctabs"></div>
+    <div class="sm-table-wrap reveal"><table class="sm-table" id="ai-ctable" data-active="1"></table></div>
+    <p class="sm-note light" id="ai-content-note"></p>
+  </div>
+</section>
+
+<section class="wrap block sm-extra">
+  <div class="reveal">
+    <h2>Order <em>separately</em></h2>
+    <table class="addon-table" id="ai-addons"></table>
+  </div>
+  <div class="reveal">
+    <h2>Good to <em>know</em></h2>
+    <ul class="sm-notes" id="ai-notes"></ul>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="sectionhead reveal"><h2>How to <em>order</em></h2></div>
+  <ol class="sm-steps" id="ai-steps"></ol>
+</section>
+
+<section class="wrap block" id="ai-training">
+  <div class="sectionhead reveal"><h2>Learn to make it <em>yourself</em></h2><p id="ai-training-intro"></p></div>
+  <div class="sm-tabs" role="tablist" aria-label="Choose a course level" id="ai-ttabs"></div>
+  <div class="sm-table-wrap reveal"><table class="sm-table" id="ai-ttable" data-active="1"></table></div>
+  <div class="lvl-grid" id="ai-levels"></div>
+  <ul class="sm-notes two" id="ai-tnotes"></ul>
+</section>
+
+<section class="wrap block" id="ai-start">
+  <div class="book-panel sm-start reveal">
+    <div>
+      <h2>Order or <em>register</em></h2>
+      <p class="note">Tell us what you need. WhatsApp opens with your request ready to send, and we confirm the price and dates with you in writing.</p>
+    </div>
+    <form id="ai-form">
+      <label>Your name or business<input name="business" maxlength="120" required></label>
+      <label>What you need<select name="service" id="ai-service">
+        <option value="video">AI video</option><option value="content">Monthly business content</option><option value="training">AI training</option><option value="extra">Extra service only</option>
+      </select></label>
+      <label>Package<select name="package" id="ai-package"></select></label>
+      <label data-for="video">Video size<select name="size"><option>Vertical 9:16</option><option>Square 1:1</option><option>Landscape 16:9</option></select></label>
+      <label data-for="video content">Language<select name="lang"><option>Swahili</option><option>English</option><option>Swahili and English</option></select></label>
+      <label data-for="training" hidden>Class type<select name="class" id="ai-class"></select></label>
+      <label data-for="training" hidden>Participants<input name="people" type="number" min="1" max="200" value="1"></label>
+      <label>Preferred date<input name="date" type="date"></label>
+      <label class="full">Your goal and details<textarea name="notes" maxlength="1200" placeholder="Product or service, audience, offer, where the video will be shown…"></textarea></label>
+      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+    </form>
+  </div>
+</section>
+</main>
+"""
+
+
 PHOTO = """<div class="mast mast-page">
 {HEADER}
   <section class="wrap page-hero">
@@ -824,6 +926,9 @@ PAGES = [
     ("/social-media/", "social-media/index.html", "Social media management packages | NEGO Technologies",
      "Social media management in Tanzania: Standard, Elite and Premium packages for Instagram, Facebook, TikTok and LinkedIn, with monthly and yearly prices.",
      SOCIAL, None),
+    ("/ai/", "ai/index.html", "AI content and AI training in Tanzania | NEGO Technologies",
+     "AI videos, product images and monthly business content, plus AI content creation courses in Dar es Salaam and online, with Standard, Elite and Premium prices.",
+     AI, None),
     ("/training/", "training/index.html", "Computer and AI training | NEGO Technologies",
      "Learn computers and AI with NEGO Technologies: Word, Excel, PowerPoint and AI tools in simple language, with personal lessons and books.",
      TRAINING, ("training", "Computer and <em>AI</em> training", "Practical computer and AI skills in simple language: personal lessons, easy-to-follow books and hands-on practice.")),
@@ -839,7 +944,7 @@ PAGES = [
 def build():
     urls = []
     for path, file, title, desc, body, ph in PAGES:
-        active = "/services/" if path in ("/social-media/", "/websites/") or path.startswith("/photography/") else path
+        active = "/services/" if path in ("/social-media/", "/websites/", "/ai/") or path.startswith("/photography/") else path
         html = head(title, desc, path) + (schema() if path == "/" else "") + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
         if ph:
             body = body.replace("{PAGEHERO}", page_hero(*ph))

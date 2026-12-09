@@ -413,6 +413,118 @@ content:
               - { name: price, label: Price from (TSh), type: number }
           - { name: notes, label: Payment and other costs, type: text, list: true }
 
+      # ---------------- AI CONTENT & TRAINING PAGE ----------------
+      - name: ai
+        label: "AI content and training page (prices)"
+        type: object
+        fields:
+          - { name: title, label: Heading (put *word* for gold italic), type: string }
+          - { name: text, label: Intro text, type: text }
+          - { name: videoIntro, label: AI videos intro, type: text }
+          - name: videos
+            label: AI video packages
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: price, label: Price from (TSh), type: number }
+              - { name: length, label: Length, type: string }
+              - { name: scenes, label: Scenes, type: string }
+              - { name: days, label: Working days, type: string }
+              - { name: highlight, label: Most popular, type: boolean }
+              - { name: tagline, label: Short description, type: text }
+              - { name: highlights, label: Key points, type: string, list: true }
+          - name: videoCompare
+            label: AI video comparison rows
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: Icon, type: string }
+              - { name: label, label: Row, type: string }
+              - { name: standard, label: Standard, type: string }
+              - { name: elite, label: Elite, type: string }
+              - { name: premium, label: Premium, type: string }
+          - name: longVideos
+            label: Videos over one minute
+            type: object
+            list: true
+            fields:
+              - { name: length, label: Length, type: string }
+              - { name: price, label: Price from (TSh), type: number }
+              - { name: scenes, label: Included, type: string }
+          - { name: longNote, label: Long videos note, type: text }
+          - { name: exampleTitle, label: Example title, type: string }
+          - { name: examplePrice, label: Example price (TSh), type: number }
+          - { name: exampleSteps, label: Example steps, type: string, list: true }
+          - { name: exampleText, label: Example text, type: text }
+          - { name: formats, label: Video sizes note, type: text }
+          - { name: contentIntro, label: Monthly content intro, type: text }
+          - name: content
+            label: Monthly content packages
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: price, label: Price from per month (TSh), type: number }
+              - { name: highlight, label: Most popular, type: boolean }
+          - name: contentCompare
+            label: Monthly content comparison rows
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: Icon, type: string }
+              - { name: label, label: Row, type: string }
+              - { name: standard, label: Standard, type: string }
+              - { name: elite, label: Elite, type: string }
+              - { name: premium, label: Premium, type: string }
+          - { name: contentNote, label: Monthly content note, type: text }
+          - name: addons
+            label: Services ordered separately
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Service, type: string }
+              - { name: unit, label: Unit, type: string }
+              - { name: price, label: Price from (TSh), type: number }
+          - name: steps
+            label: How to order
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: notes, label: Good to know, type: text, list: true }
+          - { name: trainingIntro, label: Training intro, type: text }
+          - name: fees
+            label: Training fees
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Class type, type: string }
+              - { name: standard, label: Standard (TSh), type: number }
+              - { name: elite, label: Elite (TSh), type: number }
+              - { name: premium, label: Premium (TSh), type: number }
+          - name: trainingInfo
+            label: Training details rows
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: Icon, type: string }
+              - { name: label, label: Row, type: string }
+              - { name: standard, label: Standard, type: string }
+              - { name: elite, label: Elite, type: string }
+              - { name: premium, label: Premium, type: string }
+          - name: levels
+            label: Course levels
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Level, type: string }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: What you do, type: text }
+              - { name: result, label: What you finish, type: text }
+          - { name: trainingNotes, label: Training notes, type: text, list: true }
+
       # ---------------- WEBSITES PACKAGES PAGE ----------------
       - name: web
         label: "Website packages page (prices)"

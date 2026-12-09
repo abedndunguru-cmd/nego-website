@@ -260,6 +260,7 @@ function render(data){
 
   renderSocial(data.social);
   renderWeb(data.web, projects);
+  renderAI(data.ai);
   renderPhoto(data.photo);
   renderEvent(data.events);
   renderCarousel(projects, services);
@@ -446,6 +447,87 @@ function renderWeb(wb, projects){
     if (d.pages.trim()) lines.push('Pages: ' + d.pages.trim());
     if (d.launch) lines.push('Preferred launch date: ' + d.launch);
     lines.push('Domain: ' + d.domain);
+    if (d.notes.trim()) lines.push('', d.notes.trim());
+    const url = wa(lines.join('\n'));
+    window.open(url, '_blank', 'noopener'); sent(url);
+  };
+}
+
+/* ---------- AI content and training page ---------- */
+function renderAI(ai){
+  const gridEl = $('#ai-grid');
+  if (!gridEl || !ai) return;
+  const vids = list(ai.videos).filter(p => p.name);
+  $('#ai-video-intro').textContent = ai.videoIntro || '';
+  gridEl.innerHTML = vids.map(p =>
+    '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+
+    '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('reel')+'1 video</span></div>'+
+    '<p class="amount"><small class="pre">from</small>'+esc(tsh(p.price))+'</p><p class="sub">Per video</p>'+
+    '<p class="tagline">'+esc(p.tagline)+'</p>'+
+    '<div class="kpis"><span>'+icon('clock')+'<b>'+esc(String(p.length).replace(/^Up to /i,'').replace(/\s*sec\.?$/i,''))+'</b>seconds</span><span>'+icon('slides')+'<b>'+esc(String(p.scenes).replace(/^Up to /i,''))+'</b>scenes</span><span>'+icon('calendar')+'<b>'+esc(p.days)+'</b>working days</span></div>'+
+    '<ul class="ticks">'+list(p.highlights).map(h => '<li>'+esc(typeof h === 'string' ? h : h.text)+'</li>').join('')+'</ul>'+
+    '<a class="pill" href="#ai-start" data-pick="video|'+esc(p.name)+'">Choose '+esc(p.name)+'</a></article>').join('');
+  compareTable($('#ai-table'), $('#ai-tabs'), vids, list(ai.videoCompare).filter(r => r.label), p => 'from ' + tsh(p.price));
+
+  html('#ai-long', list(ai.longVideos).map(v => '<div class="long-row"><span><b>'+esc(v.length)+'</b><small>'+esc(v.scenes)+'</small></span><strong>'+esc(tsh(v.price))+'</strong></div>').join(''));
+  $('#ai-long-note').textContent = ai.longNote || '';
+  $('#ai-ex-title').textContent = ai.exampleTitle || '';
+  html('#ai-ex-flow', list(ai.exampleSteps).map((x,i) => '<li><span>'+(i+1)+'</span>'+esc(typeof x === 'string' ? x : x.text)+'</li>').join(''));
+  $('#ai-ex-price').innerHTML = ai.examplePrice ? '<b>'+esc(tsh(ai.examplePrice))+'</b> Elite package' : '';
+  $('#ai-ex-text').textContent = ai.exampleText || '';
+  $('#ai-formats').textContent = ai.formats || '';
+
+  const cont = list(ai.content).filter(p => p.name);
+  $('#ai-content-intro').textContent = ai.contentIntro || '';
+  compareTable($('#ai-ctable'), $('#ai-ctabs'), cont, list(ai.contentCompare).filter(r => r.label), p => 'from ' + tsh(p.price) + ' / month');
+  $('#ai-content-note').textContent = ai.contentNote || '';
+
+  html('#ai-addons', '<thead><tr><th scope="col">Service</th><th scope="col">Unit</th><th scope="col">From</th></tr></thead><tbody>'+
+    list(ai.addons).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
+  html('#ai-notes', list(ai.notes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
+  html('#ai-steps', list(ai.steps).map((x,i) => '<li class="reveal"><span class="num">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></li>').join(''));
+
+  // Training: fees (formatted) + course info, one table
+  const levels = list(ai.levels).filter(l => l.name);
+  const lv = levels.map((l,i) => ({name: l.name, highlight: i === 1}));
+  const fees = list(ai.fees).filter(f => f.label);
+  const rows = fees.map(f => { const r = {icon: 'card', label: f.label}; lv.forEach(l => { const k = l.name.toLowerCase(); r[k] = tsh(f[k]); }); return r; })
+    .concat(list(ai.trainingInfo).filter(r => r.label));
+  $('#ai-training-intro').textContent = ai.trainingIntro || '';
+  compareTable($('#ai-ttable'), $('#ai-ttabs'), lv, rows, p => { const l = levels.find(x => x.name === p.name); return l ? l.title : ''; });
+  html('#ai-levels', levels.map((l,i) => '<article class="lvl reveal'+(i === 1 ? ' hot' : '')+'"><span class="tag-soft">'+esc(l.name)+'</span><h3>'+esc(l.title)+'</h3><p>'+esc(l.text)+'</p><p class="res">'+icon('check')+esc(l.result)+'</p>'+
+    '<a class="text-link" href="#ai-start" data-pick="training|'+esc(l.name)+'">Register for '+esc(l.name)+' →</a></article>').join(''));
+  html('#ai-tnotes', list(ai.trainingNotes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
+
+  // Form
+  const form = $('#ai-form'), svc = $('#ai-service'), pkg = $('#ai-package'), cls = $('#ai-class');
+  cls.innerHTML = fees.map(f => '<option>'+esc(f.label)+'</option>').join('');
+  const options = {
+    video: vids.map(p => [p.name, p.name+' · '+p.length+' (from '+tsh(p.price)+')']).concat(list(ai.longVideos).map(v => ['Longer video '+v.length, 'Longer video · '+v.length+' (from '+tsh(v.price)+')'])),
+    content: cont.map(p => [p.name, p.name+' (from '+tsh(p.price)+' / month)']),
+    training: levels.map(l => [l.name, l.name+' · '+l.title]),
+    extra: list(ai.addons).map(a => [a.name, a.name+' (from '+tsh(a.price)+')'])
+  };
+  function sync(keep){
+    const k = svc.value;
+    pkg.innerHTML = options[k].map(([v,t]) => '<option value="'+esc(v)+'">'+esc(t)+'</option>').join('') + '<option value="Not sure yet">Not sure yet</option>';
+    if (keep) pkg.value = keep; else if (k !== 'extra') pkg.selectedIndex = Math.min(1, options[k].length - 1);
+    $$('[data-for]', form).forEach(l => l.hidden = !l.dataset.for.split(' ').includes(k));
+  }
+  svc.onchange = () => sync();
+  sync();
+  $$('#main [data-pick]').forEach(a => a.addEventListener('click', () => { const [k, n] = a.dataset.pick.split('|'); svc.value = k; sync(n); }));
+  form.querySelector('[type=date]').min = today();
+  form.onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form)), k = d.service;
+    const label = svc.options[svc.selectedIndex].text;
+    const lines = ['Hi NEGO Technologies, I am interested in ' + label.toLowerCase() + '.', '',
+      'Name / business: ' + d.business.trim(), 'Package: ' + pkg.options[pkg.selectedIndex].text];
+    if (k === 'video') lines.push('Video size: ' + d.size);
+    if (k === 'video' || k === 'content') lines.push('Language: ' + d.lang);
+    if (k === 'training') lines.push('Class type: ' + d.class, 'Participants: ' + d.people);
+    if (d.date) lines.push('Preferred date: ' + d.date);
     if (d.notes.trim()) lines.push('', d.notes.trim());
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);
