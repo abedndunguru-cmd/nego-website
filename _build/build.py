@@ -76,6 +76,7 @@ SERVICE_MENU = [
         ("Send-off", "/photography/send-off/"),
         ("Portraits & family", "/photography/portraits/")]),
     ("Websites & IT Services", "/websites/", "code", []),
+    ("Graphic Design", "/graphic-design/", "palette", []),
     ("Social Media Management", "/social-media/", "social", []),
     ("Digital Marketing", "/digital-marketing/", "marketing", []),
     ("AI Content & Training", "/ai/", "ai", []),
@@ -83,6 +84,7 @@ SERVICE_MENU = [
 ]
 
 MENU_ICONS = {
+    "palette": '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.6 0-1.3-1-1.6-1-2.6 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
     "camera": '<path d="M4 7h4l2-3h4l2 3h4a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/>',
     "code": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20m-13 3-3 3 3 3m6-6 3 3-3 3"/>',
     "social": '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
@@ -163,6 +165,7 @@ FOOTER = f"""<div class="site-end">
         <li><a href="/work/">Work</a></li>
         <li><a href="/photography/">Photo and video packages</a></li>
         <li><a href="/websites/">Website packages</a></li>
+        <li><a href="/graphic-design/">Graphic design prices</a></li>
         <li><a href="/social-media/">Social media packages</a></li>
         <li><a href="/digital-marketing/">Digital marketing course</a></li>
         <li><a href="/ai/">AI content and training</a></li>
@@ -792,6 +795,81 @@ DM = """<div class="mast mast-page">
 """
 
 
+GD = """<div class="mast mast-page">
+{HEADER}
+  <section class="wrap page-hero">
+    <div class="page-glow" aria-hidden="true"></div>
+    <p class="hero-line">Graphic design and branding</p>
+    <h1 data-rich="gd.title">Graphic design that makes your business <em>stand out</em></h1>
+    <p data-text="gd.text">Logos, posters, flyers, brochures and vehicle branding.</p>
+    <div class="hero-actions"><a class="pill" href="#gd-logos">See prices</a><a class="ghost" href="#gd-start">Start a design</a></div>
+    <nav class="ai-jump" aria-label="On this page"><a href="#gd-logos">Logos</a><a href="#gd-print">Posters, flyers and brochures</a><a href="#gd-car">Car branding</a></nav>
+  </section>
+</div>
+
+<main id="main">
+<section class="wrap block">
+  <figure class="gd-feature reveal">
+    <img id="gd-feat-img" src="/uploads/banyenzako-truck-branding.webp" alt="" loading="lazy">
+    <figcaption><span class="tag-soft">Car branding</span><h2 id="gd-feat-title"></h2><p id="gd-feat-text"></p><a class="text-link" href="#gd-car">See car branding prices →</a></figcaption>
+  </figure>
+</section>
+
+<section class="wrap block" id="gd-logos">
+  <div class="sectionhead reveal"><h2>Logo <em>packages</em></h2><p id="gd-logo-intro"></p></div>
+  <div class="sm-grid" id="gd-grid"></div>
+</section>
+
+<section class="wrap block">
+  <div class="sectionhead reveal"><h2>Compare <em>logo packages</em></h2></div>
+  <div class="sm-tabs" role="tablist" aria-label="Choose a package to view" id="gd-tabs"></div>
+  <div class="sm-table-wrap reveal"><table class="sm-table" id="gd-table" data-active="1"></table></div>
+</section>
+
+<section class="wrap block" id="gd-print">
+  <div class="sectionhead reveal"><h2>Posters, flyers and <em>brochures</em></h2><p id="gd-print-intro"></p></div>
+  <div class="gd-print" id="gd-print-grid"></div>
+</section>
+
+<section class="sm-includes" id="gd-car">
+  <div class="wrap block gd-car">
+    <div class="gd-car-img reveal"><img id="gd-car-img" src="/uploads/banyenzako-truck-branding.webp" alt="" loading="lazy"></div>
+    <div class="reveal">
+      <h2>Car <em>branding</em></h2>
+      <p class="gd-car-intro" id="gd-car-intro"></p>
+      <div class="gd-car-list" id="gd-car-list"></div>
+      <p class="gd-car-note" id="gd-car-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="sectionhead reveal"><h2>How it <em>works</em></h2></div>
+  <ol class="sm-steps" id="gd-steps"></ol>
+  <ul class="sm-notes two" id="gd-notes"></ul>
+</section>
+
+<section class="wrap block" id="gd-start">
+  <div class="book-panel sm-start reveal">
+    <div>
+      <h2>Start a <em>design</em></h2>
+      <p class="note">Tell us what you need. WhatsApp opens with your request ready to send, and we confirm the price before we start.</p>
+    </div>
+    <form id="gd-form">
+      <label>Your name or business<input name="business" maxlength="120" required></label>
+      <label>What you need<select name="item" id="gd-item"></select></label>
+      <label data-gd="car" hidden>Vehicle type<select name="vehicle"><option>Saloon</option><option>SUV</option><option>Pick-up</option><option>Van or minibus</option><option>Bus</option><option>Truck</option><option>Motorbike or bajaji</option></select></label>
+      <label data-gd="print" hidden>Do you need printing too?<select name="printing"><option>No, design only</option><option>Yes, please quote printing</option></select></label>
+      <label>When do you need it?<input name="date" type="date"></label>
+      <label class="full">Details<textarea name="notes" maxlength="1200" placeholder="What you sell, your colours, the message, quantity to print…"></textarea></label>
+      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+    </form>
+  </div>
+</section>
+</main>
+"""
+
+
 PHOTO = """<div class="mast mast-page">
 {HEADER}
   <section class="wrap page-hero">
@@ -1048,6 +1126,9 @@ PAGES = [
     ("/ai/", "ai/index.html", "AI content and AI training in Tanzania | NEGO Technologies",
      "AI videos, product images and monthly business content, plus AI content creation courses in Dar es Salaam and online, with Standard, Elite and Premium prices.",
      AI, None),
+    ("/graphic-design/", "graphic-design/index.html", "Graphic design and car branding in Dar es Salaam | NEGO Technologies",
+     "Logo design, posters, flyers, brochures, business cards and car, van and truck branding in Tanzania, with clear prices from NEGO Technologies.",
+     GD, None),
     ("/digital-marketing/", "digital-marketing/index.html", "Digital marketing course for businesses in Tanzania | NEGO Technologies",
      "A practical 7-day digital marketing course for business owners: Instagram, Facebook, WhatsApp Business, Meta Ads and sales tracking. TSh 350,000 for the whole course.",
      DM, None),
@@ -1066,7 +1147,7 @@ PAGES = [
 def build():
     urls = []
     for path, file, title, desc, body, ph in PAGES:
-        active = "/services/" if path in ("/social-media/", "/websites/", "/ai/", "/digital-marketing/") or path.startswith("/photography/") else path
+        active = "/services/" if path in ("/social-media/", "/websites/", "/ai/", "/digital-marketing/", "/graphic-design/") or path.startswith("/photography/") else path
         html = head(title, desc, path) + (schema() if path == "/" else "") + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
         if ph:
             body = body.replace("{PAGEHERO}", page_hero(*ph))

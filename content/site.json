@@ -102,13 +102,31 @@
       "link": "/websites/"
     },
     {
+      "name": "Graphic Design",
+      "description": "Logos, posters, flyers, brochures and vehicle branding that make your business look professional and easy to recognise.",
+      "button": "See design prices",
+      "icon": "palette",
+      "details": "",
+      "image": "/uploads/banyenzako-truck-branding.webp",
+      "points": [
+        "Logos and brand kits",
+        "Posters, flyers and brochures",
+        "Car, van and truck branding"
+      ],
+      "link": "/graphic-design/"
+    },
+    {
       "name": "Digital Marketing",
-      "description": "Content planning, advertising creative and social media reviews.",
-      "button": "Plan a campaign",
+      "description": "A practical 7-day course that teaches business owners to reach the right customers on Instagram, Facebook and WhatsApp Business, and turn inquiries into paid orders.",
+      "button": "See the course",
       "icon": "marketing",
       "details": "",
       "image": "/uploads/noma-sana-sana.webp",
-      "points": [],
+      "points": [
+        "Instagram, Facebook and WhatsApp Business",
+        "Meta Ads and tracking what each order costs",
+        "7 days, TSh 350,000 for the whole course"
+      ],
       "link": "/digital-marketing/"
     },
     {
@@ -336,7 +354,9 @@
       "notes": [
         "Choose one price line. Photos only gives you photos only. Video only includes the highlight video and the video items of your level. Photos and video includes a photographer and a videographer.",
         "Interviews are included in the highlight video. Full speeches, interviews as separate videos and live streaming are ordered separately."
-      ]
+      ],
+      "image": "/uploads/corporate-team.webp",
+      "alt": "Team portrait at The Eagles Auditors, photographed by NEGO Technologies"
     },
     "wedding": {
       "title": "Weddings and *send-offs*",
@@ -373,7 +393,9 @@
       ],
       "notes": [
         "Sessions are at one location. Photos are delivered within 5 working days. Studio hire, decor and make-up are paid separately. For a whole-school graduation, use the corporate event prices."
-      ]
+      ],
+      "image": "/uploads/couple-portrait.webp",
+      "alt": "Couple portrait session photographed by NEGO Technologies"
     },
     "extrasIntro": "Add services based on your programme and how you will use the photos or video. We confirm all costs in writing before work begins.",
     "extras": [
@@ -1407,6 +1429,21 @@
       "featured": true
     },
     {
+      "title": "Banyenzako Fishing",
+      "category": "Vehicle branding",
+      "kind": "Client project",
+      "style": "photo",
+      "image": "/uploads/banyenzako-truck-branding.webp",
+      "alt": "Banyenzako Fishing refrigerated truck branded by NEGO Technologies",
+      "description": "Branding for Banyenzako Fishing's refrigerated delivery truck, carrying fresh fish from Lake Tanganyika: logo, underwater artwork, cold-chain message and contact number.",
+      "result": "A delivery truck that advertises the business on every trip",
+      "images": [],
+      "link": "/graphic-design/",
+      "linkLabel": "See graphic design prices",
+      "service": "Graphic Design",
+      "featured": true
+    },
+    {
       "title": "Wedding Ceremony",
       "category": "Wedding photography",
       "kind": "Client project",
@@ -2031,5 +2068,228 @@
       }
     ],
     "feeNote": "The TSh 350,000 fee covers all seven days of training. You can do the ad exercise without publishing it. Your ad budget and account management after the course are separate costs."
+  },
+  "gd": {
+    "title": "Graphic design that makes your business *stand out*",
+    "text": "Logos, posters, flyers, brochures and vehicle branding, designed to look professional and send one clear message to your customers.",
+    "featureTitle": "Recent work: Banyenzako Fishing",
+    "featureText": "Full branding for a refrigerated fish delivery truck: the logo, an underwater scene of Lake Tanganyika, the cold-chain message and a phone number that can be read from across the road.",
+    "featureImage": "/uploads/banyenzako-truck-branding.webp",
+    "featureAlt": "Banyenzako Fishing refrigerated truck branded by NEGO Technologies",
+    "logoIntro": "Your logo is the face of your business. Choose a package based on where you will use it.",
+    "logos": [
+      {
+        "name": "Standard",
+        "price": 80000,
+        "tagline": "A clean, professional logo for a new or small business.",
+        "highlights": [
+          "2 logo ideas",
+          "2 revision rounds",
+          "PNG and PDF files"
+        ],
+        "days": "3"
+      },
+      {
+        "name": "Elite",
+        "price": 180000,
+        "highlight": true,
+        "tagline": "A complete logo with the files a printer or sign maker will ask for.",
+        "highlights": [
+          "3 logo ideas",
+          "3 revision rounds",
+          "All file formats, including vector",
+          "Colour and font guide"
+        ],
+        "days": "5"
+      },
+      {
+        "name": "Premium",
+        "price": 350000,
+        "tagline": "Your logo plus a brand kit, so everything you print or post looks the same.",
+        "highlights": [
+          "4 logo ideas",
+          "Unlimited revisions within 14 days",
+          "Business card and letterhead",
+          "Social media profile and cover images",
+          "Brand guide (PDF)"
+        ],
+        "days": "7–10"
+      }
+    ],
+    "logoCompare": [
+      {
+        "icon": "pen",
+        "label": "Logo ideas",
+        "standard": "2",
+        "elite": "3",
+        "premium": "4"
+      },
+      {
+        "icon": "refresh",
+        "label": "Revisions",
+        "standard": "2 rounds",
+        "elite": "3 rounds",
+        "premium": "Unlimited within 14 days"
+      },
+      {
+        "icon": "folder",
+        "label": "Files",
+        "standard": "PNG and PDF",
+        "elite": "All formats, including vector",
+        "premium": "All formats, including vector"
+      },
+      {
+        "icon": "image",
+        "label": "Colour and font guide",
+        "standard": "Not included",
+        "elite": "Yes",
+        "premium": "Full brand guide"
+      },
+      {
+        "icon": "card",
+        "label": "Business card and letterhead",
+        "standard": "Not included",
+        "elite": "Not included",
+        "premium": "Yes"
+      },
+      {
+        "icon": "social",
+        "label": "Social media profile and cover",
+        "standard": "Not included",
+        "elite": "Not included",
+        "premium": "Yes"
+      },
+      {
+        "icon": "calendar",
+        "label": "Delivery",
+        "standard": "3 working days",
+        "elite": "5 working days",
+        "premium": "7–10 working days"
+      }
+    ],
+    "printIntro": "Design prices for one design. Printing is quoted separately, or we can arrange it for you.",
+    "print": [
+      {
+        "icon": "image",
+        "name": "Posters",
+        "text": "For social media, shop windows and notice boards.",
+        "items": [
+          {
+            "label": "Social media poster (1 size)",
+            "price": 20000
+          },
+          {
+            "label": "Print poster A3 / A2",
+            "price": 35000
+          },
+          {
+            "label": "Each extra size",
+            "price": 10000
+          }
+        ]
+      },
+      {
+        "icon": "post",
+        "name": "Flyers",
+        "text": "A5 or A4 flyers for events, offers and opening days.",
+        "items": [
+          {
+            "label": "One-sided flyer",
+            "price": 30000
+          },
+          {
+            "label": "Two-sided flyer",
+            "price": 50000
+          }
+        ]
+      },
+      {
+        "icon": "slides",
+        "name": "Brochures",
+        "text": "For your services, price list or company profile.",
+        "items": [
+          {
+            "label": "Bi-fold (4 panels)",
+            "price": 100000
+          },
+          {
+            "label": "Tri-fold (6 panels)",
+            "price": 150000
+          },
+          {
+            "label": "Booklet up to 8 pages",
+            "price": 250000
+          },
+          {
+            "label": "Each extra page",
+            "price": 25000
+          }
+        ]
+      },
+      {
+        "icon": "card",
+        "name": "Business cards",
+        "text": "Two-sided cards that match your logo and colours.",
+        "items": [
+          {
+            "label": "Two-sided card design",
+            "price": 25000
+          },
+          {
+            "label": "Each extra staff name",
+            "price": 5000
+          }
+        ]
+      }
+    ],
+    "carIntro": "Turn your car, van or truck into an advert that works every day. Prices include design, printing on outdoor vinyl and fitting in Dar es Salaam.",
+    "car": [
+      {
+        "label": "Design only (you print elsewhere)",
+        "note": "Print-ready files for any vehicle",
+        "price": 150000
+      },
+      {
+        "label": "Door logos and contacts",
+        "note": "Saloon, SUV or pick-up",
+        "price": 350000
+      },
+      {
+        "label": "Half wrap",
+        "note": "Sides and back, saloon or SUV",
+        "price": 900000
+      },
+      {
+        "label": "Full wrap",
+        "note": "Saloon or SUV",
+        "price": 2000000
+      },
+      {
+        "label": "Van, bus or truck box",
+        "note": "Like the Banyenzako truck",
+        "price": 2500000
+      }
+    ],
+    "carNote": "These are starting prices. We give the final quote after we see or measure the vehicle, because size, vinyl type and the condition of the paint change the cost.",
+    "steps": [
+      {
+        "title": "Tell us what you need",
+        "text": "Send your business name, what you sell, your colours if you have them and any examples you like."
+      },
+      {
+        "title": "Approve the design",
+        "text": "Pay 50% to start. We send the first designs, you choose and we make your changes."
+      },
+      {
+        "title": "Receive your files",
+        "text": "Pay the balance and receive the final files, ready to print, post or fit on your vehicle."
+      }
+    ],
+    "notes": [
+      "Prices are for design unless the item says printing or fitting is included.",
+      "Printing costs depend on quantity, paper and size. We can quote them for you.",
+      "Urgent work within 24 hours adds 50% to the design price.",
+      "You own the final design once the balance is paid."
+    ]
   }
 }

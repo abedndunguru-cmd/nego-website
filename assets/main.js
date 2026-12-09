@@ -263,6 +263,7 @@ function render(data){
   renderAI(data.ai);
   renderCT(data.ct);
   renderDM(data.dm);
+  renderGD(data.gd);
   renderPhoto(data.photo);
   renderEvent(data.events);
   renderCarousel(projects, services);
@@ -449,6 +450,65 @@ function renderWeb(wb, projects){
     if (d.pages.trim()) lines.push('Pages: ' + d.pages.trim());
     if (d.launch) lines.push('Preferred launch date: ' + d.launch);
     lines.push('Domain: ' + d.domain);
+    if (d.notes.trim()) lines.push('', d.notes.trim());
+    const url = wa(lines.join('\n'));
+    window.open(url, '_blank', 'noopener'); sent(url);
+  };
+}
+
+/* ---------- Graphic design page ---------- */
+function renderGD(gd){
+  const gridEl = $('#gd-grid');
+  if (!gridEl || !gd) return;
+  const fi = $('#gd-feat-img'), ci = $('#gd-car-img');
+  if (gd.featureImage) { fi.src = src(gd.featureImage); ci.src = src(gd.featureImage); }
+  fi.alt = ci.alt = gd.featureAlt || '';
+  $('#gd-feat-title').textContent = gd.featureTitle || '';
+  $('#gd-feat-text').textContent = gd.featureText || '';
+  const logos = list(gd.logos).filter(p => p.name);
+  $('#gd-logo-intro').textContent = gd.logoIntro || '';
+  gridEl.innerHTML = logos.map(p =>
+    '<article class="sm-card reveal'+(p.highlight ? ' hot' : '')+'">'+(p.highlight ? '<span class="tag">Most popular</span>' : '')+
+    '<div class="sm-top"><h3>'+esc(p.name)+'</h3><span class="plat">'+icon('palette')+'Logo</span></div>'+
+    '<p class="amount">'+esc(tsh(p.price))+'</p><p class="sub">One-time fee</p>'+
+    '<p class="tagline">'+esc(p.tagline)+'</p>'+
+    '<ul class="ticks">'+list(p.highlights).map(h => '<li>'+esc(typeof h === 'string' ? h : h.text)+'</li>').join('')+'</ul>'+
+    '<p class="gd-days">'+icon('calendar')+esc(p.days)+' working days</p>'+
+    '<a class="pill" href="#gd-start" data-pick="Logo · '+esc(p.name)+'">Choose '+esc(p.name)+'</a></article>').join('');
+  compareTable($('#gd-table'), $('#gd-tabs'), logos, list(gd.logoCompare).filter(r => r.label), p => tsh(p.price));
+
+  $('#gd-print-intro').textContent = gd.printIntro || '';
+  const print = list(gd.print).filter(x => x.name);
+  html('#gd-print-grid', print.map(x => '<article class="gd-pcard reveal"><span class="why-ico">'+icon(x.icon)+'</span><h3>'+esc(x.name)+'</h3><p>'+esc(x.text)+'</p>'+
+    '<ul>'+list(x.items).map(i => '<li><span>'+esc(i.label)+'</span><b>'+esc(tsh(i.price))+'</b></li>').join('')+'</ul>'+
+    '<a class="text-link" href="#gd-start" data-pick="'+esc(x.name)+'">Order '+esc(x.name.toLowerCase())+' →</a></article>').join(''));
+
+  $('#gd-car-intro').textContent = gd.carIntro || '';
+  const car = list(gd.car).filter(c => c.label);
+  html('#gd-car-list', car.map(c => '<div class="gd-crow"><span><b>'+esc(c.label)+'</b><small>'+esc(c.note || '')+'</small></span><strong><small>from</small>'+esc(tsh(c.price))+'</strong></div>').join(''));
+  $('#gd-car-note').textContent = gd.carNote || '';
+  html('#gd-steps', list(gd.steps).map((x,i) => '<li class="reveal"><span class="num">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></li>').join(''));
+  html('#gd-notes', list(gd.notes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
+
+  const form = $('#gd-form'), item = $('#gd-item');
+  const opts = logos.map(p => ['Logo · '+p.name, 'Logo · '+p.name+' ('+tsh(p.price)+')', 'logo'])
+    .concat(print.map(x => [x.name, x.name, 'print']))
+    .concat(car.map(c => ['Car branding · '+c.label, 'Car branding · '+c.label+' (from '+tsh(c.price)+')', 'car']))
+    .concat([['Something else', 'Something else', 'other']]);
+  item.innerHTML = opts.map(([v,t,g]) => '<option value="'+esc(v)+'" data-g="'+g+'">'+esc(t)+'</option>').join('');
+  const sync = () => { const g = item.options[item.selectedIndex].dataset.g; $$('[data-gd]', form).forEach(l => l.hidden = l.dataset.gd !== g); };
+  item.onchange = sync;
+  $$('#main [data-pick]').forEach(a => a.addEventListener('click', () => { item.value = a.dataset.pick; sync(); }));
+  $$('#gd-car-list .gd-crow').forEach((r,i) => { r.tabIndex = 0; r.onclick = () => { item.value = 'Car branding · '+car[i].label; sync(); $('#gd-start').scrollIntoView({behavior:'smooth'}); }; });
+  item.value = 'Logo · ' + (logos[1] ? logos[1].name : ''); sync();
+  form.querySelector('[type=date]').min = today();
+  form.onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form)), g = item.options[item.selectedIndex].dataset.g;
+    const lines = ['Hi NEGO Technologies, I would like a graphic design quote.', '', 'Name / business: ' + d.business.trim(), 'I need: ' + item.options[item.selectedIndex].text];
+    if (g === 'car') lines.push('Vehicle: ' + d.vehicle);
+    if (g === 'print') lines.push('Printing: ' + d.printing);
+    if (d.date) lines.push('Needed by: ' + d.date);
     if (d.notes.trim()) lines.push('', d.notes.trim());
     const url = wa(lines.join('\n'));
     window.open(url, '_blank', 'noopener'); sent(url);
