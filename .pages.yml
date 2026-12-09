@@ -18,7 +18,7 @@ content:
         label: "Top of page (hero)"
         type: object
         fields:
-          - { name: line, label: Small line above the heading, type: string, description: "e.g. Creative & IT studio · Tanzania" }
+          - { name: line, label: Small line above the heading, type: string, description: "e.g. IT & digital services · Tanzania" }
           - { name: title, label: Main heading, type: string, description: "Keep it short. Put *stars* around one word to make it gold italic, e.g. We capture your *moments*" }
           - { name: text, label: Text under the heading, type: text }
           - { name: primary, label: Blue button text (opens WhatsApp), type: string }

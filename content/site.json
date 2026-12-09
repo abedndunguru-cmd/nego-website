@@ -1,6 +1,6 @@
 {
   "hero": {
-    "line": "IT & digital studio · Tanzania",
+    "line": "IT & digital services · Tanzania",
     "title": "We build your *website*, create your content and grow your business online.",
     "text": "Websites and IT services, AI content and training, social media management, computer training and digital marketing for businesses, schools and individuals across Tanzania.",
     "primary": "Book on WhatsApp",
@@ -10,7 +10,7 @@
   "intro": {
     "kicker": "About us",
     "title": "One team for your *website*, your content and your skills.",
-    "text": "NEGO Technologies is an independent IT and digital studio in Tanzania. We build websites that work well on every phone, create AI content, manage your social media and teach computer and digital skills in simple language. When you need it, we also photograph your events and design your brand.",
+    "text": "NEGO Technologies is an independent IT and digital services company in Tanzania. We build websites that work well on every phone, create AI content, manage your social media and teach computer and digital skills in simple language. When you need it, we also photograph your events and design your brand.",
     "image": "/uploads/nego-ceo.webp",
     "alt": "The founder and CEO of NEGO Technologies at his desk",
     "badge": "Founder & CEO",
@@ -57,7 +57,7 @@
     },
     "about": {
       "title": "About *us*",
-      "text": "An independent creative and IT studio in Tanzania."
+      "text": "An independent IT and digital services company in Tanzania."
     },
     "contact": {
       "title": "Let’s *talk*",
@@ -1465,7 +1465,7 @@
       "style": "photo",
       "image": "/uploads/noma-sana-sana.webp",
       "alt": "NOMA SANA SANA digital artwork cover",
-      "description": "A digital artwork and cover design concept created in the NEGO studio.",
+      "description": "A digital artwork and cover design concept created by the NEGO team.",
       "result": "",
       "images": [],
       "link": "",
@@ -1537,7 +1537,7 @@
   "testimonials": [],
   "about": {
     "title": "About NEGO Technologies",
-    "text": "We are an independent IT and digital studio in Tanzania. One team builds your website, creates your content and teaches the skills to use it, so your website, social media and marketing all tell the same story.",
+    "text": "We are an independent IT and digital services company in Tanzania. One team builds your website, creates your content and teaches the skills to use it, so your website, social media and marketing all tell the same story.",
     "facts": [
       {
         "big": "7",
@@ -1573,7 +1573,7 @@
     "text": "Tell us what you need. We reply on WhatsApp."
   },
   "footer": {
-    "text": "IT and digital studio in Tanzania: websites, AI content, social media, computer training, digital marketing, photography and graphic design."
+    "text": "IT and digital services in Tanzania: websites, AI content, social media, computer training, digital marketing, photography and graphic design."
   },
   "ai": {
     "title": "AI content and *training*",
