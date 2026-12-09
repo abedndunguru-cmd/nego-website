@@ -1429,6 +1429,21 @@
       "featured": true
     },
     {
+      "title": "The Eagles Auditors",
+      "category": "Website design",
+      "kind": "Client project",
+      "style": "photo",
+      "image": "/uploads/corporate-team.webp",
+      "alt": "The Eagles Auditors team in Dar es Salaam",
+      "description": "NEGO Technologies designed the website for The Eagles Auditors, an audit, tax and advisory firm in Mikocheni, Dar es Salaam. The site presents their services, team profiles and careers, with a consultation request form and an email newsletter sign-up.",
+      "result": "A professional home for an audit, tax and advisory firm",
+      "images": [],
+      "link": "https://www.eaglesconsultants.co.tz/",
+      "linkLabel": "Visit website",
+      "service": "Websites & IT Services",
+      "featured": true
+    },
+    {
       "title": "Banyenzako Fishing",
       "category": "Vehicle branding",
       "kind": "Client project",
@@ -1456,21 +1471,6 @@
       "link": "",
       "linkLabel": "",
       "service": "Photography & Videography",
-      "featured": true
-    },
-    {
-      "title": "NOMA SANA SANA",
-      "category": "Digital design",
-      "kind": "Studio concept",
-      "style": "photo",
-      "image": "/uploads/noma-sana-sana.webp",
-      "alt": "NOMA SANA SANA digital artwork cover",
-      "description": "A digital artwork and cover design concept created by the NEGO team.",
-      "result": "",
-      "images": [],
-      "link": "",
-      "linkLabel": "",
-      "service": "Digital Marketing",
       "featured": true
     },
     {
