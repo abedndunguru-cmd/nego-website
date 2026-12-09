@@ -963,7 +963,7 @@ content:
       - name: category
         label: Kundi
         type: select
-        options: { values: [Websites, Kompyuta, AI, Masoko ya kidijitali, Mitandao ya kijamii, Picha na video, Graphic design] }
+        options: { values: [Websites, Kompyuta, Simu, Usalama mtandaoni, Huduma mtandaoni, AI, Masoko ya kidijitali, Mitandao ya kijamii, Picha na video, Graphic design] }
       - name: icon
         label: Ikoni
         type: select
