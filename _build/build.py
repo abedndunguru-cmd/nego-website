@@ -186,7 +186,7 @@ def head(title, desc, path, lang="en", ogtype="website", url_path=None):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/og-image.jpg">
+<meta property="og:image" content="{SITE}/og-nego.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{LOCALE[lang]}">
@@ -203,7 +203,7 @@ def schema():
     return """<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"NEGO Technologies",
  "description":"IT and digital services company offering websites and IT services, AI content and training, social media management, computer training, digital marketing, photography and graphic design.",
- "url":"https://negotechnologies.co.tz/","image":"https://negotechnologies.co.tz/og-image.jpg","logo":"https://negotechnologies.co.tz/brand/logo.png",
+ "url":"https://negotechnologies.co.tz/","image":"https://negotechnologies.co.tz/og-nego.jpg","logo":"https://negotechnologies.co.tz/brand/logo.png",
  "telephone":"+255717460096","email":"info@negotechnologies.co.tz","areaServed":"Tanzania",
  "address":{"@type":"PostalAddress","streetAddress":"Mivumoni Road, Madale","addressLocality":"Dar es Salaam","addressCountry":"TZ"},"sameAs":["https://www.instagram.com/negotechnologies_/"]}
 </script>
@@ -1367,7 +1367,7 @@ def article_page(a, arts):
          "datePublished": a["date"].isoformat(), "dateModified": a["date"].isoformat(),
          "author": {"@type": "Organization", "name": "NEGO Technologies", "url": SITE + "/"},
          "publisher": {"@type": "Organization", "name": "NEGO Technologies", "url": SITE + "/"},
-         "mainEntityOfPage": url, "image": SITE + "/og-image.jpg"},
+         "mainEntityOfPage": url, "image": SITE + "/og-nego.jpg"},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Msaada wa IT", "item": SITE + "/msaada/"},
