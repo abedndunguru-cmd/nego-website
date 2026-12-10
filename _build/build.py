@@ -180,6 +180,7 @@ def head(title, desc, path, lang="en", ogtype="website", url_path=None):
 <link rel="canonical" href="{url}">
 {alternates(path) if url_path is None else ""}<meta name="theme-color" content="#0c254c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="{ogtype}">
 <meta property="og:site_name" content="NEGO Technologies">
 <meta property="og:title" content="{title}">
@@ -202,9 +203,9 @@ def schema():
     return """<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"NEGO Technologies",
  "description":"IT and digital services company offering websites and IT services, AI content and training, social media management, computer training, digital marketing, photography and graphic design.",
- "url":"https://negotechnologies.co.tz/","image":"https://negotechnologies.co.tz/og-image.jpg",
+ "url":"https://negotechnologies.co.tz/","image":"https://negotechnologies.co.tz/og-image.jpg","logo":"https://negotechnologies.co.tz/brand/logo.png",
  "telephone":"+255717460096","email":"info@negotechnologies.co.tz","areaServed":"Tanzania",
- "address":{"@type":"PostalAddress","addressLocality":"Dar es Salaam","addressCountry":"TZ"},"sameAs":["https://www.instagram.com/negotechnologies_/"]}
+ "address":{"@type":"PostalAddress","streetAddress":"Mivumoni Road, Madale","addressLocality":"Dar es Salaam","addressCountry":"TZ"},"sameAs":["https://www.instagram.com/negotechnologies_/"]}
 </script>
 """
 
@@ -259,7 +260,7 @@ def header(active, path="", lang="en"):
     links = [item("/", "Home"), dropdown] + [item(h, l) for h, l in NAV if h not in ("/", "/services/")]
     links = "\n".join(links)
     return f"""  <header class="wrap nav">
-    <a class="brand" href="/">NEGO <span>Technologies</span><small>IT &amp; Digital Services</small></a>
+    <a class="brand" href="/" aria-label="NEGO Technologies, home"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="11" y="12" width="13" height="13" rx="3"/><rect x="11" y="28" width="13" height="13" rx="3"/><rect x="11" y="44" width="13" height="13" rx="3"/><rect x="11" y="60" width="13" height="13" rx="3"/><rect x="11" y="76" width="13" height="13" rx="3"/><rect x="27" y="28" width="13" height="13" rx="3" class="d"/><rect x="43" y="44" width="13" height="13" rx="3" class="d"/><rect x="59" y="60" width="13" height="13" rx="3" class="d"/><rect x="75" y="12" width="13" height="13" rx="3"/><rect x="75" y="28" width="13" height="13" rx="3"/><rect x="75" y="44" width="13" height="13" rx="3"/><rect x="75" y="60" width="13" height="13" rx="3"/><rect x="75" y="76" width="13" height="13" rx="3"/></svg><span class="bt">NEGO <span>Technologies</span><small>IT &amp; Digital Services</small></span></a>
     {lang_switch(lang, path)}
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><i></i><i></i><i></i></button>
     <nav id="site-nav" aria-label="Main">
@@ -295,7 +296,7 @@ CTA = """<section class="wrap cta-band reveal">
 FOOTER = f"""<div class="site-end">
   <footer class="wrap foot">
     <div class="foot-brand">
-      <a class="brand" href="/">NEGO <span>Technologies</span></a>
+      <a class="brand" href="/" aria-label="NEGO Technologies, home"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="11" y="12" width="13" height="13" rx="3"/><rect x="11" y="28" width="13" height="13" rx="3"/><rect x="11" y="44" width="13" height="13" rx="3"/><rect x="11" y="60" width="13" height="13" rx="3"/><rect x="11" y="76" width="13" height="13" rx="3"/><rect x="27" y="28" width="13" height="13" rx="3" class="d"/><rect x="43" y="44" width="13" height="13" rx="3" class="d"/><rect x="59" y="60" width="13" height="13" rx="3" class="d"/><rect x="75" y="12" width="13" height="13" rx="3"/><rect x="75" y="28" width="13" height="13" rx="3"/><rect x="75" y="44" width="13" height="13" rx="3"/><rect x="75" y="60" width="13" height="13" rx="3"/><rect x="75" y="76" width="13" height="13" rx="3"/></svg><span class="bt">NEGO <span>Technologies</span></span></a>
       <p data-text="footer.text">IT and digital services in Tanzania: websites, AI content, social media, computer training, digital marketing, photography and graphic design.</p>
       <a class="instagram" data-ig href="https://www.instagram.com/negotechnologies_/" target="_blank" rel="noopener">{IG_ICON}<span>@negotechnologies_</span></a>
     </div>

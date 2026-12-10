@@ -1055,3 +1055,14 @@ nav a,.menu-toggle{white-space:nowrap}
 }
 .lang-switch .globe{width:16px;height:16px;margin:0 2px 0 6px;flex:none;fill:none;stroke:#9fc3f0;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:400px){ .lang-switch a{padding:5px 7px} .lang-switch .globe{margin-left:4px} }
+
+/* brand mark (pixel N) */
+.brand{display:inline-flex;align-items:center;gap:.34em}
+.brand .bt{font-weight:800;display:block}
+.brand .bt span{font-weight:450}
+.brand-mark{flex:none;width:1.18em;height:1.18em;fill:#fff}
+.brand-mark .d{fill:#91c7ff}
+@media (min-width:1281px) and (max-width:1500px){.nav > .brand{font-size:27px}}
+@media (max-width:480px){.nav > .brand{font-size:17px}.nav > .brand .brand-mark{width:1.3em;height:1.3em}}
+.nav > .brand{flex:none}
+@media (max-width:430px){.nav > .brand .bt > span{display:none}.nav > .brand{font-size:20px}}
