@@ -301,18 +301,11 @@ FOOTER = f"""<div class="site-end">
       <a class="instagram" data-ig href="https://www.instagram.com/negotechnologies_/" target="_blank" rel="noopener">{IG_ICON}<span>@negotechnologies_</span></a>
     </div>
     <div>
-      <h3>Pages</h3>
+      <h3>Company</h3>
       <ul class="foot-links">
-        <li><a href="/services/">Services</a></li>
+        <li><a href="/services/">All services</a></li>
         <li><a href="/work/">Work</a></li>
-        <li><a href="/websites/">Website packages</a></li>
-        <li><a href="/ai/">AI content and training</a></li>
-        <li><a href="/social-media/">Social media packages</a></li>
-        <li><a href="/training/">Computer training</a></li>
-        <li><a href="/digital-marketing/">Digital marketing course</a></li>
-        <li><a href="/photography/">Photo and video packages</a></li>
-        <li><a href="/graphic-design/">Graphic design prices</a></li>
-        <li><a href="/msaada/">Msaada wa IT (makala)</a></li>
+        <li><a href="/msaada/">Msaada wa IT</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
@@ -395,20 +388,20 @@ HOME = """<div class="mast" id="home">
   </div>
 </section>
 
-<section class="wrap block" id="services-preview">
-  <div class="sectionhead reveal">
-    <h2 data-rich="home.servicesTitle">What we <em>do</em></h2>
-    <a class="text-link" href="/services/">All services →</a>
-  </div>
-  <div class="svc-grid" id="svc-grid"></div>
-</section>
-
 <section class="wrap block" id="work-preview">
   <div class="sectionhead reveal">
     <h2 data-rich="home.workTitle">Selected <em>work</em></h2>
     <a class="text-link" href="/work/">See all work →</a>
   </div>
   <div class="work-grid" id="work-grid" data-limit="3"></div>
+</section>
+
+<section class="wrap block" id="services-preview">
+  <div class="sectionhead reveal">
+    <h2 data-rich="home.servicesTitle">What we <em>do</em></h2>
+    <a class="text-link" href="/services/">All services →</a>
+  </div>
+  <div class="svc-grid" id="svc-grid"></div>
 </section>
 
 <section id="testimonials" class="wrap block" hidden>
@@ -521,7 +514,7 @@ TRAINING = """<div class="mast mast-page">
       <label>Your level<select name="level"><option>Complete beginner</option><option>I know a little</option><option>I want to improve</option></select></label>
       <label>Do you have a computer?<select name="pc"><option>Yes, a laptop</option><option>Yes, a desktop</option><option>Not yet</option></select></label>
       <label class="full">What you want to use it for<textarea name="notes" maxlength="1000" placeholder="Work, school, business, a CV, a budget…"></textarea></label>
-      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+      <button class="pill" type="submit">Continue to WhatsApp ↗</button>
     </form>
   </div>
 </section>
@@ -565,7 +558,7 @@ ABOUT = """{PAGEHERO}
 {CTA}
 """
 
-CONTACT = """{PAGEHERO}
+CONTACT = """{PAGEHERO_CONTACT}
 <main id="main">
 <section class="wrap block contact-grid">
   <div class="contact-cards" id="contact-cards"></div>
@@ -575,10 +568,10 @@ CONTACT = """{PAGEHERO}
     <form id="book-form">
       <label>Service<select name="service" id="book-service" required></select></label>
       <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
-      <label>Preferred date<input name="day" type="date"></label>
-      <label>Location or online<input name="location" maxlength="180" placeholder="Town, venue or online"></label>
+      <label>Preferred date (optional)<input name="day" type="date"></label>
+      <label>Location (optional)<input name="location" maxlength="180" placeholder="Town, venue or online"></label>
       <label>Tell us about your project<textarea name="brief" maxlength="1500" required></textarea></label>
-      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+      <button class="pill" type="submit">Continue to WhatsApp ↗</button>
     </form>
   </div>
 </section>
@@ -675,7 +668,7 @@ SOCIAL = """<div class="mast mast-page">
         <label><input type="checkbox" name="platforms" value="LinkedIn"> LinkedIn</label>
       </fieldset>
       <p class="form-error" id="sm-error" role="alert"></p>
-      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+      <button class="pill" type="submit">Continue to WhatsApp ↗</button>
     </form>
   </div>
 </section>
@@ -762,7 +755,7 @@ WEB = """<div class="mast mast-page">
       <label>Preferred launch date<input name="launch" type="date"></label>
       <label>Do you have a domain already?<select name="domain"><option>Not yet</option><option>Yes, I have a domain</option><option>Yes, domain and hosting</option></select></label>
       <label class="full">Anything else<textarea name="notes" maxlength="1200"></textarea></label>
-      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+      <button class="pill" type="submit">Continue to WhatsApp ↗</button>
     </form>
   </div>
 </section>
@@ -861,9 +854,9 @@ AI = """<div class="mast mast-page">
       <label data-for="video content">Language<select name="lang"><option>Swahili</option><option>English</option><option>Swahili and English</option></select></label>
       <label data-for="training" hidden>Class type<select name="class" id="ai-class"></select></label>
       <label data-for="training" hidden>Participants<input name="people" type="number" min="1" max="200" value="1"></label>
-      <label>Preferred date<input name="date" type="date"></label>
+      <label>Preferred date (optional)<input name="date" type="date"></label>
       <label class="full">Your goal and details<textarea name="notes" maxlength="1200" placeholder="Product or service, audience, offer, where the video will be shown…"></textarea></label>
-      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+      <button class="pill" type="submit">Continue to WhatsApp ↗</button>
     </form>
   </div>
 </section>
@@ -930,7 +923,7 @@ DM = """<div class="mast mast-page">
       <label>Preferred start date<input name="start" type="date"></label>
       <label class="full">Instagram or Facebook page (optional)<input name="page" maxlength="200" placeholder="@yourbusiness"></label>
       <label class="full">Your sales goal or questions<textarea name="notes" maxlength="1000"></textarea></label>
-      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+      <button class="pill" type="submit">Continue to WhatsApp ↗</button>
     </form>
   </div>
 </section>
@@ -1005,7 +998,7 @@ GD = """<div class="mast mast-page">
       <label data-gd="print" hidden>Do you need printing too?<select name="printing"><option>No, design only</option><option>Yes, please quote printing</option></select></label>
       <label>When do you need it?<input name="date" type="date"></label>
       <label class="full">Details<textarea name="notes" maxlength="1200" placeholder="What you sell, your colours, the message, quantity to print…"></textarea></label>
-      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+      <button class="pill" type="submit">Continue to WhatsApp ↗</button>
     </form>
   </div>
 </section>
@@ -1061,7 +1054,7 @@ PHOTO = """<div class="mast mast-page">
       <label>Date<input name="date" type="date"></label>
       <label class="full">Venue or location<input name="venue" maxlength="180" placeholder="Venue, area or town"></label>
       <label class="full">Programme and extras<textarea name="notes" maxlength="1500" placeholder="Start time, key moments, extra services you need"></textarea></label>
-      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+      <button class="pill" type="submit">Continue to WhatsApp ↗</button>
     </form>
   </div>
 </section>
@@ -1116,7 +1109,7 @@ PHOTO_CORP = """<div class="mast mast-page">
       <label>Date<input name="date" type="date"></label>
       <label class="full">Venue or location<input name="venue" maxlength="180" placeholder="Venue, area or town"></label>
       <label class="full">Programme and extras<textarea name="notes" maxlength="1500" placeholder="Start time, key moments, extra services you need"></textarea></label>
-      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+      <button class="pill" type="submit">Continue to WhatsApp ↗</button>
     </form>
   </div>
 </section>
@@ -1155,7 +1148,7 @@ PHOTO_POR = """<div class="mast mast-page">
       <label>Date<input name="date" type="date"></label>
       <label class="full">Venue or location<input name="venue" maxlength="180" placeholder="Venue, area or town"></label>
       <label class="full">Programme and extras<textarea name="notes" maxlength="1500" placeholder="Start time, key moments, extra services you need"></textarea></label>
-      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+      <button class="pill" type="submit">Continue to WhatsApp ↗</button>
     </form>
   </div>
 </section>
@@ -1226,7 +1219,7 @@ def event_page(key, label, other_key, other_label, other_path):
       <label id="ev-date2" hidden>Send-off date<input name="date2" type="date"></label>
       <label class="full">Venues<input name="venues" maxlength="200" placeholder="Church, hall, photo locations"></label>
       <label class="full">Programme and wishes<textarea name="notes" maxlength="1500" placeholder="Start time, key moments, anything we should know"></textarea></label>
-      <button class="pill" type="submit">Send on WhatsApp ↗</button>
+      <button class="pill" type="submit">Continue to WhatsApp ↗</button>
     </form>
   </div>
 </section>
@@ -1472,7 +1465,7 @@ def build():
             active = "/services/" if path in ("/social-media/", "/websites/", "/ai/", "/digital-marketing/", "/graphic-design/") or path.startswith("/photography/") else path
             page = head(title, desc, path, lang) + "<!--UI-->" + (schema() if path == "/" else "") + "</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n\n"
             if ph:
-                body = body.replace("{PAGEHERO}", page_hero(*ph))
+                body = body.replace("{PAGEHERO}", page_hero(*ph)).replace("{PAGEHERO_CONTACT}", page_hero(*ph).replace('<section class="wrap page-hero">','<section class="wrap page-hero compact">').replace('</p>\n  </section>','</p>\n    <div class="hero-actions"><a class="pill" data-wa="Hi NEGO Technologies, I have a question." href="https://wa.me/255717460096" target="_blank" rel="noopener">Chat on WhatsApp</a></div>\n  </section>',1))
             body = body.replace("{HEADER}", header(active, path, lang)).replace("{CTA}", CTA)
             page += body + "\n" + FOOTER.replace("MAINVER", ver("assets/main.js"))
             page = localise_links(translate(fill_bindings(page, data[lang]), lang), lang).replace("<!--UI-->", ui_script(lang), 1)

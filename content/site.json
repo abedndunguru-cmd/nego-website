@@ -9,19 +9,14 @@
   "stats": [],
   "intro": {
     "kicker": "About us",
-    "title": "One team for all your *digital* needs.",
-    "text": "NEGO Technologies is an IT and digital services company in Tanzania. From websites and AI to social media, training, photo & video and design, we turn your ideas into results.",
+    "title": "The team behind your *project*.",
+    "text": "A hands-on team in Madale, Dar es Salaam. You speak directly with the people who build your website, content or design.",
     "image": "/uploads/nego-ceo.webp",
     "alt": "The founder and CEO of NEGO Technologies at his desk",
     "badge": "Founder & CEO",
     "button": "More about us"
   },
   "why": [
-    {
-      "icon": "team",
-      "title": "One team, every skill",
-      "text": "Websites, AI content, social media, training and design from the same team, so your brand looks the same everywhere."
-    },
     {
       "icon": "star",
       "title": "Real client work",
@@ -1420,8 +1415,8 @@
       "style": "photo",
       "image": "/uploads/ahava-school.webp",
       "alt": "Ahava Secondary School students in uniform standing outside the school",
-      "description": "NEGO Technologies designed the website for Ahava Secondary School in Kibondo, Kigoma. The school placed third nationally in Tanzania’s 2025 Form Four examinations.",
-      "result": "Third nationally in the 2025 Form Four examinations",
+      "description": "We designed and built the school’s website. Families can read about the school, start a 2026 admission application online, follow school news and browse the photo gallery.",
+      "result": "Online applications, news and a photo gallery",
       "images": [],
       "link": "https://ahavasecondaryschool.ac.tz/",
       "linkLabel": "Visit school website",

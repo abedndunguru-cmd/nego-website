@@ -33,18 +33,13 @@
   },
   "intro": {
     "kicker": "Kuhusu sisi",
-    "title": "Timu moja kwa mahitaji yako yote ya *kidijitali*.",
-    "text": "NEGO Technologies ni kampuni ya huduma za IT na kidijitali Tanzania. Kuanzia websites na AI hadi mitandao ya kijamii, mafunzo, picha na video, na design, tunageuza mawazo yako kuwa matokeo.",
+    "title": "Timu iliyo nyuma ya *mradi* wako.",
+    "text": "Timu ya vitendo iliyoko Madale, Dar es Salaam. Unaongea moja kwa moja na watu wanaojenga website, maudhui au design yako.",
     "alt": "Mwanzilishi na Mkurugenzi Mtendaji wa NEGO Technologies akiwa ofisini",
     "badge": "Mwanzilishi na CEO",
     "button": "Zaidi kuhusu sisi"
   },
   "why": [
-    {
-      "icon": "team",
-      "title": "Timu moja, ujuzi wote",
-      "text": "Websites, maudhui ya AI, mitandao ya kijamii, mafunzo na design kutoka timu moja, ili brand yako ionekane sawa kila mahali."
-    },
     {
       "icon": "star",
       "title": "Kazi halisi za wateja",
@@ -199,8 +194,8 @@
       "image": "/uploads/ahava-school.webp",
       "category": "Ubunifu wa website",
       "kind": "Mradi wa mteja",
-      "description": "NEGO Technologies ilibuni website ya Ahava Secondary School iliyoko Kibondo, Kigoma. Shule ilishika nafasi ya tatu kitaifa kwenye mtihani wa Kidato cha Nne 2025.",
-      "result": "Nafasi ya tatu kitaifa, Kidato cha Nne 2025",
+      "description": "Tulibuni na kujenga website ya shule. Wazazi na wanafunzi wanaweza kusoma kuhusu shule, kuanza maombi ya kujiunga 2026 mtandaoni, kufuatilia habari za shule na kuangalia picha.",
+      "result": "Maombi ya kujiunga mtandaoni, habari na gallery ya picha",
       "linkLabel": "Tembelea website ya shule",
       "alt": "Wanafunzi wa Ahava Secondary School wakiwa wamesimama nje ya shule"
     },

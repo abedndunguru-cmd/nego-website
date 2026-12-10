@@ -130,10 +130,10 @@ function openBooking(service){
   show('<h2 id="dialog-title">'+esc(service)+'</h2>'+
     '<p class="note">'+t('Fill this in and WhatsApp will open with your request ready to send.')+'</p>'+
     '<form><label>'+t('Your name')+'<input name="name" autocomplete="name" maxlength="120" required></label>'+
-    '<label>'+t('Preferred date')+'<input name="day" type="date" min="'+today()+'"></label>'+
-    '<label>'+t('Location or online')+'<input name="location" maxlength="180" placeholder="'+esc(t('Town, venue or online'))+'"></label>'+
+    '<label>'+t('Preferred date (optional)')+'<input name="day" type="date" min="'+today()+'"></label>'+
+    '<label>'+t('Location (optional)')+'<input name="location" maxlength="180" placeholder="'+esc(t('Town, venue or online'))+'"></label>'+
     '<label>'+t('Tell us about your project')+'<textarea name="brief" maxlength="1500" required></textarea></label>'+
-    '<button class="pill" type="submit">'+t('Send on WhatsApp ↗')+'</button></form>');
+    '<button class="pill" type="submit">'+t('Continue to WhatsApp ↗')+'</button></form>');
   const form = box.querySelector('form');
   form.onsubmit = e => { e.preventDefault(); const url = bookingMessage(service, Object.fromEntries(new FormData(form))); window.open(url, '_blank', 'noopener'); sent(url); };
   box.querySelector('input').focus();
@@ -279,7 +279,13 @@ function render(data){
   const form = $('#book-form');
   if (form) {
     const sel = $('#book-service');
-    sel.innerHTML = services.map(s => '<option>'+esc(s.name)+'</option>').join('') + '<option>'+t('Something else')+'</option>';
+    // Start on "Choose a service"; a link like /contact/?service=Photography&package=Elite arrives pre-filled.
+    const q = new URLSearchParams(location.search), qs = (q.get('service') || '').trim(), qp = (q.get('package') || '').trim();
+    const ql = qs.toLowerCase(), match = qs && services.find(s => s.name.toLowerCase().includes(ql) || svcHref(s).toLowerCase().includes(ql));
+    const picked = match ? (qp ? match.name + ' – ' + qp : match.name) : '';
+    sel.innerHTML = '<option value="" disabled'+(picked ? '' : ' selected')+'>'+t('Choose a service')+'</option>' +
+      (picked && qp ? '<option selected>'+esc(picked)+'</option>' : '') +
+      services.map(s => '<option'+(picked === s.name ? ' selected' : '')+'>'+esc(s.name)+'</option>').join('') + '<option>'+t('Something else')+'</option>';
     form.querySelector('[type=date]').min = today();
     form.onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(form)); const url = bookingMessage(d.service, d); window.open(url, '_blank', 'noopener'); sent(url); };
   }
