@@ -204,7 +204,7 @@ def schema():
  "description":"IT and digital services company offering websites and IT services, AI content and training, social media management, computer training, digital marketing, photography and graphic design.",
  "url":"https://negotechnologies.co.tz/","image":"https://negotechnologies.co.tz/og-image.jpg",
  "telephone":"+255717460096","email":"info@negotechnologies.co.tz","areaServed":"Tanzania",
- "address":{"@type":"PostalAddress","addressLocality":"Dar es Salaam","addressCountry":"TZ"},"sameAs":["https://www.instagram.com/negixdesign/"]}
+ "address":{"@type":"PostalAddress","addressLocality":"Dar es Salaam","addressCountry":"TZ"},"sameAs":["https://www.instagram.com/negotechnologies_/"]}
 </script>
 """
 
@@ -297,7 +297,7 @@ FOOTER = f"""<div class="site-end">
     <div class="foot-brand">
       <a class="brand" href="/">NEGO <span>Technologies</span></a>
       <p data-text="footer.text">IT and digital services in Tanzania: websites, AI content, social media, computer training, digital marketing, photography and graphic design.</p>
-      <a class="instagram" data-ig href="https://www.instagram.com/negixdesign/" target="_blank" rel="noopener">{IG_ICON}<span>@negixdesign</span></a>
+      <a class="instagram" data-ig href="https://www.instagram.com/negotechnologies_/" target="_blank" rel="noopener">{IG_ICON}<span>@negotechnologies_</span></a>
     </div>
     <div>
       <h3>Pages</h3>
