@@ -1092,3 +1092,48 @@ section.contact-grid.block{margin-top:clamp(28px,3vw,40px)}
   .contact-grid .book-panel h2{font-size:clamp(26px,2.4vw,34px);line-height:1.1}
 }
 @media (max-width:900px){.contact-grid .book-panel{order:-1}}
+/* add-on price tables on phones: name on top, unit + price below, no sideways scroll */
+@media (max-width:600px){
+  .addon-table,.addon-table tbody{display:block}
+  .addon-table thead{display:none}
+  .addon-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:3px;align-items:end;padding:13px 16px;border-bottom:1px solid #e6eef8}
+  .addon-table tbody tr:last-child{border-bottom:0}
+  .addon-table td{border:0;padding:0;min-width:0}
+  .addon-table td:first-child{grid-column:1/-1}
+  .addon-table td:nth-child(2){font-size:13.5px;color:var(--muted)}
+  .addon-table td.num::before{content:attr(data-from) " ";font-size:12px;font-weight:500;color:var(--muted)}
+}
+/* very narrow phones (≤360px): keep header and price lines inside the screen */
+@media (max-width:360px){
+  .lang-switch .globe{display:none}
+  .lang-switch a{padding:5px 7px}
+  .nav{gap:8px}
+  .menu-btn{flex:none}
+  .sm-card .amount{flex-wrap:wrap}
+}
+/* narrow phones: let long words and prices wrap instead of pushing the page sideways */
+@media (max-width:420px){
+  .text-link,figcaption{white-space:normal;overflow-wrap:anywhere}
+  .sm-card .amount{font-size:clamp(24px,8.4vw,34px)}
+  .sm-card .amount small{white-space:nowrap}
+  main li,main figcaption,main .wrap{min-width:0}
+  .prints{gap:6px}
+  .prints .print{font-size:11.5px;min-width:0}
+}
+html,body{overflow-x:clip}
+@media (max-width:420px){
+  main li,.long-row,.b-total,.tile-row,.kpis,.sm-top,.one-side,.eq,.fn-res,.gd-car-list > *{flex-wrap:wrap}
+  .kpis > *,.tile-row > *,.long-row > *,main li > *{min-width:0;overflow-wrap:anywhere}
+  .sm-card h3,.package h3{font-size:clamp(22px,7vw,28px)}
+  .bundle-grid{grid-template-columns:minmax(0,1fr)}
+  .bundle,.b-total b,.tot b,.eq b{min-width:0}
+  .b-total b,.tot b{font-size:clamp(20px,6.4vw,26px)}
+  .long-row strong,main li b,.fn-res b{white-space:nowrap;font-size:inherit}
+  .earth-stage{overflow:hidden}
+}
+@media (max-width:420px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kpis span{padding:10px 9px}
+  .kpis b{white-space:normal;font-size:16px;line-height:1.15}
+  .sm-card .amount{white-space:normal}
+}

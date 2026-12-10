@@ -369,7 +369,7 @@ function renderSocial(sm){
   $('#sm-steps-intro').textContent = sm.stepsIntro || '';
   html('#sm-steps', list(sm.steps).map((x,i) => '<li class="reveal"><span class="num">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></li>').join(''));
   html('#sm-addons', '<thead><tr><th scope="col">'+t('Service')+'</th><th scope="col">'+t('Unit')+'</th><th scope="col">'+t('From')+'</th></tr></thead><tbody>'+
-    list(sm.addons).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
+    list(sm.addons).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num" data-from="'+esc(t('From'))+'">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
   html('#sm-notes', list(sm.notes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
 
   // Start form → WhatsApp
@@ -468,7 +468,7 @@ function renderWeb(wb, projects){
   $('#wb-pay-note').textContent = wb.paymentNote || '';
 
   html('#wb-addons', '<thead><tr><th scope="col">'+t('Service')+'</th><th scope="col">'+t('Unit')+'</th><th scope="col">'+t('From')+'</th></tr></thead><tbody>'+
-    list(wb.addons).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
+    list(wb.addons).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num" data-from="'+esc(t('From'))+'">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
   html('#wb-notes', list(wb.notes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
 
   const form = $('#wb-form'), sel = $('#wb-package');
@@ -670,7 +670,7 @@ function renderAI(ai){
   $('#ai-content-note').textContent = ai.contentNote || '';
 
   html('#ai-addons', '<thead><tr><th scope="col">'+t('Service')+'</th><th scope="col">'+t('Unit')+'</th><th scope="col">'+t('From')+'</th></tr></thead><tbody>'+
-    list(ai.addons).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
+    list(ai.addons).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num" data-from="'+esc(t('From'))+'">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
   html('#ai-notes', list(ai.notes).map(n => '<li>'+esc(typeof n === 'string' ? n : n.text)+'</li>').join(''));
   html('#ai-steps', list(ai.steps).map((x,i) => '<li class="reveal"><span class="num">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></li>').join(''));
 
@@ -782,7 +782,7 @@ function renderPhoto(ph){
   // Extras + cost example
   const ei = $('#ph-extras-intro'); if (ei) ei.textContent = ph.extrasIntro || '';
   html('#ph-extras-table', '<thead><tr><th scope="col">'+t('Service')+'</th><th scope="col">'+t('Unit')+'</th><th scope="col">'+t('From')+'</th></tr></thead><tbody>'+
-    list(ph.extras).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
+    list(ph.extras).map(a => '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.unit)+'</td><td class="num" data-from="'+esc(t('From'))+'">'+esc(tsh(a.price))+'</td></tr>').join('')+'</tbody>');
   const en = $('#ph-extras-note'); if (en) en.textContent = ph.extrasNote || '';
   const ex = ph.example;
   if (ex && ex.base && $('#ph-example')) {
