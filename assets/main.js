@@ -1002,3 +1002,54 @@ document.querySelectorAll('.sub-toggle').forEach(b => b.addEventListener('click'
   const it = b.closest('.mm-item'); const o = !it.classList.contains('open');
   it.classList.toggle('open', o); b.setAttribute('aria-expanded', o);
 }));
+
+// ---- Season's greetings: petals + message + Santa hat on the logo, until 15 January 2027 ----
+(() => {
+  const t = s => (window.I18N || {})[s] || s;
+  const now = Date.now();
+  if (now < Date.parse('2026-12-01T00:00:00+03:00') || now >= Date.parse('2027-01-16T00:00:00+03:00')) return;
+  document.documentElement.classList.add('xmas');
+  const hat = '<svg class="xmas-hat" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 44C11 24 27 6 49 7c8 .5 11 8 7 15-5-5-13-4-17 3L33 44z" fill="#d7263d"/><path d="M20 22c6-8 15-13 26-13" fill="none" stroke="#ff5c6c" stroke-width="3" stroke-linecap="round" opacity=".55"/><rect x="2" y="40" width="38" height="12" rx="6" fill="#fff"/><circle cx="56" cy="22" r="7" fill="#fff"/></svg>';
+  document.querySelectorAll('.brand-mark').forEach(m => m.insertAdjacentHTML('afterend', hat));
+  let seen = false;
+  try { seen = sessionStorage.getItem('nego-xmas') === '1'; sessionStorage.setItem('nego-xmas', '1'); } catch (e) {}
+  if (seen) return;
+  const card = document.createElement('div');
+  card.className = 'xmas-card'; card.setAttribute('role', 'status');
+  card.innerHTML = '<button type="button" class="xmas-x" aria-label="'+t('Close')+'">×</button>' +
+    '<p class="xmas-t">'+t('Merry Christmas & Happy New Year 2027!')+'</p>' +
+    '<p class="xmas-s">'+t('Thank you for being with us this year. From all of us at NEGO Technologies.')+'</p>';
+  document.body.appendChild(card);
+  requestAnimationFrame(() => card.classList.add('show'));
+  const close = () => { card.classList.remove('show'); setTimeout(() => card.remove(), 500); };
+  card.querySelector('.xmas-x').addEventListener('click', close);
+  setTimeout(close, 9000);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // falling petals and confetti, drawn on one canvas for about 7 seconds
+  const cv = document.createElement('canvas'); cv.className = 'xmas-fx'; cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const size = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const cols = ['#d7263d', '#f8c777', '#ffffff', '#1f9d55', '#91c7ff', '#ff8fa3', '#235ac3'];
+  const n = innerWidth < 600 ? 70 : 140, P = [];
+  for (let i = 0; i < n; i++) P.push({
+    x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * 0.9,
+    s: 5 + Math.random() * 8, vy: 1.2 + Math.random() * 2.2, vx: -0.6 + Math.random() * 1.2,
+    r: Math.random() * 6.28, vr: -0.08 + Math.random() * 0.16, sw: Math.random() * 6.28,
+    c: cols[i % cols.length], petal: i % 3 !== 0
+  });
+  const t0 = performance.now(), life = 7000;
+  (function frame(t) {
+    const el = t - t0; ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.globalAlpha = el > life - 1200 ? Math.max(0, (life - el) / 1200) : 1;
+    for (const p of P) {
+      p.sw += 0.03; p.x += p.vx + Math.sin(p.sw) * 0.7; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      if (p.petal) { ctx.beginPath(); ctx.ellipse(0, 0, p.s * 0.55, p.s, 0, 0, 6.283); ctx.fill(); }
+      else ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      ctx.restore();
+    }
+    if (el < life) requestAnimationFrame(frame); else { cv.remove(); removeEventListener('resize', size); }
+  })(t0);
+})();
